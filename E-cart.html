@@ -20,9 +20,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=14">
-    <script src="modern-store.js?v=14" defer></script>
-    <script src="live-support.js?v=14" defer></script>
+    <link rel="stylesheet" href="modern-store.css?v=15">
+    <script src="modern-store.js?v=15" defer></script>
+    <script src="live-support.js?v=15" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec-toast-stack" aria-live="polite" aria-atomic="true"></div>
@@ -90,7 +90,7 @@
                             </figure>
                             <figure class="auth-look-tile auth-look-studio">
                                 <img src="i .jpg" alt="Apple iPhone 15 Pro Max">
-                                <figcaption><span>Flagship Tech</span><strong>₹90,000</strong></figcaption>
+                                <figcaption><span>Tech</span><strong>₹90,000</strong></figcaption>
                             </figure>
                         </div>
                     </div>
@@ -458,16 +458,16 @@
                 });
 
                 if (formToShow === 'login') {
-                    authTitle.textContent = 'Login to E-Cart';
+                    authTitle.textContent = 'Welcome back.';
                     loginForm.classList.remove('hidden');
                     toggleRegisterBtn.classList.remove('hidden');
                     toggleForgotPasswordBtn.classList.remove('hidden');
                 } else if (formToShow === 'register') {
-                    authTitle.textContent = 'Register for E-Cart';
+                    authTitle.textContent = 'Create account.';
                     registerForm.classList.remove('hidden');
                     backToLoginBtn.classList.remove('hidden');
                 } else if (formToShow === 'forgot') {
-                    authTitle.textContent = 'Forgot Password';
+                    authTitle.textContent = 'Reset password.';
                     forgotPasswordForm.classList.remove('hidden');
                     backToLoginBtn.classList.remove('hidden');
                 }
