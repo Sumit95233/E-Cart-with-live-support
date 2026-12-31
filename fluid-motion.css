@@ -408,3 +408,19 @@ body.fx-reduced .aurora-orb { animation: none !important; opacity: 0.12; }
 .fluid-reveal-init { opacity: 0; filter: blur(12px); transform: translateY(20px) scale(0.97); }
 /* Clean scroll offsets under sticky navbar */
 .spidey-toolbar, #orders-section, #customer-support-section, .product-category-section { scroll-margin-top: 90px; }
+
+/* AAS high-end-visual-design: concentric radii, subtle film grain & touch safety */
+.product-card { padding: 14px !important; border-radius: 22px !important; }
+.product-stage { border-radius: 12px !important; -webkit-overflow-scrolling: touch; }
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+.spidey-modal-content, .support-messages, #cart-items, #review-order-summary {
+    -webkit-overflow-scrolling: touch;
+}

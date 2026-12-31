@@ -50,9 +50,14 @@ function initScrollFX() {
     }
 
     const header = document.querySelector('header');
+    let ticking = false;
     window.addEventListener('scroll', () => {
-        if (!header) return;
-        header.classList.toggle('is-scrolled', window.scrollY > 28);
+        if (ticking || !header) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            header.classList.toggle('is-scrolled', window.scrollY > 28);
+            ticking = false;
+        });
     }, { passive: true });
 }
 

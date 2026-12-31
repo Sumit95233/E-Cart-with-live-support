@@ -36,7 +36,7 @@ body {
         radial-gradient(circle at 50% 95%, rgba(0, 225, 255, 0.1), transparent 50%),
         linear-gradient(155deg, #04060f 0%, #070b1a 48%, #090616 100%) !important;
     color: var(--spidey-white);
-    min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
     position: relative;
 }
@@ -56,7 +56,7 @@ body {
     position: fixed;
     inset: 0;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     z-index: 0;
     pointer-events: none;
     display: block;
@@ -94,7 +94,7 @@ body {
     position: fixed;
     inset: 0;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     z-index: 9999;
     pointer-events: none;
 }
@@ -269,12 +269,12 @@ main.is-auth-active {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
+    min-height: 100dvh;
 }
 #auth-section {
     width: 100%;
     max-width: 1240px;
-    min-height: calc(100vh - 3rem);
+    min-height: calc(100dvh - 3rem);
     margin: 0 auto;
     padding: 1.5rem 0.5rem;
     position: relative;
@@ -814,8 +814,7 @@ input:-webkit-autofill:focus {
     background: linear-gradient(165deg, rgba(13, 20, 44, 0.88) 0%, rgba(7, 11, 25, 0.94) 100%) !important;
     border: 1px solid rgba(155, 185, 255, 0.2) !important;
     border-radius: 20px !important;
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
     transform-style: preserve-3d;
     position: relative; overflow: hidden;
     transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
@@ -995,7 +994,7 @@ select option { background: #080e24; color: #f4f7ff; }
 /* Final Polish: clean 100vh auth screen & crisp contrast */
 body.is-auth-mode footer { display: none !important; }
 body.is-auth-mode { overflow-x: hidden; }
-main.is-auth-active { min-height: 100vh; padding: 0.75rem 1.25rem !important; }
+main.is-auth-active { min-height: 100dvh; padding: 0.75rem 1.25rem !important; }
 #auth-section { min-height: calc(100vh - 1.5rem); padding: 1rem 0.5rem; }
 .auth-hero-stage::before {
     content: '';
