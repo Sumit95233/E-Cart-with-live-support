@@ -6,6 +6,7 @@ A sleek, zero-build-step 3D e-commerce storefront with an integrated **Spider-Se
 
 - **Interactive 3D WebGL & Motion Stack** (`spiderverse-3d.js`, `spiderverse-3d.css`):
   - **Three.js r160 (ES Module)** — procedural 3D armored spider emblem, 3 orbiting multiverse portal rings, radial web lattice with pulsing signal nodes, floating shards, bokeh particles, and Brooklyn night skyline.
+  - **Motion 11 (Framer Motion vanilla engine) & Lenis** (luid-motion.js, luid-motion.css) — buttery inertia scrolling, fluid blur-in section/card reveals, scroll progress laser bar, ambient aurora blur orbs, cinematic Login Welcome overlay, Exit confirmation modal & goodbye curtain.
   - **GSAP + ScrollTrigger** — snappy parallel entrance animations, 3D card flip transitions between Login / Register / Reset, view-reactive camera swoops, and login warp flash.
   - **Vanilla-Tilt** — hardware-accelerated 3D tilt and glare on category & product cards.
   - **Canvas-Confetti & Web-Silk Trail** — crimson/blue/cyan bursts on login, cart add, and order placement, plus interactive pointer trail and click web-shots.
@@ -41,6 +42,8 @@ E-cart.html          # Main storefront, auth, catalog, checkout & orders app
 index.html           # Entrypoint redirect for static hosting (Vercel / GitHub Pages)
 spiderverse-3d.css   # Spider-Verse crimson/blue/cyan glassmorphism & 3D styles
 spiderverse-3d.js    # Three.js WebGL scene, GSAP choreography, tilt & FX engine
+fluid-motion.css     # Liquid aurora orbs, VisionOS blur, studio card & auth cinema styles
+fluid-motion.js      # Motion 11 + Lenis smooth scroll & Login/Exit choreography
 live-support.js      # Floating live support widget & optional BYO Gemini engine
 vercel.json          # Vercel redirect configuration
 package.json         # Clean dev/start scripts (zero unused dependencies)
