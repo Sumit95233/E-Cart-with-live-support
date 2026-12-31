@@ -879,6 +879,7 @@
 
             // Toggle cart dropdown visibility
             cartButton.addEventListener('click', () => {
+                document.getElementById('spidey-support-drawer')?.classList.add('hidden');
                 cartDropdown.classList.toggle('hidden');
             });
             const clearCartButton = document.getElementById('clear-cart-button');

@@ -212,6 +212,7 @@
         fab.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopImmediatePropagation();
+            document.getElementById('cart-dropdown')?.classList.add('hidden');
             drawer.classList.toggle('hidden');
             if (!drawer.classList.contains('hidden')) {
                 setTimeout(() => inputEl.focus(), 100);
