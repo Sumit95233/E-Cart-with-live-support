@@ -250,3 +250,40 @@ body.bag-drawer-open #scroll-top-orb {
     font-weight: 700;
     letter-spacing: 0.04em;
 }
+
+/* Cursor-tracking radial spotlight sheen & interactive CTAs on Editorial Bento */
+.bento-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(360px circle at var(--bx, 50%) var(--by, 50%), rgba(0, 225, 255, 0.16), rgba(255, 30, 56, 0.08) 42%, transparent 72%);
+}
+.bento-tile:hover::before { opacity: 1; }
+.bento-tile > * { position: relative; z-index: 1; }
+.bento-tile > p { margin-bottom: 1.35rem; }
+.bento-tile { display: flex; flex-direction: column; align-items: flex-start; }
+.bento-tile > .bento-cta, .bento-tile > .spidey-btn-primary { margin-top: auto; padding-top: 0.62rem; padding-bottom: 0.62rem; }
+.bento-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.58rem 1.05rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(155, 185, 255, 0.28);
+    color: #e2eeff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+.bento-cta:hover {
+    background: rgba(0, 225, 255, 0.16);
+    border-color: rgba(0, 225, 255, 0.65);
+    color: #fff;
+    transform: translateY(-1px);
+}

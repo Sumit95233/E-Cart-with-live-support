@@ -230,3 +230,19 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
     else run();
 })();
+
+(function initBentoSpotlight() {
+    const wire = () => {
+        const grid = document.querySelector('#editorial-bento .editorial-bento-grid');
+        if (!grid) return;
+        grid.addEventListener('pointermove', (e) => {
+            const tile = e.target.closest('.bento-tile');
+            if (!tile) return;
+            const r = tile.getBoundingClientRect();
+            tile.style.setProperty('--bx', `${e.clientX - r.left}px`);
+            tile.style.setProperty('--by', `${e.clientY - r.top}px`);
+        }, { passive: true });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+    else wire();
+})();
