@@ -127,7 +127,7 @@
                                     <p id="forgot-status" class="text-center mt-2 text-sm font-medium"></p>
                                 </form>
                                 <button type="button" id="demo-login-btn" class="spidey-demo-btn"><i class="fas fa-wand-magic-sparkles"></i><span>Quick Demo Login (PeterParker)</span></button>
-                                <div class="spidey-auth-links flex justify-between items-center mt-5 text-xs sm:text-sm">
+                                <div class="spidey-auth-links hidden">
                                     <button type="button" id="toggle-register" class="focus:outline-none">New User? Register</button>
                                     <button type="button" id="toggle-forgot-password" class="focus:outline-none">Forgot Password?</button>
                                     <button type="button" id="back-to-login" class="focus:outline-none hidden"><i class="fas fa-arrow-left mr-1"></i> Back to Login</button>
@@ -303,7 +303,6 @@
     <script>
         // Ensure all DOM-related operations run after the document is fully loaded
         document.addEventListener('DOMContentLoaded', () => {
-            console.log("Script execution started."); // Debugging: Confirm script starts
 
             // --- User Authentication (Simulated) ---
             let currentUser = JSON.parse(localStorage.getItem('ecartCurrentUser')); // Load logged-in user
@@ -703,14 +702,12 @@
 
             // Function to close the product detail modal
             function closeProductDetailModal() {
-                console.log("Closing product detail modal."); // Debugging
                 productDetailModal.querySelector('.modal-content').classList.add('scale-95', 'opacity-0');
                 productDetailModal.querySelector('.modal-content').classList.remove('scale-100', 'opacity-100');
                 setTimeout(() => { // Delay hiding for transition
                     productDetailModal.classList.add('hidden');
                     document.documentElement.classList.remove('no-scroll'); // Remove no-scroll from html
                     document.body.classList.remove('no-scroll'); // Remove no-scroll from body
-                    console.log("no-scroll removed from html and body (product modal close)");
                 }, 300);
             }
 
@@ -752,7 +749,6 @@
 
             // Toggle cart dropdown visibility
             cartButton.addEventListener('click', () => {
-                console.log("Cart button clicked."); // Debugging
                 cartDropdown.classList.toggle('hidden');
             });
 
@@ -765,7 +761,6 @@
 
             // Function to update cart display
             function updateCartDisplay() {
-                console.log("Updating cart display."); // Debugging
                 cartItemsContainer.innerHTML = ''; // Clear current items
                 let total = 0;
 
@@ -815,7 +810,6 @@
                 const addToCartButton = event.target.closest('.add-to-cart-btn');
 
                 if (addToCartButton) {
-                    console.log("Add to Cart button clicked."); // Debugging
 
                     // Only allow adding to cart if logged in
                     if (!currentUser) {
@@ -854,7 +848,6 @@
                     }
                     updateCartDisplay();
                     showCustomMessage("Item Added!", `${selectedQuantity} x ${productName} added to your cart.`);
-                    console.log(`${selectedQuantity} of ${productName} added to cart. Current cart:`, cart);
                     
                     // Add bounce effect to cart icon
                     window.SpiderVerseFX?.burstConfetti('cart');
@@ -866,7 +859,6 @@
                     // If not an "Add to Cart" button, check if it's a product card itself (but not the button inside it)
                     const productCard = event.target.closest('.product-card');
                     if (productCard) {
-                        console.log("Product card clicked (not Add to Cart button). Opening modal."); // Debugging
                         const productData = JSON.parse(productCard.dataset.product);
                         openProductDetailModal(productData);
                     }
@@ -883,18 +875,15 @@
                     cart = cart.filter(item => item.id !== productId);
                     updateCartDisplay();
                     showCustomMessage("Item Removed", `Item removed from your cart.`);
-                    console.log(`Item with ID ${productId} removed from cart.`);
                 }
             });
 
             // Open Checkout Modal
             checkoutButton.addEventListener('click', () => {
-                console.log("Checkout button clicked."); // Debugging
                 if (cart.length > 0) {
                     checkoutModal.classList.remove('hidden');
                     document.documentElement.classList.add('no-scroll'); // Add no-scroll to html
                     document.body.classList.add('no-scroll'); // Add no-scroll to body
-                    console.log("no-scroll added to html and body (checkout modal open)");
                     setTimeout(() => { // Small delay for transition
                         checkoutModal.querySelector('.modal-content').classList.remove('scale-95', 'opacity-0');
                         checkoutModal.querySelector('.modal-content').classList.add('scale-100', 'opacity-100');
@@ -920,14 +909,12 @@
 
             // Close Checkout Modal
             closeModalButton.addEventListener('click', () => {
-                console.log("Close modal button clicked."); // Debugging
                 checkoutModal.querySelector('.modal-content').classList.add('scale-95', 'opacity-0');
                 checkoutModal.querySelector('.modal-content').classList.remove('scale-100', 'opacity-100');
                 setTimeout(() => { // Delay hiding for transition
                     checkoutModal.classList.add('hidden');
                     document.documentElement.classList.remove('no-scroll'); // Remove no-scroll from html
                     document.body.classList.remove('no-scroll'); // Remove no-scroll from body
-                    console.log("no-scroll removed from html and body (checkout modal close)");
                 }, 300);
                 paymentErrorMessage.classList.add('hidden'); // Hide any previous messages
             });
@@ -935,7 +922,6 @@
             // Close modal if clicked outside content
             checkoutModal.addEventListener('click', (event) => {
                 if (event.target === checkoutModal) {
-                    console.log("Clicked outside checkout modal, closing."); // Debugging
                     closeModalButton.click();
                 }
             });
@@ -957,7 +943,6 @@
                     event.currentTarget.classList.add('selected');
                     
                     selectedPaymentMethod = event.currentTarget.dataset.method;
-                    console.log(`Payment option selected: ${selectedPaymentMethod}`); // Debugging
                     nextStepButton.disabled = false;
                     nextStepButton.classList.remove('bg-gray-500', 'hover:bg-gray-600');
                     nextStepButton.classList.add('spidey-btn-primary');
@@ -1033,7 +1018,6 @@
             confirmPaymentButtons.forEach(button => {
                 button.addEventListener('click', (event) => {
                     const paymentMethod = event.currentTarget.dataset.method;
-                    console.log(`Confirm payment for method: ${paymentMethod}`); // Debugging
                     paymentErrorMessage.classList.add('hidden'); // Clear previous errors
 
                     let isValid = true;
@@ -1091,7 +1075,6 @@
                     togglePaymentButtonLoading(button, currentButtonText, currentSpinner, true); // Show spinner
 
                     // Simulate payment processing
-                    console.log(`Simulating ${paymentMethod} payment...`);
 
                     setTimeout(() => {
                         togglePaymentButtonLoading(button, currentButtonText, currentSpinner, false); // Hide spinner
@@ -1103,7 +1086,6 @@
                         ordersSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); // Scroll to orders
                         window.SpiderVerseFX?.burstConfetti('order');
                         showCustomMessage("Order Placed!", "Your order has been placed successfully!");
-                        console.log("Order placed and cart cleared."); // Debugging
                     }, 1500); // Simulate network delay
                 });
             });
@@ -1133,7 +1115,6 @@
                 };
                 userOrders.unshift(newOrder); // Add new order to the beginning of the array
                 localStorage.setItem('ecartUserOrders', JSON.stringify(userOrders));
-                console.log("New order added:", newOrder); // Debugging
             }
 
             // Function to simulate status update for a specific order
@@ -1143,7 +1124,6 @@
 
                 const order = userOrders[orderIndex];
                 const today = new Date().toLocaleDateString();
-                console.log(`Simulating status update for order ${orderId}. Current status: ${order.status}`); // Debugging
 
                 if (order.status === 'Processing') {
                     order.status = 'Shipped';
@@ -1159,12 +1139,10 @@
                 localStorage.setItem('ecartUserOrders', JSON.stringify(userOrders));
                 displayOrders(); // Re-render all orders to reflect the change
                 showCustomMessage("Status Updated", `Order #${orderId} is now ${order.status}.`);
-                console.log(`Order ${orderId} updated to: ${order.status}`); // Debugging
             }
 
             // Function to render all orders
             function displayOrders() {
-                console.log("Displaying orders."); // Debugging
                 ordersListContainer.innerHTML = ''; // Clear current order list
 
                 if (userOrders.length === 0) {
@@ -1409,7 +1387,6 @@
             }
             // Function to render products for a given category into its container
             function renderProducts(products, containerElement) {
-                console.log(`Rendering ${products.length} products into ${containerElement.id}`); // Debugging
                 containerElement.innerHTML = ''; // Clear existing products
                 products.forEach((item, index) => {
                     // Use the first image from the 'images' array or a placeholder if the array is empty/undefined
@@ -1512,7 +1489,6 @@
                     showAuthPage();
                     return;
                 }
-                console.log("Showing homepage (Hero + Categories)."); // Debugging
                 header.classList.remove('hidden'); // Show the header
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.remove('hidden');
@@ -1533,7 +1509,6 @@
                     showAuthPage();
                     return;
                 }
-                console.log("Showing dashboard home (Hero + Categories + Mixed Products)."); // Debugging
                 header.classList.remove('hidden'); // Show the header
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.remove('hidden');
@@ -1564,7 +1539,6 @@
                     showAuthPage();
                     return;
                 }
-                console.log(`Showing products for category: ${category}`); // Debugging
                 header.classList.remove('hidden'); // Show the header
                 // Hide all main content sections
                 authSection.classList.add('hidden'); // Hide auth section
@@ -1604,7 +1578,6 @@
                     showAuthPage();
                     return;
                 }
-                console.log("Showing orders section."); // Debugging
                 header.classList.remove('hidden'); // Show the header
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.add('hidden');
@@ -1626,7 +1599,6 @@
                     showAuthPage();
                     return;
                 }
-                console.log("Showing customer support section."); // Debugging
                 header.classList.remove('hidden'); // Show the header
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.add('hidden');
@@ -1666,7 +1638,6 @@
 
             // Function to open the product detail modal
             function openProductDetailModal(product) {
-                console.log("Opening product detail modal for:", product.name); // Debugging
                 // Set main image
                 productModalImage.src = product.images[0]; // Display the first image by default
                 productModalImage.alt = product.name;
@@ -1715,7 +1686,6 @@
                 productDetailModal.classList.remove('hidden');
                 document.documentElement.classList.add('no-scroll'); // Add no-scroll to html
                 document.body.classList.add('no-scroll'); // Add no-scroll to body
-                console.log("no-scroll added to html and body (product modal open)");
                 setTimeout(() => {
                     productDetailModal.querySelector('.modal-content').classList.remove('scale-95', 'opacity-0');
                     productDetailModal.querySelector('.modal-content').classList.add('scale-100', 'opacity-100');
@@ -1727,7 +1697,6 @@
             // Close product detail modal if clicked outside content
             productDetailModal.addEventListener('click', (event) => {
                 if (event.target === productDetailModal) {
-                    console.log("Clicked outside product detail modal, closing."); // Debugging
                     closeProductModalButton.click();
                 }
             });
@@ -1789,9 +1758,16 @@
             });
 
             // Function to get response from the LLM (Gemini API)
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            }
+
             async function getChatbotResponse(userMessage) {
-                const apiKey = "AIzaSyBxFpUyNZZZFORfC5Tmq7G5wk9y1rG1d-o"; // Keep this empty. Canvas will provide the key at runtime.
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+                const apiKey = (localStorage.getItem('ecartGeminiApiKey') || '').trim(); // User-supplied optional BYO key stored locally only
+                if (!apiKey) {
+                    return window.ECartSupport ? window.ECartSupport.reply(userMessage, userOrders) : "Hi! I am E-Cart Live Support. Ask me about orders, delivery, returns, coupons (SPIDEY20 / WEB10), or payments!";
+                }
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
 
                 // Add the user's message to chat history
                 chatHistory.push({ role: "user", parts: [{ text: userMessage }] });
@@ -1847,10 +1823,10 @@
                 messageDiv.classList.add('mb-2', 'flex');
                 if (isUser) {
                     messageDiv.classList.add('justify-end');
-                    messageDiv.innerHTML = `<p class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-3 py-2 rounded-2xl rounded-br-sm max-w-[82%] text-sm shadow-md">${message}</p>`;
+                    messageDiv.innerHTML = `<p class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-3 py-2 rounded-2xl rounded-br-sm max-w-[82%] text-sm shadow-md">${escapeHtml(message)}</p>`;
                 } else {
                     messageDiv.classList.add('justify-start');
-                    messageDiv.innerHTML = `<p class="bg-slate-800/90 border border-red-500/40 text-slate-100 px-3 py-2 rounded-2xl rounded-bl-sm max-w-[82%] text-sm shadow-md"><span class="text-red-400 font-bold">Agent:</span> ${message}</p>`;
+                    messageDiv.innerHTML = `<p class="bg-slate-800/90 border border-red-500/40 text-slate-100 px-3 py-2 rounded-2xl rounded-bl-sm max-w-[82%] text-sm shadow-md"><span class="text-red-400 font-bold">Agent:</span> ${escapeHtml(message)}</p>`;
                 }
                 chatMessagesContainer.appendChild(messageDiv);
                 chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight; // Scroll to bottom
@@ -1896,7 +1872,6 @@
             });
 
             startChatBtn.addEventListener('click', async () => {
-                console.log("Start Live Chat button clicked.");
                 startChatBtn.disabled = true;
                 chatStatus.classList.remove('hidden', 'text-green-600', 'text-red-600');
                 chatStatus.classList.add('text-gray-600');
@@ -1965,7 +1940,6 @@
 
             contactForm.addEventListener('submit', (event) => {
                 event.preventDefault();
-                console.log("Contact form submitted.");
 
                 const name = document.getElementById('contact-name').value;
                 const email = document.getElementById('contact-email').value;
@@ -1992,7 +1966,6 @@
                         contactFormStatus.classList.add('text-green-600');
                         contactForm.reset(); // Clear form
                         showCustomMessage("Message Sent!", "Your message has been sent successfully. We'll get back to you shortly.");
-                        console.log("Contact form sent:", { name, email, message, sentTo: targetEmail });
                     } else {
                         contactFormStatus.textContent = "Please fill in all required fields.";
                         contactFormStatus.classList.remove('text-gray-700');
@@ -2019,7 +1992,6 @@
                 showAuthPage();
             }
 
-            console.log("Script execution finished."); // Debugging: Confirm script finishes
 
         }); // End of DOMContentLoaded listener
     </script>
