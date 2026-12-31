@@ -70,7 +70,14 @@
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const mode = tab.dataset.authTab;
-        tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+        tabs.forEach((t, i) => {
+          const on = t === tab;
+          t.classList.toggle('is-active', on);
+          if (on) {
+            const thumb = document.getElementById('auth-seg-thumb');
+            if (thumb) thumb.style.transform = `translateX(${i * 100}%)`;
+          }
+        });
         Object.entries(forms).forEach(([k, f]) => f?.classList.toggle('hidden', k !== mode));
         if (title && meta[mode]) title.textContent = meta[mode][0];
         if (sub && meta[mode]) sub.textContent = meta[mode][1];
@@ -588,8 +595,29 @@
     void timer;
   }
 
+
+  /* ---------- Login Cursor Spotlight (lightweight rAF CSS vars) ---------- */
+  function initAuthSpotlight() {
+    const stage = document.getElementById('auth-stage');
+    if (!stage || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0, px = 62, py = 38;
+    stage.addEventListener('pointermove', (e) => {
+      if (!document.body.classList.contains('is-auth-mode')) return;
+      const r = stage.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width) * 100;
+      py = ((e.clientY - r.top) / r.height) * 100;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        stage.style.setProperty('--mx', `${px.toFixed(1)}%`);
+        stage.style.setProperty('--my', `${py.toFixed(1)}%`);
+        raf = 0;
+      });
+    }, { passive: true });
+  }
+
   const boot = () => {
     initAuthUI();
+    initAuthSpotlight();
     initCampaignSlider();
     initScrollHelpers();
     initBagDrawer();

@@ -1608,3 +1608,168 @@ body.is-auth-mode .auth-moodboard { display: none !important; }
   margin-top: 1rem;
 }
 .auth-bottom-meta strong { color: #143628; }
+
+/* =========================================================
+   NEXT-LEVEL INTERACTIVE ARCHITECTURAL LOGIN (ZERO LAG)
+   Cursor spotlight, watermark type, Stripe-style UI chips,
+   sliding segmented thumb & exact zero-scroll 1280x720 fit
+   ========================================================= */
+.auth-stage {
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 1.25rem 0.7rem !important;
+}
+.auth-topbar, .auth-bezel, .auth-bottom-meta { position: relative; z-index: 3; }
+
+/* Cursor-reactive soft Coral/Sage radial light */
+.auth-spot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 62%) var(--my, 38%), rgba(232, 100, 76, 0.14), rgba(20, 54, 40, 0.06) 44%, transparent 72%);
+}
+
+/* Oversized whisper-subtle editorial serif watermark */
+.auth-bg-watermark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(9rem, 23vw, 22rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(20, 54, 40, 0.042);
+  white-space: nowrap;
+}
+
+/* Sculptural soft depth orbs (GPU transform drift only) */
+.auth-orb {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ecOrbDrift 14s ease-in-out infinite alternate;
+}
+.orb-forest {
+  width: 340px; height: 340px;
+  top: -120px; left: -90px;
+  background: radial-gradient(circle at 60% 60%, rgba(20, 54, 40, 0.28), rgba(20, 54, 40, 0.04) 68%, transparent 76%);
+}
+.orb-coral {
+  width: 300px; height: 300px;
+  bottom: -110px; right: -70px;
+  background: radial-gradient(circle at 40% 40%, rgba(232, 100, 76, 0.3), rgba(232, 100, 76, 0.05) 68%, transparent 76%);
+  animation-delay: -5s;
+}
+@keyframes ecOrbDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(18px, -16px, 0) scale(1.06); }
+}
+
+/* Floating Stripe/Linear-style mini UI context chips */
+.auth-float-chip {
+  position: absolute;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 16px;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(20, 54, 40, 0.12);
+  box-shadow: 0 18px 36px rgba(16, 44, 32, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  animation: ecChipFloat 7s ease-in-out infinite alternate;
+}
+@media (min-width: 1120px) {
+  .auth-float-chip { display: flex; }
+}
+.chip-order { top: 24%; left: clamp(2rem, 6vw, 6.5rem); animation-duration: 7.5s; }
+.chip-rating { bottom: 22%; left: clamp(3rem, 8vw, 9rem); animation-delay: -2.4s; animation-duration: 8.5s; }
+.chip-promo {
+  top: 26%; right: clamp(2rem, 6vw, 6.5rem);
+  cursor: pointer;
+  animation-delay: -1.5s;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.chip-promo:hover { border-color: var(--accent); box-shadow: 0 20px 42px rgba(232, 100, 76, 0.18); }
+.chip-support { bottom: 24%; right: clamp(2.5rem, 7.5vw, 8rem); animation-delay: -3.8s; animation-duration: 9s; }
+@keyframes ecChipFloat {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -10px, 0); }
+}
+.chip-ico {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; flex-shrink: 0;
+}
+.chip-ico.is-forest { background: #e3ede7; color: #143628; }
+.chip-ico.is-coral { background: #fceae5; color: #d44e36; }
+.chip-t { margin: 0; font-size: 0.78rem; font-weight: 700; color: #12261e; line-height: 1.2; }
+.chip-s { margin: 0.12rem 0 0; font-size: 0.68rem; color: #5c7065; font-weight: 500; display: flex; align-items: center; gap: 0.35rem; }
+.chip-live { width: 6px; height: 6px; border-radius: 50%; background: #1b7a50; display: inline-block; }
+
+/* Specular rim glint + sleek card entrance */
+.auth-bezel {
+  background: linear-gradient(155deg, rgba(255, 253, 248, 0.82), rgba(246, 240, 228, 0.56)) !important;
+  box-shadow: 0 32px 72px rgba(14, 41, 30, 0.16), 0 6px 18px rgba(14, 41, 30, 0.06) !important;
+  animation: ecCardRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes ecCardRise {
+  from { opacity: 0.01; transform: translate3d(0, 14px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.auth-core {
+  position: relative;
+  overflow: hidden;
+  padding: 1.35rem 1.9rem 1.2rem !important;
+}
+.auth-core::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #143628 32%, #e8644c 68%, transparent);
+  opacity: 0.7;
+}
+.auth-core-emblem { width: 44px; height: 44px; margin-bottom: 0.55rem !important; font-size: 1.05rem; }
+.auth-core-title { font-size: 1.82rem !important; }
+.auth-core .text-center.mb-5 { margin-bottom: 0.85rem !important; }
+.auth-core .ec-input-wrap input { height: 44px !important; }
+.auth-core .auth-submit-btn { height: 44px !important; }
+.auth-core .auth-demo-pill { height: 42px !important; }
+.auth-core .auth-divider { margin: 0.85rem 0 !important; }
+.auth-trust-inline { margin-top: 0.8rem !important; padding-top: 0.7rem !important; }
+.auth-bottom-meta { margin-top: 0.25rem !important; font-size: 0.72rem; }
+
+/* Smooth Sliding Segmented Pill Thumb */
+.auth-seg-tabs { position: relative; margin-bottom: 0.9rem !important; }
+.auth-seg-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: 9px;
+  background: #fffdf8;
+  box-shadow: 0 2px 6px rgba(20, 54, 40, 0.12);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+.auth-seg-tabs .auth-tab-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-orb, .auth-float-chip, .auth-bezel { animation: none !important; }
+  .auth-spot { display: none; }
+}
