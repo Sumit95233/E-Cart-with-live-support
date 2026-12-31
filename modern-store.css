@@ -1276,8 +1276,8 @@ body.is-auth-mode .auth-moodboard { display: none !important; }
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(11, 33, 24, 0.62) 0%, rgba(11, 33, 24, 0.14) 36%, rgba(11, 33, 24, 0.32) 60%, rgba(11, 33, 24, 0.92) 100%),
-    radial-gradient(circle at 90% 10%, rgba(232, 100, 76, 0.24), transparent 46%);
+    linear-gradient(180deg, rgba(10, 30, 22, 0.66) 0%, rgba(10, 30, 22, 0.12) 28%, rgba(10, 30, 22, 0.42) 50%, rgba(10, 30, 22, 0.86) 72%, rgba(9, 26, 19, 0.96) 100%),
+    radial-gradient(circle at 90% 10%, rgba(232, 100, 76, 0.22), transparent 46%);
 }
 .campaign-top, .campaign-bottom { position: relative; z-index: 2; }
 .campaign-top {
@@ -1307,7 +1307,7 @@ body.is-auth-mode .auth-moodboard { display: none !important; }
   letter-spacing: 0.18em;
   color: rgba(255, 250, 240, 0.84);
 }
-.campaign-bottom { max-width: 560px; }
+.campaign-bottom { max-width: 560px; text-shadow: 0 2px 18px rgba(7, 22, 15, 0.55); }
 .campaign-eyebrow {
   display: inline-block;
   font-size: 0.72rem;
