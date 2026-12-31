@@ -79,7 +79,8 @@
                         <h3 class="font-hero text-lg mb-3 border-b border-white/15 pb-2 flex items-center gap-2"><i class="fas fa-bag-shopping text-red-500"></i> Your Cart</h3>
                         <div id="cart-items" class="space-y-3 max-h-60 overflow-y-auto pr-2"><p class="text-slate-400 text-sm" id="empty-cart-message">Your cart is empty.</p></div>
                         <div class="border-t border-white/15 pt-3 mt-4 flex justify-between items-center"><span class="font-bold text-base text-slate-200">Total:</span><span id="cart-total" class="font-bold text-lg text-cyan-400">₹0.00</span></div>
-                        <div class="flex gap-2 mt-4">
+                        <p class="text-[11px] text-emerald-400 mt-2 flex items-center gap-1.5"><i class="fas fa-truck-fast"></i> Free express delivery unlocked &bull; Use SPIDEY20</p>
+                        <div class="flex gap-2 mt-3">
                             <button type="button" id="clear-cart-button" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-red-600/50 text-slate-200 text-xs font-semibold border border-white/15 transition-colors" title="Clear cart"><i class="fas fa-trash-can"></i></button>
                             <button id="checkout-button" class="spidey-btn-primary flex-grow py-2.5">Checkout</button>
                         </div>
@@ -192,6 +193,12 @@
                 <h1 class="font-hero text-4xl sm:text-5xl lg:text-6xl mb-4 leading-tight spidey-glitch" data-text="Discover The Latest Trends!">Discover The Latest Trends!</h1>
                 <p class="text-base sm:text-lg text-slate-200/90 mb-7 max-w-xl">Shop exclusive collections for clothes, shoes, accessories, and cutting-edge electronics — wrapped in a full 3D Spider-Verse experience.</p>
                 <button id="shop-now-button" class="spidey-btn-primary px-8 py-3.5 text-base sm:text-lg inline-flex items-center gap-3"><span>Shop Now</span> <i class="fas fa-arrow-right"></i></button>
+                <div class="hero-stats-strip">
+                    <div class="hero-stat-pill"><strong>68+</strong><span>Curated Items</span></div>
+                    <div class="hero-stat-pill"><strong>4.6★</strong><span>Avg Rating</span></div>
+                    <div class="hero-stat-pill"><strong>24/7</strong><span>Live Support</span></div>
+                    <div class="hero-stat-pill"><strong>FREE</strong><span>Delivery</span></div>
+                </div>
             </div>
             <div class="md:w-2/5 flex justify-center relative z-10 mx-auto">
                 <div class="spidey-hero-portal" aria-hidden="true"><div class="spidey-orbit-ring r1"></div><div class="spidey-orbit-ring r2"></div><div class="spidey-orbit-ring r3"></div><div class="spidey-hero-core"><svg viewBox="0 0 64 64" width="82" height="82" fill="none" aria-hidden="true">
@@ -370,7 +377,7 @@
             <button id="close-product-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-red-400 text-2xl transition-colors"><i class="fas fa-times-circle"></i></button>
             <div class="flex flex-col md:flex-row gap-6 items-start">
                 <div class="md:w-1/2 flex flex-col items-center">
-                    <img id="product-modal-image" src="" alt="Product Image" class="w-full h-auto max-h-80 object-contain rounded-xl shadow-lg mb-4 border border-white/10 bg-black/30">
+                    <div class="modal-image-stage"><img id="product-modal-image" src="" alt="Product Image"></div>
                     <div id="product-thumbnails-container" class="flex flex-wrap justify-center gap-2"></div>
                 </div>
                 <div class="md:w-1/2 text-center md:text-left">
@@ -382,7 +389,16 @@
                         <label for="product-modal-qty-select" class="text-slate-200 text-base font-medium">Quantity:</label>
                         <select id="product-modal-qty-select" class="spidey-input w-20 p-2 text-sm"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
                     </div>
-                    <button id="product-modal-add-to-cart-btn" class="add-to-cart-btn spidey-btn-primary w-full py-3.5 flex items-center justify-center text-base"><i class="fas fa-cart-plus mr-3"></i> Add to Cart</button>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-semibold mb-4"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> In Stock &bull; Ships within 24 hrs</div>
+                    <div class="flex gap-2.5">
+                        <button id="product-modal-add-to-cart-btn" class="add-to-cart-btn spidey-btn-primary flex-1 py-3 flex items-center justify-center text-sm"><i class="fas fa-cart-plus mr-2"></i> Add to Cart</button>
+                        <button type="button" id="product-modal-buy-now-btn" class="spidey-btn-blue px-4 py-3 rounded-xl font-bold text-sm whitespace-nowrap"><i class="fas fa-bolt mr-1.5"></i> Buy Now</button>
+                    </div>
+                    <div class="trust-strip">
+                        <div class="trust-item"><i class="fas fa-truck-fast"></i>Free Delivery</div>
+                        <div class="trust-item"><i class="fas fa-rotate-left"></i>30-Day Return</div>
+                        <div class="trust-item"><i class="fas fa-shield-check"></i>Secure Pay</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1852,8 +1868,10 @@
                              data-product='${productDataAttr.replace(/'/g, "&#39;")}'>
                             <span class="rating-pill"><i class="fas fa-star mr-1"></i>${(item.rating || 4.5).toFixed(1)}</span>
                             <button type="button" class="wishlist-toggle-btn ${wishlist.includes(productId) ? 'is-liked' : ''}" data-id="${productId}" data-name="${escapeHtml(item.name)}" aria-label="Save to wishlist"><i class="${wishlist.includes(productId) ? 'fas' : 'far'} fa-heart"></i></button>
-                            <img src="${imageUrl}" onerror="this.onerror=null;this.src='https://placehold.co/300x200/b80f24/ffffff?text=E-Cart';" alt="${item.name}"
-                                 class="w-full h-48 object-cover rounded-md mb-4 transform group-hover:scale-110 transition-transform duration-300">
+                            <div class="product-stage">
+                                <img src="${imageUrl}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x200/b80f24/ffffff?text=E-Cart';" alt="${escapeHtml(item.name)}">
+                                <span class="product-quick-badge"><i class="fas fa-eye mr-1"></i> Quick View</span>
+                            </div>
                             <h3 class="text-xl font-semibold text-gray-900 mb-2 text-center">${item.name}</h3>
                             <p class="text-gray-600 text-center mb-4">${item.description}</p>
                             <div class="flex flex-col items-center justify-center w-full space-y-2">
@@ -1881,7 +1899,7 @@
                     containerElement.insertAdjacentHTML('beforeend', productCard);
                 });
                 window.SpiderVerseFX?.initTilts();
-                window.SpiderVerseFX?.animateProducts(containerElement);
+                if (window.FluidMotion?.fluidStaggerCards) window.FluidMotion.fluidStaggerCards(containerElement, '.product-card'); else window.SpiderVerseFX?.animateProducts(containerElement);
             }
 
             // Function to show the login/registration page
@@ -1909,12 +1927,13 @@
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.remove('hidden');
                 categoriesSection.classList.remove('hidden');
+                window.FluidMotion?.fluidStaggerCards(categoriesSection, '.spidey-category-card');
                 productListingSection.classList.add('hidden'); // Hide the entire product listing
                 ordersSection.classList.add('hidden');
                 customerSupportSection.classList.add('hidden');
                 floatingChatButton.classList.remove('hidden');
                 window.SpiderVerseFX?.setView('home');
-                window.SpiderVerseFX?.animateSectionIn(heroSection);
+                window.FluidMotion?.fluidBlurIn ? window.FluidMotion.fluidBlurIn(heroSection) : window.SpiderVerseFX?.animateSectionIn(heroSection);
                 window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top
             }
 
@@ -1999,7 +2018,7 @@
                 floatingChatButton.classList.remove('hidden');
                 displayOrders();
                 window.SpiderVerseFX?.setView('orders');
-                window.SpiderVerseFX?.animateSectionIn(ordersSection);
+                window.FluidMotion?.fluidBlurIn ? window.FluidMotion.fluidBlurIn(ordersSection) : window.SpiderVerseFX?.animateSectionIn(ordersSection);
                 ordersSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
 
@@ -2019,7 +2038,7 @@
                 customerSupportSection.classList.remove('hidden'); // Removed 'hidden' here to show the section
                 floatingChatButton.classList.remove('hidden');
                 window.SpiderVerseFX?.setView('support');
-                window.SpiderVerseFX?.animateSectionIn(customerSupportSection);
+                window.FluidMotion?.fluidBlurIn ? window.FluidMotion.fluidBlurIn(customerSupportSection) : window.SpiderVerseFX?.animateSectionIn(customerSupportSection);
                 window.scrollTo({ top: 0, behavior: 'smooth', block: 'start' });
             }
 
@@ -2061,7 +2080,7 @@
                     thumbnail.alt = product.name;
                     thumbnail.classList.add('w-16', 'h-16', 'object-cover', 'rounded-md', 'shadow-sm', 'cursor-pointer', 'border-2', 'border-transparent', 'hover:border-cyan-400', 'transition-all', 'duration-200');
                     thumbnail.addEventListener('click', () => {
-                        productModalImage.src = imgSrc; // Change main image on thumbnail click
+                        productModalImage.classList.add('is-switching'); setTimeout(() => { productModalImage.src = imgSrc; productModalImage.classList.remove('is-switching'); }, 160);
                     });
                     productThumbnailsContainer.appendChild(thumbnail);
                 });
@@ -2104,6 +2123,7 @@
             }
             // Event listener for closing the product detail modal
             closeProductModalButton.addEventListener('click', closeProductDetailModal);
+            document.getElementById('product-modal-buy-now-btn')?.addEventListener('click', () => { productModalAddToCartBtn.click(); closeProductDetailModal(); setTimeout(() => checkoutButton.click(), 320); });
 
             // Close product detail modal if clicked outside content
             productDetailModal.addEventListener('click', (event) => {
