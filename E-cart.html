@@ -58,7 +58,10 @@
                         <h3 class="font-hero text-lg mb-3 border-b border-white/15 pb-2 flex items-center gap-2"><i class="fas fa-bag-shopping text-red-500"></i> Your Cart</h3>
                         <div id="cart-items" class="space-y-3 max-h-60 overflow-y-auto pr-2"><p class="text-slate-400 text-sm" id="empty-cart-message">Your cart is empty.</p></div>
                         <div class="border-t border-white/15 pt-3 mt-4 flex justify-between items-center"><span class="font-bold text-base text-slate-200">Total:</span><span id="cart-total" class="font-bold text-lg text-cyan-400">₹0.00</span></div>
-                        <button id="checkout-button" class="spidey-btn-primary w-full py-2.5 mt-4">Checkout</button>
+                        <div class="flex gap-2 mt-4">
+                            <button type="button" id="clear-cart-button" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-red-600/50 text-slate-200 text-xs font-semibold border border-white/15 transition-colors" title="Clear cart"><i class="fas fa-trash-can"></i></button>
+                            <button id="checkout-button" class="spidey-btn-primary flex-grow py-2.5">Checkout</button>
+                        </div>
                     </div>
                 </div>
                 <button id="user-profile-button" class="relative text-slate-200 hover:text-cyan-300 transition-colors duration-300 p-2 rounded-full"><i class="fas fa-user-circle text-2xl"></i></button>
@@ -587,7 +590,8 @@
 
 
             // Cart functionality using JavaScript
-            let cart = [];
+            let cart = JSON.parse(localStorage.getItem('ecartCart') || '[]');
+            function saveCart() { localStorage.setItem('ecartCart', JSON.stringify(cart)); }
             // Retrieve all user orders from localStorage, if any
             let userOrders = JSON.parse(localStorage.getItem('ecartUserOrders')) || [];
 
@@ -751,6 +755,16 @@
             cartButton.addEventListener('click', () => {
                 cartDropdown.classList.toggle('hidden');
             });
+            const clearCartButton = document.getElementById('clear-cart-button');
+            if (clearCartButton) {
+                clearCartButton.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (cart.length === 0) return;
+                    cart = [];
+                    updateCartDisplay();
+                    if (typeof showToast === 'function') showToast('Cart cleared', 'All items removed from your cart.', 'info');
+                });
+            }
 
             // Close cart dropdown if clicked outside
             document.addEventListener('click', (event) => {
@@ -780,7 +794,11 @@
                                 <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded-md mr-3">
                                 <div>
                                     <p class="font-medium text-slate-100 text-sm">${item.name}</p>
-                                    <p class="text-xs text-slate-400">Qty: ${item.quantity}</p>
+                                    <div class="flex items-center gap-1.5 mt-1">
+                                        <button type="button" class="cart-qty-btn w-5 h-5 rounded bg-white/10 hover:bg-red-500/60 text-xs text-white flex items-center justify-center transition-colors" data-action="dec" data-id="${item.id}" aria-label="Decrease quantity">&minus;</button>
+                                        <span class="text-xs font-semibold text-slate-200 w-5 text-center">${item.quantity}</span>
+                                        <button type="button" class="cart-qty-btn w-5 h-5 rounded bg-white/10 hover:bg-cyan-500/60 text-xs text-white flex items-center justify-center transition-colors" data-action="inc" data-id="${item.id}" aria-label="Increase quantity">+</button>
+                                    </div>
                                 </div>
                             </div>
                             <div class="flex items-center space-x-2">
@@ -795,6 +813,7 @@
                     });
                 }
 
+                saveCart();
                 cartCountSpan.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
                 cartTotalSpan.textContent = `₹${total.toFixed(2)}`;
                 modalCartTotalSpan.textContent = `₹${total.toFixed(2)}`; // Update modal total as well
@@ -868,6 +887,21 @@
 
             // Remove from cart functionality (delegated event listener)
             cartItemsContainer.addEventListener('click', (event) => {
+                const qtyBtn = event.target.closest('.cart-qty-btn');
+                if (qtyBtn) {
+                    event.stopPropagation();
+                    const productId = qtyBtn.dataset.id;
+                    const item = cart.find(i => i.id === productId);
+                    if (!item) return;
+                    if (qtyBtn.dataset.action === 'inc') {
+                        item.quantity = Math.min(99, item.quantity + 1);
+                    } else {
+                        item.quantity -= 1;
+                        if (item.quantity <= 0) cart = cart.filter(i => i.id !== productId);
+                    }
+                    updateCartDisplay();
+                    return;
+                }
                 if (event.target.classList.contains('fa-times-circle') || event.target.closest('.remove-from-cart-btn')) {
                     const button = event.target.closest('.remove-from-cart-btn');
                     const productId = button.dataset.id;
@@ -957,7 +991,15 @@
                     step2Dot.classList.add('active');
                     
                     // Populate review summary
-                    reviewOrderSummary.innerHTML = cartItemsContainer.innerHTML;
+                    reviewOrderSummary.innerHTML = cart.map(item => `
+                        <div class="flex items-center justify-between py-2 border-b border-white/10 text-sm">
+                            <div class="flex items-center gap-3">
+                                <img src="${item.image}" alt="${item.name}" class="w-10 h-10 object-cover rounded-lg border border-white/15">
+                                <div><p class="text-slate-100 font-medium">${item.name}</p><p class="text-xs text-slate-400">Qty: ${item.quantity} &times; ₹${item.price.toFixed(2)}</p></div>
+                            </div>
+                            <span class="font-semibold text-cyan-400">₹${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                    `).join('');
                     
                     // Hide all payment forms first
                     hideAllPaymentForms();
