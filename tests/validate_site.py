@@ -39,6 +39,25 @@ for jf in ["spiderverse-3d.js", "fluid-motion.js", "live-support.js", "ecart-ext
     except FileNotFoundError:
         pass
 
+
+# 5. Syntax check inline <script> blocks inside E-cart.html (non-JSON-LD)
+import tempfile
+for idx, m in enumerate(re.finditer(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>([\s\S]*?)</script>", html, re.I)):
+    body = m.group(1).strip()
+    if not body:
+        continue
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
+        tf.write(body)
+        tmp_path = Path(tf.name)
+    try:
+        r = subprocess.run(["node", "--check", str(tmp_path)], capture_output=True, text=True)
+        if r.returncode != 0:
+            errors.append(f"Inline <script> #{idx} syntax error: {r.stderr.strip()}")
+    except FileNotFoundError:
+        pass
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
 if errors:
     print("VALIDATION FAILED:")
     for e in errors:
