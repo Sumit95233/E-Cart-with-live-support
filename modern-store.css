@@ -964,7 +964,7 @@ body.is-auth-mode .auth-moodboard {
 .mb-tc { width: 108px; height: 110px; top: 18px; left: 44%; transform: rotate(-6deg); opacity: 0.88; }
 .mb-tr { width: 120px; height: 136px; top: 24px; right: 22px; transform: rotate(10deg); opacity: 0.78; }
 .mb-br { width: 120px; height: 126px; bottom: 22px; right: 26px; transform: rotate(-8deg); opacity: 0.84; }
-@media (max-width: 1240px) {
+@media (max-width: 1360px) {
   .mb-tc { display: none; }
   .mb-tl { left: -24px; opacity: 0.55; }
   .mb-tr { right: -24px; opacity: 0.5; }
