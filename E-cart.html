@@ -2472,6 +2472,25 @@
             }
             // Event listener for closing the product detail modal
             closeProductModalButton.addEventListener('click', closeProductDetailModal);
+
+            // Quick-View Image Zoom Loupe
+            const modalStage = document.querySelector('.modal-image-stage');
+            if (modalStage && productModalImage) {
+                modalStage.addEventListener('pointermove', (e) => {
+                    const r = modalStage.getBoundingClientRect();
+                    const px = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+                    const py = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+                    modalStage.classList.add('is-zooming');
+                    productModalImage.style.transformOrigin = `${px}% ${py}%`;
+                    productModalImage.style.transform = 'scale(1.85)';
+                });
+                modalStage.addEventListener('pointerleave', () => {
+                    modalStage.classList.remove('is-zooming');
+                    productModalImage.style.transformOrigin = 'center center';
+                    productModalImage.style.transform = 'scale(1)';
+                });
+            }
+
             document.getElementById('product-modal-buy-now-btn')?.addEventListener('click', () => { productModalAddToCartBtn.click(); closeProductDetailModal(); setTimeout(() => checkoutButton.click(), 320); });
 
             // Close product detail modal if clicked outside content
