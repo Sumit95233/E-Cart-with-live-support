@@ -142,3 +142,18 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
     else mount();
 })();
+
+(function initBentoReveal() {
+    function run() {
+        if (!window.gsap || !window.ScrollTrigger || document.body.classList.contains('fx-reduced')) return;
+        const tiles = document.querySelectorAll('#editorial-bento .bento-tile');
+        if (!tiles.length) return;
+        window.gsap.from(tiles, {
+            y: 36, opacity: 0, scale: 0.96, duration: 0.65, stagger: 0.1,
+            ease: 'power3.out', clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: '#editorial-bento', start: 'top 84%', once: true }
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(run, 300));
+    else setTimeout(run, 300);
+})();

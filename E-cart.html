@@ -325,6 +325,33 @@
                 <div id="recently-viewed-strip" class="recently-viewed-strip"></div>
             </div>
         </section>
+        <section id="editorial-bento" class="hidden mt-14 mb-8" style="scroll-margin-top:90px;">
+            <p class="text-center text-xs font-bold tracking-[0.22em] uppercase text-cyan-300 mb-2">Engineered Like A Flagship</p>
+            <h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Why Shop E-Cart 3D</h2>
+            <div class="editorial-bento-grid">
+                <div class="bento-tile bento-span-7">
+                    <span class="bento-icon-badge"><i class="fas fa-headset"></i></span>
+                    <h3 class="font-hero text-2xl text-white mb-2">24/7 Spider-Sense Live Support</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed max-w-lg">Instant order ID lookup, promo help, return FAQs, ticket logging, and optional local BYO Gemini AI directly inside the floating glass drawer — zero page reloads.</p>
+                    <button type="button" onclick="document.getElementById('floating-chat-button')?.click();" class="spidey-btn-primary px-5 py-2.5 mt-5 text-xs">Launch Live Chat <i class="fas fa-arrow-right ml-1.5"></i></button>
+                </div>
+                <div class="bento-tile bento-span-5">
+                    <span class="bento-icon-badge"><i class="fas fa-bolt"></i></span>
+                    <h3 class="font-hero text-xl text-white mb-2">2-Step Express Checkout</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Stripe-style side-by-side summary with saved delivery addresses, UPI QR, Card validation, COD, and instant promo codes (`SPIDEY20`, `WEB10`, `FIRST500`).</p>
+                </div>
+                <div class="bento-tile bento-span-6">
+                    <span class="bento-icon-badge"><i class="fas fa-scale-balanced"></i></span>
+                    <h3 class="font-hero text-xl text-white mb-2">Side-by-Side Compare &amp; Ctrl+K</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Compare up to 3 products with automatic lowest-price &amp; top-rating highlights, or press <strong class="text-cyan-300">Ctrl+K</strong> to jump anywhere in milliseconds.</p>
+                </div>
+                <div class="bento-tile bento-span-6">
+                    <span class="bento-icon-badge"><i class="fas fa-receipt"></i></span>
+                    <h3 class="font-hero text-xl text-white mb-2">Live Order Tracking &amp; Invoices</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Track orders along a glowing timeline from Placed → Shipped → Delivered, filter by status, and open clean printable PDF invoices in one click.</p>
+                </div>
+            </div>
+        </section>
         <section id="orders-section" class="hidden spidey-panel p-6 sm:p-8 mt-8">
             <h2 class="spidey-section-title text-3xl font-bold mb-6 text-center">My Orders</h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
@@ -2198,6 +2225,7 @@
                 header.classList.add('hidden'); // Hide the header
                 heroSection.classList.add('hidden');
                 document.getElementById('spidey-marquee-band')?.classList.add('hidden');
+                document.getElementById('editorial-bento')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 productListingSection.classList.add('hidden');
                 ordersSection.classList.add('hidden');
@@ -2219,6 +2247,7 @@
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.remove('hidden');
                 document.getElementById('spidey-marquee-band')?.classList.remove('hidden');
+                document.getElementById('editorial-bento')?.classList.remove('hidden');
                 document.getElementById('spidey-marquee-band')?.classList.remove('hidden');
                 categoriesSection.classList.remove('hidden');
                 window.FluidMotion?.fluidStaggerCards(categoriesSection, '.spidey-category-card');
@@ -2242,6 +2271,7 @@
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.remove('hidden');
                 document.getElementById('spidey-marquee-band')?.classList.remove('hidden');
+                document.getElementById('editorial-bento')?.classList.remove('hidden');
                 categoriesSection.classList.remove('hidden');
                 productListingSection.classList.remove('hidden'); // Show the product listing container
                 ordersSection.classList.add('hidden');
@@ -2274,6 +2304,7 @@
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.add('hidden');
                 document.getElementById('spidey-marquee-band')?.classList.add('hidden');
+                document.getElementById('editorial-bento')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 ordersSection.classList.add('hidden');
                 customerSupportSection.classList.add('hidden');
@@ -2308,6 +2339,7 @@
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.add('hidden');
                 document.getElementById('spidey-marquee-band')?.classList.add('hidden');
+                document.getElementById('editorial-bento')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 productListingSection.classList.add('hidden'); // Hide all product categories
                 customerSupportSection.classList.add('hidden'); // Hide customer support
@@ -2330,6 +2362,7 @@
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.add('hidden');
                 document.getElementById('spidey-marquee-band')?.classList.add('hidden');
+                document.getElementById('editorial-bento')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 productListingSection.classList.add('hidden'); // Hide all product categories
                 ordersSection.classList.add('hidden');
