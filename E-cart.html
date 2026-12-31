@@ -265,8 +265,20 @@
             </div>
             <div id="step-2-content" class="hidden">
                 <h3 class="text-xl font-semibold text-white mb-4 text-center">Review Your Order</h3>
-                <div id="review-order-summary" class="max-h-56 overflow-y-auto pr-2 space-y-3 mb-5"></div>
-                <div class="border-t border-white/15 pt-4 flex justify-between items-center"><span class="font-bold text-xl text-slate-200">Final Total:</span><span id="final-total" class="font-bold text-xl text-cyan-400">₹0.00</span></div>
+                <div id="review-order-summary" class="max-h-48 overflow-y-auto pr-2 space-y-3 mb-4"></div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10 mb-4">
+                    <div class="flex gap-2">
+                        <input type="text" id="promo-code-input" class="spidey-input text-xs sm:text-sm uppercase" placeholder="Promo: SPIDEY20, WEB10, FIRST500">
+                        <button type="button" id="apply-promo-btn" class="spidey-btn-blue px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap">Apply</button>
+                    </div>
+                    <p id="promo-status" class="text-xs mt-1.5 hidden"></p>
+                </div>
+                <div class="border-t border-white/15 pt-3 space-y-1.5 text-sm">
+                    <div class="flex justify-between text-slate-300"><span>Subtotal</span><span id="checkout-subtotal">₹0.00</span></div>
+                    <div class="flex justify-between text-emerald-400 hidden" id="checkout-discount-row"><span>Promo Discount</span><span id="checkout-discount">-₹0.00</span></div>
+                    <div class="flex justify-between text-slate-300"><span>Delivery</span><span class="text-emerald-400 font-semibold">FREE</span></div>
+                </div>
+                <div class="border-t border-white/15 pt-3 mt-2 flex justify-between items-center"><span class="font-bold text-xl text-slate-200">Final Total:</span><span id="final-total" class="font-bold text-xl text-cyan-400">₹0.00</span></div>
                 <p id="selected-payment-method-display" class="mt-2 text-sm text-slate-300 text-center"></p>
                 <div id="payment-forms-container" class="mt-5 border-t border-white/15 pt-5 max-h-60 overflow-y-auto pr-2">
                     <div id="cod-form" class="payment-form hidden">
@@ -690,6 +702,58 @@
             const finalTotalDisplay = document.getElementById('final-total');
             const selectedPaymentMethodDisplay = document.getElementById('selected-payment-method-display');
             let selectedPaymentMethod = null;
+            let appliedCoupon = null;
+            const COUPONS = {
+                SPIDEY20: { type: 'percent', value: 20, label: '20% OFF Spider-Verse Special' },
+                WEB10: { type: 'percent', value: 10, label: '10% OFF Web Member Deal' },
+                FIRST500: { type: 'flat', value: 500, minSubtotal: 1500, label: '₹500 OFF orders ₹1,500+' }
+            };
+            function computeTotals() {
+                const subtotal = cart.reduce((s, item) => s + item.price * item.quantity, 0);
+                let discount = 0;
+                if (appliedCoupon && COUPONS[appliedCoupon]) {
+                    const rule = COUPONS[appliedCoupon];
+                    if (rule.type === 'percent') discount = subtotal * (rule.value / 100);
+                    else if (subtotal >= (rule.minSubtotal || 0)) discount = rule.value;
+                }
+                return { subtotal, discount, final: Math.max(0, subtotal - discount) };
+            }
+            function syncCheckoutTotalsUI() {
+                const { subtotal, discount, final } = computeTotals();
+                const subEl = document.getElementById('checkout-subtotal');
+                const discRow = document.getElementById('checkout-discount-row');
+                const discEl = document.getElementById('checkout-discount');
+                if (subEl) subEl.textContent = `₹${subtotal.toFixed(2)}`;
+                if (discRow && discEl) {
+                    discRow.classList.toggle('hidden', discount <= 0);
+                    discEl.textContent = `-₹${discount.toFixed(2)} (${appliedCoupon || ''})`;
+                }
+                finalTotalDisplay.textContent = `₹${final.toFixed(2)}`;
+                codTotalDisplay.textContent = `₹${final.toFixed(2)}`;
+                upiTotalDisplay.textContent = `₹${final.toFixed(2)}`;
+                cardTotalDisplay.textContent = `₹${final.toFixed(2)}`;
+            }
+            document.getElementById('apply-promo-btn')?.addEventListener('click', () => {
+                const input = document.getElementById('promo-code-input');
+                const status = document.getElementById('promo-status');
+                const code = (input?.value || '').trim().toUpperCase();
+                const rule = COUPONS[code];
+                const { subtotal } = computeTotals();
+                if (!code || !rule) {
+                    appliedCoupon = null;
+                    if (status) { status.classList.remove('hidden'); status.className = 'text-xs mt-1.5 text-red-400'; status.textContent = 'Invalid promo code. Try SPIDEY20, WEB10 or FIRST500.'; }
+                    syncCheckoutTotalsUI(); return;
+                }
+                if (rule.minSubtotal && subtotal < rule.minSubtotal) {
+                    appliedCoupon = null;
+                    if (status) { status.classList.remove('hidden'); status.className = 'text-xs mt-1.5 text-red-400'; status.textContent = `Minimum order ₹${rule.minSubtotal} required for ${code}.`; }
+                    syncCheckoutTotalsUI(); return;
+                }
+                appliedCoupon = code;
+                if (status) { status.classList.remove('hidden'); status.className = 'text-xs mt-1.5 text-emerald-400'; status.textContent = `Applied ${code}: ${rule.label}!`; }
+                syncCheckoutTotalsUI();
+                showToast('Promo Applied!', `${code} — ${rule.label}`, 'success');
+            });
 
             // Specific payment form fields
             const codTotalDisplay = document.getElementById('cod-total-display');
@@ -996,6 +1060,7 @@
                     nextStepButton.classList.add('bg-gray-500', 'hover:bg-gray-600');
                     nextStepButton.classList.remove('spidey-btn-primary');
                     
+                    appliedCoupon = null; const pcIn = document.getElementById('promo-code-input'); if (pcIn) pcIn.value = ''; const psEl = document.getElementById('promo-status'); if (psEl) psEl.classList.add('hidden'); syncCheckoutTotalsUI();
                     hideAllPaymentForms(); // Hide forms when modal first opens
                     paymentErrorMessage.classList.add('hidden'); // Clear any previous errors
                     paymentOptionButtons.forEach(btn => btn.classList.remove('selected')); // Deselect any previously selected payment option
@@ -1185,7 +1250,7 @@
                         togglePaymentButtonLoading(button, currentButtonText, currentSpinner, false); // Hide spinner
                         closeModalButton.click(); // Close payment modal
                         addOrder(paymentMethod); // Add order to userOrders
-                        cart = []; // Clear cart after simulated order
+                        cart = []; appliedCoupon = null; // Clear cart after simulated order
                         updateCartDisplay(); // Update display to reflect empty cart
                         displayOrders(); // Re-render orders list
                         ordersSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); // Scroll to orders
@@ -1211,7 +1276,7 @@
                     status: 'Processing',
                     paymentMethod: paymentMethod,
                     items: JSON.parse(JSON.stringify(cart)), // Deep copy cart items
-                    total: parseFloat(cartTotalSpan.textContent.replace('₹', '')),
+                    subtotal: computeTotals().subtotal, discount: computeTotals().discount, coupon: appliedCoupon, total: computeTotals().final,
                     dates: {
                         placed: today.toLocaleDateString(),
                         shipped: null,
@@ -1264,7 +1329,7 @@
                                     <p class="text-sm text-slate-300 mt-1">Tracking Number: <span class="font-medium">${order.trackingNumber}</span></p>
                                 </div>
                                 <div class="mt-3 md:mt-0 md:text-right">
-                                    <p class="text-lg font-semibold text-slate-200">Total: <span class="text-cyan-400">₹${order.total.toFixed(2)}</span></p>
+                                    <p class="text-lg font-semibold text-slate-200">Total: <span class="text-cyan-400">₹${order.total.toFixed(2)}</span>${order.coupon ? ` <span class="text-xs text-emerald-400">(${order.coupon})</span>` : ''}</p>
                                     <p class="text-sm text-slate-300">Status: <span class="font-bold text-red-400">${order.status}</span></p>
                                 </div>
                             </div>
