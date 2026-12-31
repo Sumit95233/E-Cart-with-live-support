@@ -291,9 +291,9 @@
                 <div class="spidey-subcard p-4 text-center"><p class="text-xs uppercase tracking-wider text-slate-400">Total Spent</p><p id="orders-stat-spent" class="font-hero text-2xl text-cyan-400 mt-1">₹0.00</p></div>
                 <div class="spidey-subcard p-4 text-center"><p class="text-xs uppercase tracking-wider text-slate-400">Delivered</p><p id="orders-stat-delivered" class="font-hero text-2xl text-emerald-400 mt-1">0</p></div>
             </div>
-            <div class="flex flex-wrap items-center gap-3 mb-6">
-                <input type="text" id="orders-search-input" class="spidey-input flex-grow min-w-[200px] text-sm" placeholder="Search by Order ID or tracking number...">
-                <select id="orders-status-filter" class="spidey-input text-sm" style="width:auto;">
+            <div class="orders-filter-row mb-6">
+                <input type="text" id="orders-search-input" class="spidey-input text-sm" placeholder="Search by Order ID or tracking number...">
+                <select id="orders-status-filter" class="spidey-input text-sm">
                     <option value="all">All Statuses</option>
                     <option value="Processing">Processing</option>
                     <option value="Shipped">Shipped</option>
@@ -1733,7 +1733,8 @@
                             </div>
 
                             <h4 class="text-lg font-semibold text-white mb-4">Order Progress:</h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left max-w-xl mx-auto">
+                            <div class="orders-timeline relative grid grid-cols-1 sm:grid-cols-3 gap-4 text-center max-w-xl mx-auto">
+                                <div class="timeline-track hidden sm:block"><div class="timeline-fill" style="width: ${order.status === 'Delivered' ? '100%' : (order.status === 'Shipped' ? '50%' : '8%')};"></div></div>
                                 <div class="tracking-step flex flex-col items-center ${order.status === 'Processing' ? 'active' : (order.dates.shipped || order.dates.delivered ? 'completed' : '')}" data-status="Processing">
                                     <div class="rounded-full h-12 w-12 flex items-center justify-center text-2xl mb-2">
                                         <i class="fas fa-box"></i>

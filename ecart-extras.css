@@ -130,3 +130,33 @@ body[data-suit="iron"] .spidey-btn-blue {
     border-color: var(--spidey-cyan);
     background: rgba(0, 225, 255, 0.08);
 }
+
+/* ORDERS FILTER ROW & PROGRESS TRACK */
+.orders-filter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 0.75rem;
+    align-items: center;
+}
+@media (max-width: 600px) {
+    .orders-filter-row { grid-template-columns: 1fr; }
+}
+.orders-timeline .tracking-step { position: relative; z-index: 2; }
+.timeline-track {
+    position: absolute;
+    top: 23px;
+    left: 16%;
+    right: 16%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(155, 185, 255, 0.2);
+    z-index: 1;
+    overflow: hidden;
+}
+.timeline-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--spidey-red), var(--spidey-cyan), #22f0a8);
+    box-shadow: 0 0 14px rgba(0, 225, 255, 0.55);
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
