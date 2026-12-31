@@ -529,8 +529,68 @@
     sync();
   }
 
+
+  /* ---------- Full-Bleed Auth Campaign Story Switcher ---------- */
+  function initCampaignSlider() {
+    const visual = document.querySelector('.campaign-visual');
+    const slides = document.querySelectorAll('.campaign-slide');
+    const tabs = document.querySelectorAll('.campaign-tab');
+    const eyebrow = document.getElementById('campaign-eyebrow');
+    const headline = document.getElementById('campaign-headline');
+    const caption = document.getElementById('campaign-caption');
+    if (!visual || !slides.length || !tabs.length) return;
+
+    const stories = [
+      {
+        eye: '01 / Streetwear Capsule',
+        title: 'Curated style,<br><em>effortlessly</em> delivered.',
+        copy: 'Oversized tees, street sneakers, artisan accessories & flagship tech — backed by 24/7 live support.'
+      },
+      {
+        eye: '02 / Artisanal Craft',
+        title: 'Details made to<br><em>stand apart.</em>',
+        copy: 'Hand-beaded clutches, minimal watches & elevated everyday carry crafted for lasting presence.'
+      },
+      {
+        eye: '03 / Ethnic Edit',
+        title: 'Heritage silhouettes,<br><em>modern</em> poise.',
+        copy: 'Embroidered kurtas, tailored jackets & festive staples delivered straight to your doorstep.'
+      }
+    ];
+
+    let idx = 0, paused = false, timer = null;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const setSlide = (n) => {
+      idx = n % stories.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+      tabs.forEach((t, i) => {
+        const on = i === idx;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      if (eyebrow) eyebrow.textContent = stories[idx].eye;
+      if (headline) headline.innerHTML = stories[idx].title;
+      if (caption) caption.textContent = stories[idx].copy;
+    };
+
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      setSlide(Number(t.dataset.story));
+      paused = true;
+    }));
+    visual.addEventListener('mouseenter', () => { paused = true; });
+    visual.addEventListener('mouseleave', () => { paused = false; });
+
+    if (!reduced) {
+      timer = setInterval(() => {
+        if (!paused && document.body.classList.contains('is-auth-mode')) setSlide(idx + 1);
+      }, 6000);
+    }
+    void timer;
+  }
+
   const boot = () => {
     initAuthUI();
+    initCampaignSlider();
     initScrollHelpers();
     initBagDrawer();
     initDealsAndSpotlight();

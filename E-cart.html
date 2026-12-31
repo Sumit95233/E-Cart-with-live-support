@@ -20,9 +20,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=15">
-    <script src="modern-store.js?v=15" defer></script>
-    <script src="live-support.js?v=15" defer></script>
+    <link rel="stylesheet" href="modern-store.css?v=16">
+    <script src="modern-store.js?v=16" defer></script>
+    <script src="live-support.js?v=16" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec-toast-stack" aria-live="polite" aria-atomic="true"></div>
@@ -70,45 +70,49 @@
     </header>
     <main class="max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-6 flex-grow">
         <section id="auth-section">
-            <div class="auth-split">
-                <aside class="auth-editorial-panel">
-                    <div class="auth-ed-top">
-                        <span class="auth-ed-brand"><span class="auth-ed-dot"></span>E-CART</span>
-                        <span class="auth-ed-issue">CURATED STORE &bull; 2026</span>
+            <div class="campaign-split">
+                <aside class="campaign-visual" aria-label="Featured seasonal collections">
+                    <div class="campaign-slides">
+                        <img src="oversize 4.jpg" alt="Oversized streetwear editorial look" class="campaign-slide is-active" data-slide="0">
+                        <img src="clutch .jpg" alt="Handcrafted beaded clutch lifestyle photo" class="campaign-slide" data-slide="1" loading="lazy">
+                        <img src="designer kurta 2.jpg" alt="Embroidered designer kurta portrait" class="campaign-slide" data-slide="2" loading="lazy">
                     </div>
-                    <div class="auth-ed-body">
-                        <h1 class="auth-ed-headline">Curated everyday<br><em>essentials,</em> delivered.</h1>
-                        <p class="auth-ed-lead">Apparel, street footwear, minimal accessories, and flagship electronics — picked for quality, backed by 24/7 live support.</p>
-                        <div class="auth-look-grid" aria-hidden="true">
-                            <figure class="auth-look-tile auth-look-tall">
-                                <img src="Designer Kurta.jpg" alt="Designer Kurta apparel" class="is-cover">
-                                <figcaption><span>Apparel</span><strong>₹3,000</strong></figcaption>
-                            </figure>
-                            <figure class="auth-look-tile auth-look-studio">
-                                <img src="bal .jpg" alt="New Balance 550 sneakers">
-                                <figcaption><span>Footwear</span><strong>₹6,000</strong></figcaption>
-                            </figure>
-                            <figure class="auth-look-tile auth-look-studio">
-                                <img src="i .jpg" alt="Apple iPhone 15 Pro Max">
-                                <figcaption><span>Tech</span><strong>₹90,000</strong></figcaption>
-                            </figure>
+                    <div class="campaign-scrim" aria-hidden="true"></div>
+                    <div class="campaign-top">
+                        <span class="campaign-wordmark"><span class="campaign-dot"></span>E-CART</span>
+                        <span class="campaign-issue">EDITORIAL EDIT &bull; 2026</span>
+                    </div>
+                    <div class="campaign-bottom">
+                        <span class="campaign-eyebrow" id="campaign-eyebrow">01 / Streetwear Capsule</span>
+                        <h1 class="campaign-headline" id="campaign-headline">Curated style,<br><em>effortlessly</em> delivered.</h1>
+                        <p class="campaign-caption" id="campaign-caption">Oversized tees, street sneakers, artisan accessories &amp; flagship tech — backed by 24/7 live support.</p>
+                        <div class="campaign-controls" role="tablist" aria-label="Switch featured look">
+                            <button type="button" class="campaign-tab is-active" role="tab" aria-selected="true" data-story="0">
+                                <span class="campaign-bar"><i></i></span>
+                                <span class="campaign-tab-label">01 Streetwear</span>
+                            </button>
+                            <button type="button" class="campaign-tab" role="tab" aria-selected="false" data-story="1">
+                                <span class="campaign-bar"><i></i></span>
+                                <span class="campaign-tab-label">02 Artisanal</span>
+                            </button>
+                            <button type="button" class="campaign-tab" role="tab" aria-selected="false" data-story="2">
+                                <span class="campaign-bar"><i></i></span>
+                                <span class="campaign-tab-label">03 Ethnic</span>
+                            </button>
                         </div>
-                    </div>
-                    <div class="auth-ed-meta">
-                        <span><strong>4.6 ★</strong> Avg Rating</span>
-                        <span><strong>68+</strong> Curated Items</span>
-                        <span><strong>Free</strong> Express Shipping</span>
-                        <span><strong>30-Day</strong> Returns</span>
                     </div>
                 </aside>
                 <div class="auth-form-panel">
                     <div class="auth-form-inner">
-                        <div class="flex items-center gap-2.5 mb-6">
+                        <div class="flex items-center gap-3 mb-7">
                             <span class="ec-brand-mark"><i class="fas fa-bag-shopping"></i></span>
-                            <span class="text-xs font-bold uppercase tracking-[0.16em] text-[#c94b35]">Member Access</span>
+                            <div>
+                                <p class="text-sm font-bold text-[#12261e] leading-none">E-Cart</p>
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#c94b35] mt-1">Member Access</p>
+                            </div>
                         </div>
                         <h2 id="auth-title" class="auth-form-title">Welcome back.</h2>
-                        <p id="auth-subtitle-mini" class="text-sm text-[#5f7368] mt-1">Sign in to view your bag, wishlist, and live order tracking.</p>
+                        <p id="auth-subtitle-mini" class="text-sm text-[#4f6358] mt-1.5 leading-relaxed">Sign in to view your bag, wishlist, and live order tracking.</p>
                         <div class="auth-underline-tabs" role="tablist" aria-label="Account mode">
                             <button type="button" class="auth-tab-btn is-active" data-auth-tab="login">Sign In</button>
                             <button type="button" class="auth-tab-btn" data-auth-tab="register">Register</button>
@@ -123,7 +127,7 @@
                         <form id="register-form" class="space-y-3 hidden">
                             <div><label for="register-username" class="ec-label">Username</label><div class="ec-input-wrap"><i class="fas fa-user-plus ec-input-icon"></i><input type="text" id="register-username" placeholder="Choose a username" autocomplete="username" required></div></div>
                             <div><label for="register-email" class="ec-label">Email</label><div class="ec-input-wrap"><i class="fas fa-envelope ec-input-icon"></i><input type="email" id="register-email" placeholder="you@example.com" autocomplete="email" required></div></div>
-                            <div><label for="register-password" class="ec-label">Password</label><div class="ec-input-wrap"><i class="fas fa-lock ec-input-icon"></i><input type="password" id="register-password" placeholder="Create a strong password" autocomplete="new-password" required><button type="button" class="ec-eye-btn" data-target="register-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div><div class="pw-strength-track"><div id="pw-strength-fill" class="pw-strength-fill"></div></div><p id="pw-strength-label" class="text-[11px] mt-1 font-medium text-[#5f7368]"></p></div>
+                            <div><label for="register-password" class="ec-label">Password</label><div class="ec-input-wrap"><i class="fas fa-lock ec-input-icon"></i><input type="password" id="register-password" placeholder="Create a strong password" autocomplete="new-password" required><button type="button" class="ec-eye-btn" data-target="register-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div><div class="pw-strength-track"><div id="pw-strength-fill" class="pw-strength-fill"></div></div><p id="pw-strength-label" class="text-[11px] mt-1 font-medium text-[#4f6358]"></p></div>
                             <div><label for="register-confirm-password" class="ec-label">Confirm Password</label><div class="ec-input-wrap"><i class="fas fa-shield-halved ec-input-icon"></i><input type="password" id="register-confirm-password" placeholder="Confirm password" autocomplete="new-password" required><button type="button" class="ec-eye-btn" data-target="register-confirm-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div></div>
                             <button type="submit" class="auth-submit-btn"><span id="register-button-text">Create Account</span><span class="btn-arrow"><i class="fas fa-arrow-right text-[11px]"></i></span><div id="register-spinner" class="spinner hidden"></div></button>
                             <p id="register-status" class="text-center text-sm font-medium"></p>
@@ -135,7 +139,11 @@
                         </form>
                         <div class="auth-divider"><span>OR</span></div>
                         <button type="button" id="demo-login-btn" class="auth-demo-pill"><i class="fas fa-arrow-up-right-from-square text-xs"></i><span>Explore Demo Store (AlexRivera)</span></button>
-                        <p class="text-[11px] text-[#7a8a81] text-center mt-5">Secure local session &bull; Cart, wishlist &amp; orders stay saved in your browser.</p>
+                        <div class="auth-foot-note">
+                            <span><i class="fas fa-truck-fast text-[#1b7a50]"></i> Free Delivery</span>
+                            <span><i class="fas fa-rotate-left text-[#c94b35]"></i> 30-Day Returns</span>
+                            <span><i class="fas fa-headset text-[#143628]"></i> 24/7 Support</span>
+                        </div>
                         <div class="hidden"><button type="button" id="toggle-register">Register</button><button type="button" id="toggle-forgot-password">Forgot</button><button type="button" id="back-to-login">Back</button></div>
                     </div>
                 </div>

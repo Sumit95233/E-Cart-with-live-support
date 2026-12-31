@@ -1229,3 +1229,184 @@ body.is-auth-mode .auth-moodboard { display: none !important; }
   .auth-ed-meta { gap: 0.5rem 1rem; font-size: 0.7rem; }
   .auth-form-panel { padding: 2.25rem 1.35rem 3rem; }
 }
+
+/* =========================================================
+   FULL-BLEED EDITORIAL CAMPAIGN LOGIN (FRONTEND-DESIGN + PRO MAX)
+   Edge-to-edge lifestyle photography, smooth CSS crossfade, zero lag
+   ========================================================= */
+.campaign-split {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(380px, 0.88fr);
+}
+.campaign-visual {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #0e291e;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.75rem, 3.8vw, 3.5rem);
+}
+.campaign-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.campaign-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: saturate(0.95) contrast(1.03);
+}
+.campaign-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.campaign-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(11, 33, 24, 0.62) 0%, rgba(11, 33, 24, 0.14) 36%, rgba(11, 33, 24, 0.32) 60%, rgba(11, 33, 24, 0.92) 100%),
+    radial-gradient(circle at 90% 10%, rgba(232, 100, 76, 0.24), transparent 46%);
+}
+.campaign-top, .campaign-bottom { position: relative; z-index: 2; }
+.campaign-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.campaign-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: #fffaf0;
+}
+.campaign-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.campaign-issue {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(255, 250, 240, 0.84);
+}
+.campaign-bottom { max-width: 560px; }
+.campaign-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffb8a8;
+  margin-bottom: 0.6rem;
+}
+.campaign-headline {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.35rem, 4.4vw, 3.9rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: #fffaf0;
+  margin: 0 0 0.75rem;
+}
+.campaign-headline em {
+  font-style: italic;
+  color: #f68d77;
+  font-weight: 500;
+}
+.campaign-caption {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(255, 250, 240, 0.86);
+  max-width: 440px;
+  margin: 0 0 1.45rem;
+}
+.campaign-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 480px;
+}
+.campaign-tab {
+  background: transparent;
+  border: none;
+  padding: 0.35rem 0;
+  text-align: left;
+  cursor: pointer;
+  color: rgba(255, 250, 240, 0.62);
+  transition: color 180ms ease;
+}
+.campaign-tab:hover, .campaign-tab.is-active { color: #fffaf0; }
+.campaign-bar {
+  display: block;
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.28);
+  overflow: hidden;
+  margin-bottom: 0.45rem;
+}
+.campaign-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.campaign-tab.is-active .campaign-bar i { width: 100%; }
+.campaign-tab-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.auth-foot-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #dfd2ba;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #4f6358;
+}
+.auth-foot-note span { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+/* Cohesive Storefront Blend: white-bg cutouts melt cleanly into Pearl Cream studio cards */
+.hero-tile img, .lookbook-stage img, .spotlight-card img, .recent-item-card img {
+  mix-blend-mode: multiply;
+}
+.hero-tile, .lookbook-stage { background: #fbf6ec !important; }
+
+/* Uniform 48px touch-friendly input/button heights (ui-ux-pro-max / ui-review coherence) */
+.auth-form-inner .ec-input-wrap input, .auth-submit-btn, .auth-demo-pill { height: 48px !important; }
+
+@media (max-width: 920px) {
+  .campaign-split { grid-template-columns: 1fr; }
+  .campaign-visual { min-height: 430px; padding: 1.4rem 1.3rem 1.65rem; }
+  .campaign-headline { font-size: 2.25rem; }
+  .campaign-caption { font-size: 0.86rem; margin-bottom: 1.1rem; }
+  .campaign-tab-label { font-size: 0.66rem; }
+  .auth-form-panel { padding: 2.25rem 1.35rem 2.75rem; }
+}
