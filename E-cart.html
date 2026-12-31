@@ -112,6 +112,7 @@
                         </div>
                         <div class="py-2 space-y-1 text-sm">
                             <button type="button" id="popover-orders-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-box text-cyan-400 w-4"></i> My Orders</button>
+                            <button type="button" id="popover-addresses-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-location-dot text-amber-400 w-4"></i> Address Book</button>
                             <button type="button" id="popover-wishlist-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-heart text-red-400 w-4"></i> Saved Wishlist</button>
                             <button type="button" id="popover-support-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-headset text-emerald-400 w-4"></i> Live Support</button>
                         </div>
@@ -358,7 +359,14 @@
             </div>
             <div id="step-2-content" class="hidden">
                 <h3 class="text-xl font-semibold text-white mb-4 text-center">Review Your Order</h3>
-                <div id="review-order-summary" class="max-h-48 overflow-y-auto pr-2 space-y-3 mb-4"></div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10 mb-3">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-cyan-300"><i class="fas fa-location-dot mr-1"></i> Deliver To</span>
+                        <button type="button" id="checkout-manage-addr-btn" class="text-[11px] text-blue-300 hover:text-cyan-300 font-semibold">Manage</button>
+                    </div>
+                    <select id="checkout-address-select" class="spidey-input text-xs py-2"></select>
+                </div>
+                <div id="review-order-summary" class="max-h-40 overflow-y-auto pr-2 space-y-3 mb-4"></div>
                 <div class="p-3 rounded-xl bg-white/5 border border-white/10 mb-4">
                     <div class="flex gap-2">
                         <input type="text" id="promo-code-input" class="spidey-input text-xs sm:text-sm uppercase" placeholder="Promo: SPIDEY20, WEB10, FIRST500">
@@ -460,6 +468,27 @@
             <h3 id="message-modal-title" class="font-hero text-2xl text-white mb-3"></h3>
             <p id="message-modal-content" class="text-slate-300 mb-6 text-sm sm:text-base"></p>
             <button id="message-modal-close-btn" class="spidey-btn-primary px-8 py-2.5">OK</button>
+        </div>
+    </div>
+
+    <div id="address-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-content spidey-modal-content p-6 sm:p-7 max-w-lg w-full relative transform scale-95 opacity-0 max-h-[88vh] overflow-y-auto">
+            <button type="button" id="close-address-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-red-400 text-2xl"><i class="fas fa-times-circle"></i></button>
+            <h3 class="spidey-section-title text-2xl font-bold mb-4 text-center">Address Book</h3>
+            <div id="saved-addresses-list" class="space-y-2.5 mb-5"></div>
+            <form id="add-address-form" class="space-y-3 border-t border-white/15 pt-4">
+                <p class="text-xs font-bold tracking-wider uppercase text-cyan-300">Add New Delivery Address</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input type="text" id="addr-name" class="spidey-input text-sm py-2" placeholder="Full Name" required>
+                    <input type="tel" id="addr-phone" class="spidey-input text-sm py-2" placeholder="Phone Number" required>
+                </div>
+                <input type="text" id="addr-line" class="spidey-input text-sm py-2" placeholder="House / Street / Landmark" required>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <input type="text" id="addr-city" class="spidey-input text-sm py-2" placeholder="City" required>
+                    <input type="text" id="addr-pin" class="spidey-input text-sm py-2" placeholder="Pincode" maxlength="6" required>
+                </div>
+                <button type="submit" class="spidey-btn-primary w-full py-2.5 text-sm">Save Address</button>
+            </form>
         </div>
     </div>
 
@@ -920,6 +949,101 @@
             const finalTotalDisplay = document.getElementById('final-total');
             const selectedPaymentMethodDisplay = document.getElementById('selected-payment-method-display');
             let selectedPaymentMethod = null;
+
+            // Saved Address Book
+            const ADDR_KEY = 'ecartAddresses';
+            let addresses = JSON.parse(localStorage.getItem(ADDR_KEY) || '[]');
+            const addressModal = document.getElementById('address-modal');
+            function saveAddresses() {
+                localStorage.setItem(ADDR_KEY, JSON.stringify(addresses));
+                syncCheckoutAddressSelect();
+            }
+            function renderAddressesList() {
+                const box = document.getElementById('saved-addresses-list');
+                if (!box) return;
+                if (!addresses.length) {
+                    box.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">No saved addresses yet. Add one below!</p>';
+                    return;
+                }
+                box.innerHTML = addresses.map(a => `
+                    <div class="address-card ${a.isDefault ? 'is-default' : ''}">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="text-xs text-slate-200 leading-relaxed">
+                                <p class="font-bold text-white">${escapeHtml(a.name)} <span class="text-slate-400 font-normal">&bull; ${escapeHtml(a.phone)}</span> ${a.isDefault ? '<span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">DEFAULT</span>' : ''}</p>
+                                <p class="text-slate-300 mt-0.5">${escapeHtml(a.line)}, ${escapeHtml(a.city)} - ${escapeHtml(a.pin)}</p>
+                            </div>
+                            <div class="flex gap-1.5 flex-shrink-0">
+                                ${!a.isDefault ? `<button type="button" class="addr-default-btn text-[11px] px-2 py-1 rounded bg-white/10 hover:bg-cyan-500/30 text-cyan-200" data-id="${a.id}">Default</button>` : ''}
+                                <button type="button" class="addr-del-btn text-[11px] px-2 py-1 rounded bg-white/10 hover:bg-red-500/40 text-red-300" data-id="${a.id}"><i class="fas fa-trash-can"></i></button>
+                            </div>
+                        </div>
+                    </div>`).join('');
+            }
+            function syncCheckoutAddressSelect() {
+                const sel = document.getElementById('checkout-address-select');
+                if (!sel) return;
+                if (!addresses.length) {
+                    sel.innerHTML = '<option value="">Standard Delivery (add address in Manage)</option>';
+                    return;
+                }
+                sel.innerHTML = addresses.map(a => `<option value="${a.id}" ${a.isDefault ? 'selected' : ''}>${escapeHtml(a.name)} — ${escapeHtml(a.line)}, ${escapeHtml(a.city)} (${escapeHtml(a.pin)})</option>`).join('');
+            }
+            function openAddressModal() {
+                accountPopover?.classList.add('hidden');
+                renderAddressesList();
+                addressModal?.classList.remove('hidden');
+                document.documentElement.classList.add('no-scroll');
+                document.body.classList.add('no-scroll');
+                setTimeout(() => {
+                    const mc = addressModal?.querySelector('.modal-content');
+                    mc?.classList.remove('scale-95', 'opacity-0'); mc?.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            }
+            function closeAddressModal() {
+                const mc = addressModal?.querySelector('.modal-content');
+                mc?.classList.add('scale-95', 'opacity-0'); mc?.classList.remove('scale-100', 'opacity-100');
+                setTimeout(() => {
+                    addressModal?.classList.add('hidden');
+                    if (checkoutModal.classList.contains('hidden')) {
+                        document.documentElement.classList.remove('no-scroll');
+                        document.body.classList.remove('no-scroll');
+                    }
+                }, 250);
+            }
+            document.getElementById('popover-addresses-btn')?.addEventListener('click', openAddressModal);
+            document.getElementById('checkout-manage-addr-btn')?.addEventListener('click', openAddressModal);
+            document.getElementById('close-address-modal-btn')?.addEventListener('click', closeAddressModal);
+            addressModal?.addEventListener('click', (e) => { if (e.target === addressModal) closeAddressModal(); });
+            document.getElementById('add-address-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const entry = {
+                    id: 'ADDR' + Date.now(),
+                    name: document.getElementById('addr-name').value.trim(),
+                    phone: document.getElementById('addr-phone').value.trim(),
+                    line: document.getElementById('addr-line').value.trim(),
+                    city: document.getElementById('addr-city').value.trim(),
+                    pin: document.getElementById('addr-pin').value.trim(),
+                    isDefault: addresses.length === 0
+                };
+                addresses.push(entry);
+                saveAddresses(); renderAddressesList(); e.target.reset();
+                showToast('Address Saved', `${entry.city} (${entry.pin}) ready for checkout.`, 'success');
+            });
+            document.getElementById('saved-addresses-list')?.addEventListener('click', (e) => {
+                const def = e.target.closest('.addr-default-btn');
+                if (def) {
+                    addresses.forEach(a => { a.isDefault = a.id === def.dataset.id; });
+                    saveAddresses(); renderAddressesList(); return;
+                }
+                const del = e.target.closest('.addr-del-btn');
+                if (del) {
+                    addresses = addresses.filter(a => a.id !== del.dataset.id);
+                    if (addresses.length && !addresses.some(a => a.isDefault)) addresses[0].isDefault = true;
+                    saveAddresses(); renderAddressesList();
+                }
+            });
+            syncCheckoutAddressSelect();
+
             let appliedCoupon = null;
             const COUPONS = {
                 SPIDEY20: { type: 'percent', value: 20, label: '20% OFF Spider-Verse Special' },
@@ -1498,6 +1622,7 @@
                     status: 'Processing',
                     paymentMethod: paymentMethod,
                     items: JSON.parse(JSON.stringify(cart)), // Deep copy cart items
+                    address: (() => { const id = document.getElementById('checkout-address-select')?.value; const a = addresses.find(x => x.id === id); return a ? `${a.name} (${a.phone}), ${a.line}, ${a.city} - ${a.pin}` : 'Standard Delivery'; })(),
                     subtotal: computeTotals().subtotal, discount: computeTotals().discount, coupon: appliedCoupon, total: computeTotals().final,
                     dates: {
                         placed: today.toLocaleDateString(),
@@ -1575,7 +1700,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <p class="text-sm font-semibold text-slate-300">Estimated Delivery: <span class="text-cyan-300 font-normal">${order.estimatedDelivery}</span></p>
+                                <p class="text-sm font-semibold text-slate-300">Estimated Delivery: <span class="text-cyan-300 font-normal">${order.estimatedDelivery}</span></p>${order.address ? `<p class="text-xs text-slate-400 mt-1"><i class="fas fa-location-dot text-red-400 mr-1"></i>${escapeHtml(order.address)}</p>` : ''}
                             </div>
 
                             <h4 class="text-lg font-semibold text-white mb-4">Order Progress:</h4>
