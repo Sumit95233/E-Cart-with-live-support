@@ -20,9 +20,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=21">
-    <script src="modern-store.js?v=21" defer></script>
-    <script src="live-support.js?v=21" defer></script>
+    <link rel="stylesheet" href="modern-store.css?v=22">
+    <script src="modern-store.js?v=22" defer></script>
+    <script src="live-support.js?v=22" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec-toast-stack" aria-live="polite" aria-atomic="true"></div>
@@ -198,7 +198,7 @@
                 <div class="ec-trust-bar-item"><i class="fas fa-headset"></i><div><strong>Live Support</strong><span>Instant order assistance</span></div></div>
             </div>
             <div class="deal-ticker">
-                <div class="flex items-center gap-2.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-[#e8644c] text-white text-[10px] font-bold tracking-wider uppercase">Limited Offer</span><span class="text-sm text-slate-800 font-medium">Get <strong>20% OFF</strong> sitewide with code <strong>SAVE20</strong></span></div>
+                <div class="flex items-center gap-2.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-[#b83d28] text-white text-[11px] font-bold tracking-wider uppercase">Limited Offer</span><span class="text-sm text-slate-800 font-medium">Get <strong>20% OFF</strong> sitewide with code <strong>SAVE20</strong></span></div>
                 <div class="flex items-center gap-2"><span id="deal-countdown" class="deal-clock" aria-label="Offer countdown">02:42:18</span><button type="button" data-copy-code="SAVE20" class="ec-btn-accent !py-1.5 !px-3.5 !text-xs"><i class="fas fa-copy"></i> Copy</button></div>
             </div>
             <div id="spotlight-grid" class="spotlight-grid"></div>
@@ -346,7 +346,7 @@
         <div class="modal-content ec-modal-content p-5 sm:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative transform scale-95 opacity-0">
             <button id="close-product-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-xl"><i class="fas fa-xmark"></i></button>
             <div class="flex flex-col md:flex-row gap-6 items-start">
-                <div class="md:w-1/2 w-full flex flex-col items-center"><div class="modal-image-stage"><img id="product-modal-image" src="" alt="Product Image"></div><div id="product-thumbnails-container" class="flex flex-wrap justify-center gap-2"></div></div>
+                <div class="md:w-1/2 w-full flex flex-col items-center"><div class="modal-image-stage"><img id="product-modal-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Product Image"></div><div id="product-thumbnails-container" class="flex flex-wrap justify-center gap-2"></div></div>
                 <div class="md:w-1/2 w-full text-center md:text-left">
                     <h2 id="product-modal-name" class="text-2xl font-extrabold text-slate-900 mb-1.5 pr-8"></h2>
                     <div class="flex items-center justify-center md:justify-start mb-3"><div id="product-modal-stars" class="text-amber-500 text-sm mr-2"></div><span id="product-modal-reviews-count" class="text-slate-500 text-xs"></span></div>
@@ -359,7 +359,7 @@
                 </div>
             </div>
             <div class="reviews-panel">
-                <div class="flex items-center justify-between mb-3"><h4 class="text-sm font-bold text-slate-900">Customer Reviews</h4><span id="modal-user-reviews-count" class="text-xs text-slate-500"></span></div>
+                <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-slate-900">Customer Reviews</h3><span id="modal-user-reviews-count" class="text-xs text-slate-500"></span></div>
                 <form id="product-review-form" class="mb-3 space-y-2"><div class="flex items-center justify-between gap-2"><span class="text-xs text-slate-600 font-semibold">Your Rating:</span><div class="star-picker" id="review-star-picker"><button type="button" data-star="1">★</button><button type="button" data-star="2">★</button><button type="button" data-star="3">★</button><button type="button" data-star="4">★</button><button type="button" data-star="5" class="is-lit">★</button></div></div><div class="flex gap-2"><input type="text" id="review-comment-input" class="ec-input !text-xs !py-2" placeholder="Write a short review..." required><button type="submit" class="ec-btn-secondary !py-1.5 !px-3.5 !text-xs">Post</button></div></form>
                 <div id="product-reviews-list" class="space-y-2"></div>
             </div>
