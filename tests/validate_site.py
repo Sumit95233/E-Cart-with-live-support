@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 errors = []
 
 # 1. Check required files exist
-required = ["E-cart.html", "index.html", "spiderverse-3d.css", "spiderverse-3d.js", "fluid-motion.css", "fluid-motion.js", "live-support.js", "ecart-extras.css", "ecart-extras.js", "package.json", "vercel.json", "manifest.webmanifest", "README.md"]
+required = ["E-cart.html", "index.html", "spiderverse-3d.css", "spiderverse-3d.js", "fluid-motion.css", "fluid-motion.js", "live-support.js", "ecart-extras.css", "ecart-extras.js", "package.json", "vercel.json", "manifest.webmanifest", "README.md", "404.html", "robots.txt", "sitemap.xml"]
 for f in required:
     if not (ROOT / f).is_file():
         errors.append(f"Missing required file: {f}")

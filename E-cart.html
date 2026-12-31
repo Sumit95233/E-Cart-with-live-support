@@ -345,14 +345,25 @@
         </section>
     </main>
 
-    <footer class="spidey-footer text-white py-8 mt-12">
-        <div class="container mx-auto px-6 text-center">
-            <div class="flex justify-center space-x-6 mb-5">
-                <a href="https://www.instagram.com/_sumit__1107/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-red-400 transition-colors duration-300"><i class="fab fa-instagram text-2xl"></i></a>
-                <a href="https://www.linkedin.com/in/sumit-raj-29402828b" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-cyan-400 transition-colors duration-300"><i class="fab fa-linkedin-in text-2xl"></i></a>
+    <footer class="spidey-footer text-white py-10 mt-14">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-white/10">
+                <div class="text-center md:text-left">
+                    <p class="font-hero text-xl spidey-gradient-text">E-Cart 3D</p>
+                    <p class="text-xs text-slate-400 mt-1">Spider-Verse Edition &bull; Built with Three.js, Motion 11, GSAP &amp; Lenis</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-5 text-sm text-slate-300">
+                    <a href="#hero-section" class="hover:text-cyan-300 transition-colors" onclick="event.preventDefault();document.getElementById('nav-home-link')?.click();">Home</a>
+                    <a href="#orders-section" class="hover:text-cyan-300 transition-colors" onclick="event.preventDefault();document.getElementById('orders-nav-link')?.click();">Orders</a>
+                    <a href="#customer-support-section" class="hover:text-cyan-300 transition-colors" onclick="event.preventDefault();document.getElementById('customer-support-nav-link')?.click();">Live Support</a>
+                </div>
+                <div class="flex space-x-5">
+                    <a href="https://www.instagram.com/_sumit__1107/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-slate-400 hover:text-red-400 transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="https://www.linkedin.com/in/sumit-raj-29402828b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-slate-400 hover:text-cyan-400 transition-colors"><i class="fab fa-linkedin-in text-xl"></i></a>
+                    <a href="https://github.com/Sumit95233/E-Cart-with-live-support" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-github text-xl"></i></a>
+                </div>
             </div>
-            <p class="text-slate-300 font-medium">&copy; 2026 E-Cart &mdash; Spider-Verse 3D Edition. All rights reserved.</p>
-            <p class="text-slate-400 text-sm mt-1">Designed by SMP by ELITE CODERS</p>
+            <p class="text-center text-slate-400 text-xs mt-5">&copy; 2026 E-Cart &mdash; Spider-Verse 3D Edition. Designed by Sumit Raj.</p>
         </div>
     </footer>
 
@@ -2108,7 +2119,7 @@
                     const productCard = `
                         <div class="product-card p-5 flex flex-col items-center justify-between cursor-pointer group"
                              data-product='${productDataAttr.replace(/'/g, "&#39;")}'>
-                            <span class="rating-pill"><i class="fas fa-star mr-1"></i>${(item.rating || 4.5).toFixed(1)}</span>
+                            <span class="rating-pill"><i class="fas fa-star mr-1"></i>${(item.rating || 4.5).toFixed(1)}${(item.rating || 0) >= 4.7 ? ' <span class="text-white/90">&bull; TOP</span>' : ''}</span>
                             <button type="button" class="wishlist-toggle-btn ${wishlist.includes(productId) ? 'is-liked' : ''}" data-id="${productId}" data-name="${escapeHtml(item.name)}" aria-label="Save to wishlist"><i class="${wishlist.includes(productId) ? 'fas' : 'far'} fa-heart"></i></button>
                             <div class="product-stage">
                                 <img src="${imageUrl}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x200/b80f24/ffffff?text=E-Cart';" alt="${escapeHtml(item.name)}">
