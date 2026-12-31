@@ -1,11 +1,11 @@
-// E-Cart — Lightweight Offline-Ready Service Worker
-const CACHE = 'ecart-v12';
+// E-Cart — Offline-Ready Service Worker (network-first for code, cache-first for images)
+const CACHE = 'ecart-v13';
 const SHELL = [
   './',
   './E-cart.html',
-  './modern-store.css',
-  './modern-store.js',
-  './live-support.js',
+  './modern-store.css?v=13',
+  './modern-store.js?v=13',
+  './live-support.js?v=13',
   './manifest.webmanifest'
 ];
 
@@ -29,15 +29,24 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  if (e.request.headers.get('accept')?.includes('text/html') || url.pathname.endsWith('.html')) {
+  const isCode =
+    e.request.headers.get('accept')?.includes('text/html') ||
+    /\.(?:html|css|js|webmanifest)$/i.test(url.pathname) ||
+    url.pathname === '/';
+
+  if (isCode) {
+    // Always fetch latest HTML/CSS/JS atomically; fall back to cache when offline
     e.respondWith(
-      fetch(e.request).then((res) => {
-        const clone = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, clone));
+      fetch(e.request, { cache: 'no-cache' }).then((res) => {
+        if (res.ok) {
+          const clone = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, clone));
+        }
         return res;
-      }).catch(() => caches.match(e.request).then((r) => r || caches.match('./E-cart.html')))
+      }).catch(() => caches.match(e.request).then((r) => r || (url.pathname.endsWith('.html') ? caches.match('./E-cart.html') : undefined)))
     );
   } else {
+    // Product images stay cache-first for instant loads
     e.respondWith(
       caches.match(e.request).then((cached) => cached || fetch(e.request).then((res) => {
         if (res.ok) {
