@@ -52,3 +52,12 @@ package.json         # Clean dev/start scripts (zero unused dependencies)
 ## Security Note
 
 Never commit API keys into client-side HTML/JS. Use the optional in-browser gear menu inside the Live Support drawer if you want to connect your own Gemini API key locally.
+
+## Extra Pro Features (`ecart-extras.js`, `ecart-extras.css`)
+
+- **Spider-Suit Theme Switcher** — switch live between **Classic (Red/Blue)**, **Miles Morales (Red/Violet/Teal)**, and **Iron Spider (Crimson/Gold)**, synced dynamically with the Three.js 3D lighting & rings.
+- **Max Price Range Slider** — live ceiling slider right inside the catalog toolbar (`₹500`–`₹90,000`).
+- **Recently Viewed Strip** — tracks your last 6 opened products in `localStorage`.
+- **Interactive Product Reviews & Ratings** — post 1–5★ verified-note reviews inside any Quick-View modal.
+- **Saved Address Book** — add/delete/set default shipping addresses and select them at checkout (shown in Orders & printable invoices).
+- **Automated Quality CI** — `python tests/validate_site.py` runs via GitHub Actions on every push/PR (verifies exact-case asset paths, JSON configs, JS syntax, and zero leaked API keys).
