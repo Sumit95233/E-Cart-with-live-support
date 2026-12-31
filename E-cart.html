@@ -30,7 +30,9 @@
     <script src="ecart-compare.js" defer></script>
     <link rel="stylesheet" href="ecart-beast.css">
     <link rel="stylesheet" href="ecart-scroll-ux.css">
+    <link rel="stylesheet" href="ecart-flagship.css">
     <script src="ecart-scroll-ux.js" defer></script>
+    <script src="ecart-flagship.js" defer></script>
     <script src="ecart-sound.js" defer></script>
     <script src="ecart-beast.js" defer></script>
     <script src="ecart-extras.js" defer></script>
@@ -87,7 +89,7 @@
   <path d="M26 24 L17 17 L13 8M38 24 L47 17 L51 8M26 39 L17 47 L15 57M38 39 L47 47 L49 57" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M25 28 L13 24 L7 16M39 28 L51 24 L57 16M24 33 L12 37 L7 47M40 33 L52 37 L57 47" stroke="#00e1ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></span>
-                <span class="font-hero text-2xl sm:text-3xl spidey-glitch spidey-gradient-text" data-text="E-Cart">E-Cart</span>
+                <span class="font-hero text-xl sm:text-2xl spidey-glitch spidey-gradient-text whitespace-nowrap" data-text="E-Cart">E-Cart</span>
             </a>
             <nav class="flex items-center flex-wrap gap-1 sm:gap-2">
                 <a href="#" id="nav-home-link" class="spidey-nav-link">Home</a>
@@ -338,7 +340,8 @@
                 <div class="bento-tile bento-span-5">
                     <span class="bento-icon-badge"><i class="fas fa-bolt"></i></span>
                     <h3 class="font-hero text-xl text-white mb-2">2-Step Express Checkout</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">Stripe-style side-by-side summary with saved delivery addresses, UPI QR, Card validation, COD, and instant promo codes (<code class="bento-code">SPIDEY20</code>, <code class="bento-code">WEB10</code>, <code class="bento-code">FIRST500</code>).</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">Stripe-style side-by-side summary with saved delivery addresses, UPI QR, Card validation, COD, and instant promo codes — tap to copy:</p>
+                    <div class="bento-promo-row"><button type="button" class="bento-promo-pill" data-copy-code="SPIDEY20"><i class="fas fa-tag text-[10px] text-cyan-300"></i>SPIDEY20 <small>20% OFF</small></button><button type="button" class="bento-promo-pill" data-copy-code="WEB10"><i class="fas fa-tag text-[10px] text-cyan-300"></i>WEB10 <small>10% OFF</small></button><button type="button" class="bento-promo-pill" data-copy-code="FIRST500"><i class="fas fa-tag text-[10px] text-emerald-300"></i>FIRST500 <small>₹500 OFF</small></button></div>
                     <button type="button" onclick="document.getElementById('cart-button')?.click();" class="bento-cta mt-5">Open Shopping Bag <i class="fas fa-bag-shopping ml-1.5"></i></button>
                 </div>
                 <div class="bento-tile bento-span-6">
@@ -2251,7 +2254,6 @@
                 heroSection.classList.remove('hidden');
                 document.getElementById('spidey-marquee-band')?.classList.remove('hidden');
                 document.getElementById('editorial-bento')?.classList.remove('hidden');
-                document.getElementById('spidey-marquee-band')?.classList.remove('hidden');
                 categoriesSection.classList.remove('hidden');
                 window.FluidMotion?.fluidStaggerCards(categoriesSection, '.spidey-category-card');
                 productListingSection.classList.add('hidden'); // Hide the entire product listing
