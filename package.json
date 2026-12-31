@@ -1,5 +1,10 @@
 {
-  "dependencies": {
-    "bootstrap": "^5.3.8"
+  "name": "e-cart-with-live-support",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Spider-Verse 3D E-Cart storefront with persistent cart, promo codes, order tracking and live support chat.",
+  "scripts": {
+    "dev": "python -m http.server 5500 --bind 127.0.0.1",
+    "start": "npx --yes serve -l 5500 ."
   }
 }
