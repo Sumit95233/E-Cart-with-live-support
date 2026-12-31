@@ -3,628 +3,316 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b80f24'/%3E%3Cpath d='M32 18l-5 7 5 4 5-4zm0 12l-8 8 8 12 8-12z' fill='%23fff'/%3E%3Cpath d='M25 28L13 24 7 16m32 12l12-4 6-8M24 33l-12 4-5 10m33-14l12 4 5 10' stroke='%2300e1ff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-        <meta name="theme-color" content="#ff1e38">
-    <meta name="description" content="E-Cart — Spider-Verse 3D Edition e-commerce storefront with Three.js visuals, Motion fluid blur, promo checkout and live support.">
-    <meta property="og:title" content="E-Cart — Spider-Verse 3D Edition">
-    <meta property="og:description" content="Interactive 3D e-commerce experience with live support, persistent cart, wishlist, reviews and instant checkout.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M21 26h22l-2 22H23l-2-22z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 26v-4a6 6 0 0 1 12 0v4' fill='none' stroke='%2360a5fa' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="E-Cart — Modern online shopping for fashion, footwear, accessories, and electronics with fast checkout, order tracking, and 24/7 live support.">
+    <meta property="og:title" content="E-Cart — Modern Fashion, Footwear &amp; Tech Store">
+    <meta property="og:description" content="Curated apparel, shoes, accessories, and electronics with promo checkout, wishlist, reviews, and live support.">
     <meta property="og:type" content="website">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="canonical" href="https://e-cart-with-live-support.vercel.app/E-cart.html">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"OnlineStore","name":"E-Cart — Spider-Verse 3D Edition","url":"https://e-cart-with-live-support.vercel.app/","description":"Interactive 3D e-commerce storefront with clothes, shoes, accessories, electronics, promo checkout and live support."}
+    {"@context":"https://schema.org","@type":"OnlineStore","name":"E-Cart","url":"https://e-cart-with-live-support.vercel.app/","description":"Online storefront for clothing, footwear, accessories, and electronics with express checkout and live support."}
     </script>
-
-    <title>E-Cart — Spider-Verse 3D Edition</title>
+    <title>E-Cart — Fashion, Footwear &amp; Tech Store</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Russo+One&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
-    <link rel="stylesheet" href="spiderverse-3d.css">
-    <link rel="stylesheet" href="fluid-motion.css">
-    <link rel="stylesheet" href="ecart-extras.css">
-    <link rel="stylesheet" href="ecart-pro-suite.css">
-    <script src="ecart-command.js" defer></script>
-    <script src="ecart-compare.js" defer></script>
-    <link rel="stylesheet" href="ecart-beast.css">
-    <link rel="stylesheet" href="ecart-scroll-ux.css">
-    <link rel="stylesheet" href="ecart-flagship.css">
-    <script src="ecart-scroll-ux.js" defer></script>
-    <script src="ecart-flagship.js" defer></script>
-    <script src="ecart-sound.js" defer></script>
-    <script src="ecart-beast.js" defer></script>
-    <script src="ecart-extras.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-    <script type="module" src="fluid-motion.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="modern-store.css">
+    <script src="modern-store.js" defer></script>
     <script src="live-support.js" defer></script>
-    <script type="module" src="spiderverse-3d.js"></script>
 </head>
 <body class="flex flex-col min-h-screen">
-    <canvas id="spidey-webgl-canvas" aria-hidden="true"></canvas>
-    <div class="spidey-halftone-overlay" aria-hidden="true"></div>
-    <div class="spidey-scanlines" aria-hidden="true"></div>
-    <canvas id="spidey-fx-canvas" aria-hidden="true"></canvas>
-    <div id="spidey-warp-flash" class="spidey-warp-flash" aria-hidden="true"></div>
-    <div id="spidey-scroll-progress" aria-hidden="true"></div>
-    <div class="fluid-aurora-layer" aria-hidden="true">
-        <div class="aurora-orb orb-red"></div>
-        <div class="aurora-orb orb-blue"></div>
-        <div class="aurora-orb orb-cyan"></div>
-    </div>
-    <div id="spidey-toast-stack" aria-live="polite" aria-atomic="true"></div>
-    <div id="spidey-cinema-overlay" role="status" aria-live="polite">
-        <div class="cinema-card">
-            <div class="cinema-ring"><div class="cinema-ring-inner" id="cinema-icon"><i class="fas fa-spider text-red-400"></i></div></div>
-            <p id="cinema-badge" class="text-[11px] font-bold tracking-[0.2em] uppercase text-cyan-300 mb-2">ACCESS GRANTED // EARTH-616</p>
-            <h3 id="cinema-title" class="font-hero text-2xl sm:text-3xl text-white">Welcome back!</h3>
-            <p id="cinema-sub" class="text-slate-300 text-sm mt-2">Syncing your store...</p>
-            <div class="cinema-progress-track"><div id="cinema-progress-bar" class="cinema-progress-bar"></div></div>
-        </div>
-    </div>
-
-    <div id="spidey-hud-top" class="spidey-hud-top">
-        <div class="spidey-hud-pill"><span class="spidey-live-dot"></span><span>EARTH-616 // E-CART 3D</span></div>
-        <div class="flex items-center gap-2">
-            <div class="suit-switcher" role="group" aria-label="Choose Spider Suit Theme">
-                <button type="button" class="suit-swatch is-active" data-suit="classic" title="Classic Red & Blue"></button>
-                <button type="button" class="suit-swatch" data-suit="miles" title="Miles Venom Red & Violet"></button>
-                <button type="button" class="suit-swatch" data-suit="iron" title="Iron Spider Crimson & Gold"></button>
-            </div>
-            <button type="button" class="spidey-fx-toggle" title="Toggle 3D & Motion Effects"><i class="fas fa-bolt"></i><span>3D FX: ON</span></button>
-        </div>
-    </div>
-
-    <header class="spidey-header text-white sticky top-0 z-50 hidden">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center flex-wrap gap-3">
-            <a href="#" class="flex items-center gap-3 group" id="home-link">
-                <span class="spidey-logo-badge"><svg viewBox="0 0 64 64" width="26" height="26" fill="none" aria-hidden="true">
-  <path d="M32 18 L27 25 L32 29 L37 25 Z" fill="#fff"/>
-  <path d="M32 30 L24 38 L32 50 L40 38 Z" fill="#fff"/>
-  <path d="M26 24 L17 17 L13 8M38 24 L47 17 L51 8M26 39 L17 47 L15 57M38 39 L47 47 L49 57" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M25 28 L13 24 L7 16M39 28 L51 24 L57 16M24 33 L12 37 L7 47M40 33 L52 37 L57 47" stroke="#00e1ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-</svg></span>
-                <span class="font-hero text-xl sm:text-2xl spidey-glitch spidey-gradient-text whitespace-nowrap" data-text="E-Cart">E-Cart</span>
-            </a>
-            <nav class="flex items-center flex-wrap gap-1 sm:gap-2">
-                <a href="#" id="nav-home-link" class="spidey-nav-link">Home</a>
-                <a href="#" class="category-link spidey-nav-link" data-category="clothes">Clothes</a>
-                <a href="#" class="category-link spidey-nav-link" data-category="shoes">Shoes</a>
-                <a href="#" class="category-link spidey-nav-link" data-category="accessories">Accessories</a>
-                <a href="#" class="category-link spidey-nav-link" data-category="electronics">Electronics</a>
-                <a href="#orders-section" id="orders-nav-link" class="spidey-nav-link">Orders</a>
-                <a href="#customer-support-section" id="customer-support-nav-link" class="spidey-nav-link">Support</a>
-                <button type="button" class="cmdk-trigger ml-1" title="Quick Search & Commands (Ctrl+K)"><i class="fas fa-magnifying-glass text-cyan-400"></i><span class="hidden lg:inline">Search</span><kbd>Ctrl K</kbd></button>
-                <button type="button" class="spidey-sfx-pill sfx-toggle-btn is-off ml-1" title="Enable UI Sound FX"><i class="fas fa-volume-xmark"></i><span class="hidden sm:inline">SFX</span></button>
-                <button type="button" class="spidey-fx-toggle ml-1" title="Toggle 3D & Motion Effects"><i class="fas fa-bolt"></i><span>3D FX: ON</span></button>
-                <div class="relative ml-1">
-                    <button id="cart-button" class="relative text-white hover:text-cyan-300 transition-all duration-300 p-2 rounded-full">
-                        <i class="fas fa-shopping-cart text-xl"></i>
-                        <span id="cart-count" class="absolute -top-1 -right-1 bg-gradient-to-r from-red-600 to-rose-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center shadow-lg">0</span>
-                    </button>
-                    <div id="cart-dropdown" class="hidden spidey-cart-dropdown absolute right-0 mt-3 w-80 p-4 z-50">
-                        <h3 class="font-hero text-lg mb-3 border-b border-white/15 pb-2 flex items-center gap-2"><i class="fas fa-bag-shopping text-red-500"></i> Your Cart</h3>
-                        <div id="cart-items" class="space-y-3 max-h-60 overflow-y-auto pr-2"><p class="text-slate-400 text-sm" id="empty-cart-message">Your cart is empty.</p></div>
-                        <div class="border-t border-white/15 pt-3 mt-4 flex justify-between items-center"><span class="font-bold text-base text-slate-200">Total:</span><span id="cart-total" class="font-bold text-lg text-cyan-400">₹0.00</span></div>
-                        <p class="text-[11px] text-emerald-400 mt-2 flex items-center gap-1.5"><i class="fas fa-truck-fast"></i> Free express delivery unlocked &bull; Use SPIDEY20</p>
-                        <div class="flex gap-2 mt-3">
-                            <button type="button" id="clear-cart-button" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-red-600/50 text-slate-200 text-xs font-semibold border border-white/15 transition-colors" title="Clear cart"><i class="fas fa-trash-can"></i></button>
-                            <button id="checkout-button" class="spidey-btn-primary flex-grow py-2.5">Checkout</button>
-                        </div>
+    <div id="ec-toast-stack" aria-live="polite" aria-atomic="true"></div>
+    <div class="ec-announce-bar">Free express shipping on all orders &bull; Save 20% with code <strong>SAVE20</strong> <button type="button" data-copy-code="SAVE20">Copy</button></div>
+    <header class="ec-header hidden">
+        <div class="ec-header-inner">
+            <a href="#" class="ec-brand" id="home-link"><span class="ec-brand-mark"><i class="fas fa-bag-shopping"></i></span><span class="ec-brand-text">E-Cart</span></a>
+            <nav class="ec-nav" aria-label="Main navigation">
+                <a href="#" id="nav-home-link" class="ec-nav-link">Home</a>
+                <a href="#" class="category-link ec-nav-link" data-category="clothes">Clothes</a>
+                <a href="#" class="category-link ec-nav-link" data-category="shoes">Shoes</a>
+                <a href="#" class="category-link ec-nav-link" data-category="accessories">Accessories</a>
+                <a href="#" class="category-link ec-nav-link" data-category="electronics">Electronics</a>
+                <a href="#orders-section" id="orders-nav-link" class="ec-nav-link">Orders</a>
+                <a href="#customer-support-section" id="customer-support-nav-link" class="ec-nav-link">Support</a>
+            </nav>
+            <div class="ec-header-actions">
+                <button type="button" class="cmdk-trigger" title="Quick Search (Ctrl+K)"><i class="fas fa-magnifying-glass text-xs"></i><span>Search...</span><kbd>Ctrl K</kbd></button>
+                <div class="relative">
+                    <button id="cart-button" class="ec-icon-btn" aria-label="Shopping bag"><i class="fas fa-bag-shopping text-base"></i><span id="cart-count" class="ec-cart-badge">0</span></button>
+                    <div id="cart-dropdown" class="hidden">
+                        <h3 class="text-base font-bold text-slate-900 pb-3 mb-3 border-b border-slate-200 flex items-center gap-2"><i class="fas fa-bag-shopping text-slate-700"></i> Your Bag</h3>
+                        <div id="cart-items" class="space-y-3"><p class="text-slate-500 text-sm" id="empty-cart-message">Your bag is empty.</p></div>
+                        <div class="border-t border-slate-200 pt-3 mt-4 flex justify-between items-center"><span class="font-semibold text-sm text-slate-600">Subtotal</span><span id="cart-total" class="font-bold text-lg text-slate-900">₹0.00</span></div>
+                        <p class="text-[11px] text-emerald-700 font-medium mt-1.5 flex items-center gap-1.5"><i class="fas fa-truck-fast"></i> Free shipping unlocked &bull; Try SAVE20</p>
+                        <div class="flex gap-2 mt-3"><button type="button" id="clear-cart-button" class="ec-btn-secondary !px-3 !py-2.5 text-slate-500" title="Clear bag"><i class="fas fa-trash-can text-xs"></i></button><button id="checkout-button" class="ec-btn-primary flex-1 !py-2.5">Checkout</button></div>
                     </div>
                 </div>
                 <div class="relative">
-                    <button id="user-profile-button" class="relative text-slate-200 hover:text-cyan-300 transition-colors duration-300 p-2 rounded-full"><i class="fas fa-user-circle text-2xl"></i></button>
-                    <button type="button" id="account-chip-btn" class="account-chip hidden" aria-haspopup="true" aria-expanded="false">
-                        <span id="account-avatar-initials" class="account-avatar">PP</span>
-                        <span id="account-chip-name" class="hidden sm:inline max-w-[110px] truncate">Account</span>
-                        <i class="fas fa-chevron-down text-[10px] text-slate-300"></i>
-                    </button>
+                    <button id="user-profile-button" class="ec-icon-btn" aria-label="Account"><i class="fas fa-user text-base"></i></button>
+                    <button type="button" id="account-chip-btn" class="account-chip hidden" aria-haspopup="true" aria-expanded="false"><span id="account-avatar-initials" class="account-avatar">AR</span><span id="account-chip-name" class="max-w-[96px] truncate">Account</span><i class="fas fa-chevron-down text-[9px] text-slate-400"></i></button>
                     <div id="account-popover" class="account-popover hidden">
-                        <div class="flex items-center gap-3 pb-3 border-b border-white/10">
-                            <span id="popover-avatar-initials" class="account-avatar w-10 h-10 text-sm">PP</span>
-                            <div class="min-w-0">
-                                <p id="popover-username" class="font-bold text-white text-sm truncate">User</p>
-                                <p id="popover-email" class="text-xs text-slate-400 truncate">user@example.com</p>
-                            </div>
-                        </div>
-                        <div class="py-2 space-y-1 text-sm">
-                            <button type="button" id="popover-orders-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-box text-cyan-400 w-4"></i> My Orders</button>
-                            <button type="button" id="popover-addresses-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-location-dot text-amber-400 w-4"></i> Address Book</button>
-                            <button type="button" id="popover-wishlist-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-heart text-red-400 w-4"></i> Saved Wishlist</button>
-                            <button type="button" id="popover-shortcuts-btn" onclick="document.getElementById('account-popover')?.classList.add('hidden');document.dispatchEvent(new KeyboardEvent('keydown',{key:'?'}));" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-keyboard text-violet-400 w-4"></i> Shortcuts (?)</button>
-                            <button type="button" id="popover-support-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-headset text-emerald-400 w-4"></i> Live Support</button>
-                        </div>
-                        <div class="flex items-center justify-between px-3 py-2 mb-2 rounded-xl bg-white/5 border border-white/10">
-                            <span class="text-xs font-semibold text-slate-300">Suit Theme</span>
-                            <div class="suit-switcher">
-                                <button type="button" class="suit-swatch is-active" data-suit="classic" title="Classic"></button>
-                                <button type="button" class="suit-swatch" data-suit="miles" title="Miles"></button>
-                                <button type="button" class="suit-swatch" data-suit="iron" title="Iron Spider"></button>
-                            </div>
-                        </div>
-                        <div class="pt-2 border-t border-white/10">
-                            <button type="button" id="popover-exit-btn" class="w-full px-3 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/40 border border-red-500/40 text-red-300 font-semibold text-sm flex items-center justify-center gap-2 transition-colors"><i class="fas fa-right-from-bracket"></i> Exit / Sign Out</button>
-                        </div>
+                        <div class="flex items-center gap-2.5 pb-3 mb-2 border-b border-slate-100"><span id="popover-avatar-initials" class="account-avatar w-9 h-9 text-xs">AR</span><div class="min-w-0"><p id="popover-username" class="font-bold text-slate-900 text-sm truncate">User</p><p id="popover-email" class="text-xs text-slate-500 truncate">user@ecart.store</p></div></div>
+                        <button type="button" id="popover-orders-btn" class="ec-popover-item"><i class="fas fa-box w-4 text-slate-500"></i> My Orders</button>
+                        <button type="button" id="popover-addresses-btn" class="ec-popover-item"><i class="fas fa-location-dot w-4 text-slate-500"></i> Address Book</button>
+                        <button type="button" id="popover-wishlist-btn" class="ec-popover-item"><i class="fas fa-heart w-4 text-slate-500"></i> Saved Items</button>
+                        <button type="button" id="popover-shortcuts-btn" onclick="document.getElementById('account-popover')?.classList.add('hidden');document.dispatchEvent(new KeyboardEvent('keydown',{key:'?'}));" class="ec-popover-item"><i class="fas fa-keyboard w-4 text-slate-500"></i> Shortcuts</button>
+                        <button type="button" id="popover-support-btn" class="ec-popover-item"><i class="fas fa-headset w-4 text-slate-500"></i> Live Support</button>
+                        <div class="pt-2 mt-2 border-t border-slate-100"><button type="button" id="popover-exit-btn" class="ec-btn-danger-soft w-full flex items-center justify-center gap-1.5"><i class="fas fa-right-from-bracket text-xs"></i> Sign Out</button></div>
                     </div>
                 </div>
-                <button id="logout-button" class="spidey-logout-btn text-white text-sm transition-all duration-300 hidden"><i class="fas fa-right-from-bracket mr-1"></i> Exit</button>
-            </nav>
+                <button id="logout-button" class="ec-btn-secondary !py-2 !px-3.5 !text-xs hidden"><i class="fas fa-right-from-bracket"></i> <span class="hidden sm:inline">Sign Out</span></button>
+            </div>
         </div>
     </header>
-
-    <main class="container mx-auto px-4 sm:px-6 py-6 flex-grow is-auth-active">
-        <section id="auth-section" class="flex items-center justify-center">
-            <div class="spidey-auth-grid">
-                <div class="auth-hero-stage">
-                    <div class="auth-edition-badge"><i class="fas fa-spider text-red-400"></i><span>Spider-Verse Edition // 2026</span></div>
-                    <h1 class="auth-hero-title">SWING INTO<br><span class="spidey-glitch spidey-gradient-text" data-text="E-CART 3D.">E-CART 3D.</span></h1>
-                    <p class="auth-hero-subtitle">Next-gen multiverse shopping powered by interactive WebGL 3D visuals, crimson-blue glass UI, instant checkout, and 24/7 AI live support.</p>
-                    <div class="spidey-sense-bar">
-                        <div class="sense-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                        <div class="text-xs leading-tight"><p class="font-bold tracking-widest uppercase text-cyan-300">Spider-Sense Online</p><p class="text-slate-300 mt-0.5">Live Web-AI Support &bull; 3D Tilt Engine Active</p></div>
-                    </div>
-                    <div class="auth-feature-pills">
-                        <span class="auth-feature-pill"><i class="fas fa-cubes"></i> Real Three.js 3D</span>
-                        <span class="auth-feature-pill"><i class="fas fa-headset"></i> Live AI Support</span>
-                        <span class="auth-feature-pill"><i class="fas fa-bolt"></i> Instant Checkout</span>
+    <main class="max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-6 flex-grow">
+        <section id="auth-section">
+            <div class="auth-grid">
+                <div class="auth-showcase">
+                    <span class="auth-kicker"><i class="fas fa-bag-shopping"></i> E-Cart Online Store</span>
+                    <h1 class="auth-title-hero">Everything you love,<br>delivered fast.</h1>
+                    <p class="auth-copy">Shop curated apparel, sneakers, everyday accessories, and flagship electronics with transparent pricing, 30-day returns, and 24/7 live support.</p>
+                    <div class="auth-trust-list">
+                        <span class="auth-trust-pill"><i class="fas fa-truck-fast text-emerald-600"></i> Free Delivery</span>
+                        <span class="auth-trust-pill"><i class="fas fa-rotate-left text-blue-600"></i> 30-Day Returns</span>
+                        <span class="auth-trust-pill"><i class="fas fa-shield-halved text-slate-700"></i> Secure Payments</span>
                     </div>
                 </div>
-                <div class="auth-card-perspective">
-                    <div class="spidey-auth-shell">
-                        <div class="spidey-auth-card">
-                            <div class="spidey-auth-glare" aria-hidden="true"></div>
-                            <div class="spidey-auth-inner">
-                                <div class="spidey-crest-wrap">
-                                    <div class="spidey-crest-ring outer"></div>
-                                    <div class="spidey-crest-ring"></div>
-                                    <div class="spidey-crest-core"><svg viewBox="0 0 64 64" width="36" height="36" fill="none" aria-hidden="true">
-  <path d="M32 18 L27 25 L32 29 L37 25 Z" fill="#fff"/>
-  <path d="M32 30 L24 38 L32 50 L40 38 Z" fill="#fff"/>
-  <path d="M26 24 L17 17 L13 8M38 24 L47 17 L51 8M26 39 L17 47 L15 57M38 39 L47 47 L49 57" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M25 28 L13 24 L7 16M39 28 L51 24 L57 16M24 33 L12 37 L7 47M40 33 L52 37 L57 47" stroke="#00e1ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-</svg></div>
-                                </div>
-                                <h2 id="auth-title" class="text-2xl sm:text-3xl font-bold mb-1 text-center">Login to E-Cart</h2>
-                                <p id="auth-subtitle-mini" class="auth-subtitle-mini">Enter the Spider-Verse storefront with your credentials.</p>
-                                <div class="auth-mode-tabs" role="tablist" aria-label="Authentication mode">
-                                    <div id="auth-tab-indicator" class="auth-tab-indicator"></div>
-                                    <button type="button" class="auth-tab-btn is-active" data-auth-tab="login">Login</button>
-                                    <button type="button" class="auth-tab-btn" data-auth-tab="register">Register</button>
-                                    <button type="button" class="auth-tab-btn" data-auth-tab="forgot">Reset</button>
-                                </div>
-                                <form id="login-form" class="space-y-4">
-                                    <div><label for="login-username" class="spidey-field-label">Username</label><div class="spidey-input-wrap"><i class="fas fa-user-astronaut spidey-input-icon"></i><input type="text" id="login-username" placeholder="e.g. PeterParker" autocomplete="username" required></div></div>
-                                    <div><label for="login-password" class="spidey-field-label">Password</label><div class="spidey-input-wrap"><i class="fas fa-lock spidey-input-icon"></i><input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="spidey-eye-btn" data-target="login-password" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button></div></div>
-                                    <button type="submit" class="spidey-btn-primary w-full py-3.5 flex items-center justify-center gap-2"><span id="login-button-text">Swing In <i class="fas fa-arrow-right ml-1"></i></span><div id="login-spinner" class="spinner ml-2 hidden"></div></button>
-                                    <p id="login-status" class="text-center mt-2 text-sm font-medium"></p>
-                                </form>
-                                <form id="register-form" class="space-y-3.5 hidden">
-                                    <div><label for="register-username" class="spidey-field-label">Username</label><div class="spidey-input-wrap"><i class="fas fa-user-plus spidey-input-icon"></i><input type="text" id="register-username" placeholder="Choose a hero handle" autocomplete="username" required></div></div>
-                                    <div><label for="register-email" class="spidey-field-label">Email</label><div class="spidey-input-wrap"><i class="fas fa-envelope spidey-input-icon"></i><input type="email" id="register-email" placeholder="hero@spiderverse.com" autocomplete="email" required></div></div>
-                                    <div><label for="register-password" class="spidey-field-label">Password</label><div class="spidey-input-wrap"><i class="fas fa-lock spidey-input-icon"></i><input type="password" id="register-password" placeholder="Create strong password" autocomplete="new-password" required><button type="button" class="spidey-eye-btn" data-target="register-password" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button></div><div class="pw-strength-wrap"><div class="pw-strength-track"><div id="pw-strength-fill" class="pw-strength-fill"></div></div><p id="pw-strength-label" class="text-[11px] mt-1 font-medium text-slate-400"></p></div></div>
-                                    <div><label for="register-confirm-password" class="spidey-field-label">Confirm Password</label><div class="spidey-input-wrap"><i class="fas fa-shield-halved spidey-input-icon"></i><input type="password" id="register-confirm-password" placeholder="Confirm password" autocomplete="new-password" required><button type="button" class="spidey-eye-btn" data-target="register-confirm-password" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button></div></div>
-                                    <button type="submit" class="spidey-btn-primary w-full py-3.5 flex items-center justify-center gap-2"><span id="register-button-text">Join The Verse <i class="fas fa-bolt ml-1"></i></span><div id="register-spinner" class="spinner ml-2 hidden"></div></button>
-                                    <p id="register-status" class="text-center mt-2 text-sm font-medium"></p>
-                                </form>
-                                <form id="forgot-password-form" class="space-y-4 hidden">
-                                    <div><label for="forgot-email" class="spidey-field-label">Registered Email</label><div class="spidey-input-wrap"><i class="fas fa-paper-plane spidey-input-icon"></i><input type="email" id="forgot-email" placeholder="hero@spiderverse.com" autocomplete="email" required></div></div>
-                                    <button type="submit" class="spidey-btn-primary w-full py-3.5 flex items-center justify-center gap-2"><span id="forgot-button-text">Send Reset Signal</span><div id="forgot-spinner" class="spinner ml-2 hidden"></div></button>
-                                    <p id="forgot-status" class="text-center mt-2 text-sm font-medium"></p>
-                                </form>
-                                <button type="button" id="demo-login-btn" class="spidey-demo-btn"><i class="fas fa-wand-magic-sparkles"></i><span>Quick Demo Login (PeterParker)</span></button>
-                                <div class="spidey-auth-links hidden">
-                                    <button type="button" id="toggle-register" class="focus:outline-none">New User? Register</button>
-                                    <button type="button" id="toggle-forgot-password" class="focus:outline-none">Forgot Password?</button>
-                                    <button type="button" id="back-to-login" class="focus:outline-none hidden"><i class="fas fa-arrow-left mr-1"></i> Back to Login</button>
-                                </div>
-                            </div>
-                        </div>
+                <div class="auth-card">
+                    <div class="flex items-center gap-2.5 mb-2"><span class="ec-brand-mark"><i class="fas fa-bag-shopping"></i></span><span class="font-bold text-lg text-slate-900">E-Cart</span></div>
+                    <h2 id="auth-title" class="text-2xl font-extrabold text-slate-900">Welcome back</h2>
+                    <p id="auth-subtitle-mini" class="text-sm text-slate-500 mt-0.5">Sign in to access your orders, wishlist, and saved addresses.</p>
+                    <div class="auth-tabs" role="tablist" aria-label="Account mode">
+                        <button type="button" class="auth-tab-btn is-active" data-auth-tab="login">Sign In</button>
+                        <button type="button" class="auth-tab-btn" data-auth-tab="register">Register</button>
+                        <button type="button" class="auth-tab-btn" data-auth-tab="forgot">Reset</button>
                     </div>
+                    <form id="login-form" class="space-y-4">
+                        <div><label for="login-username" class="ec-label">Username</label><div class="ec-input-wrap"><i class="fas fa-user ec-input-icon"></i><input type="text" id="login-username" placeholder="e.g. AlexRivera" autocomplete="username" required></div></div>
+                        <div><label for="login-password" class="ec-label">Password</label><div class="ec-input-wrap"><i class="fas fa-lock ec-input-icon"></i><input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="ec-eye-btn" data-target="login-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div></div>
+                        <button type="submit" class="ec-btn-primary w-full !py-3"><span id="login-button-text">Sign In</span><div id="login-spinner" class="spinner hidden"></div></button>
+                        <p id="login-status" class="text-center text-sm font-medium"></p>
+                    </form>
+                    <form id="register-form" class="space-y-3.5 hidden">
+                        <div><label for="register-username" class="ec-label">Username</label><div class="ec-input-wrap"><i class="fas fa-user-plus ec-input-icon"></i><input type="text" id="register-username" placeholder="Choose a username" autocomplete="username" required></div></div>
+                        <div><label for="register-email" class="ec-label">Email</label><div class="ec-input-wrap"><i class="fas fa-envelope ec-input-icon"></i><input type="email" id="register-email" placeholder="you@example.com" autocomplete="email" required></div></div>
+                        <div><label for="register-password" class="ec-label">Password</label><div class="ec-input-wrap"><i class="fas fa-lock ec-input-icon"></i><input type="password" id="register-password" placeholder="Create a strong password" autocomplete="new-password" required><button type="button" class="ec-eye-btn" data-target="register-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div><div class="pw-strength-track"><div id="pw-strength-fill" class="pw-strength-fill"></div></div><p id="pw-strength-label" class="text-[11px] mt-1 font-medium text-slate-500"></p></div>
+                        <div><label for="register-confirm-password" class="ec-label">Confirm Password</label><div class="ec-input-wrap"><i class="fas fa-shield-halved ec-input-icon"></i><input type="password" id="register-confirm-password" placeholder="Confirm password" autocomplete="new-password" required><button type="button" class="ec-eye-btn" data-target="register-confirm-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div></div>
+                        <button type="submit" class="ec-btn-primary w-full !py-3"><span id="register-button-text">Create Account</span><div id="register-spinner" class="spinner hidden"></div></button>
+                        <p id="register-status" class="text-center text-sm font-medium"></p>
+                    </form>
+                    <form id="forgot-password-form" class="space-y-4 hidden">
+                        <div><label for="forgot-email" class="ec-label">Registered Email</label><div class="ec-input-wrap"><i class="fas fa-paper-plane ec-input-icon"></i><input type="email" id="forgot-email" placeholder="you@example.com" autocomplete="email" required></div></div>
+                        <button type="submit" class="ec-btn-primary w-full !py-3"><span id="forgot-button-text">Send Reset Link</span><div id="forgot-spinner" class="spinner hidden"></div></button>
+                        <p id="forgot-status" class="text-center text-sm font-medium"></p>
+                    </form>
+                    <button type="button" id="demo-login-btn" class="ec-demo-btn"><i class="fas fa-arrow-right-to-bracket"></i><span>Try Demo Account (AlexRivera)</span></button>
+                    <div class="hidden"><button type="button" id="toggle-register">Register</button><button type="button" id="toggle-forgot-password">Forgot</button><button type="button" id="back-to-login">Back</button></div>
                 </div>
             </div>
         </section>
-        <section id="hero-section" class="spidey-hero text-white mb-12 flex items-center justify-between gap-8 flex-wrap md:flex-nowrap hidden">
-            <div class="md:w-3/5 relative z-10">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-cyan-400/35 text-cyan-200 text-xs font-bold tracking-widest uppercase mb-4"><span class="spidey-live-dot"></span> Multiverse Drop Live</div>
-                <h1 class="font-hero text-4xl sm:text-5xl lg:text-6xl mb-4 leading-tight spidey-glitch" data-text="Discover The Latest Trends!">Discover The Latest Trends!</h1>
-                <p class="text-base sm:text-lg text-slate-200/90 mb-7 max-w-xl">Shop exclusive collections for clothes, shoes, accessories, and cutting-edge electronics — wrapped in a full 3D Spider-Verse experience.</p>
-                <button id="shop-now-button" class="spidey-btn-primary px-8 py-3.5 text-base sm:text-lg inline-flex items-center gap-3"><span>Shop Now</span> <i class="fas fa-arrow-right"></i></button>
+        <section id="hero-section" class="ec-hero hidden">
+            <div>
+                <span class="hero-kicker"><i class="fas fa-sparkles"></i> New Season Collection</span>
+                <h1>Upgrade your everyday essentials.</h1>
+                <p>Thoughtfully curated apparel, performance footwear, minimal accessories, and flagship electronics — all backed by fast free shipping and real-time support.</p>
+                <button id="shop-now-button" class="hero-cta-white">Shop Collection <i class="fas fa-arrow-right text-sm"></i></button>
                 <div class="hero-stats-strip">
-                    <div class="hero-stat-pill"><strong>68+</strong><span>Curated Items</span></div>
+                    <div class="hero-stat-pill"><strong>68+</strong><span>Products</span></div>
                     <div class="hero-stat-pill"><strong>4.6★</strong><span>Avg Rating</span></div>
-                    <div class="hero-stat-pill"><strong>24/7</strong><span>Live Support</span></div>
-                    <div class="hero-stat-pill"><strong>FREE</strong><span>Delivery</span></div>
+                    <div class="hero-stat-pill"><strong>24/7</strong><span>Live Help</span></div>
+                    <div class="hero-stat-pill"><strong>FREE</strong><span>Shipping</span></div>
                 </div>
             </div>
-            <div class="md:w-2/5 flex justify-center relative z-10 mx-auto">
-                <div class="spidey-hero-portal" aria-hidden="true"><div class="spidey-orbit-ring r1"></div><div class="spidey-orbit-ring r2"></div><div class="spidey-orbit-ring r3"></div><div class="spidey-hero-core"><svg viewBox="0 0 64 64" width="82" height="82" fill="none" aria-hidden="true">
-  <path d="M32 18 L27 25 L32 29 L37 25 Z" fill="#fff"/>
-  <path d="M32 30 L24 38 L32 50 L40 38 Z" fill="#fff"/>
-  <path d="M26 24 L17 17 L13 8M38 24 L47 17 L51 8M26 39 L17 47 L15 57M38 39 L47 47 L49 57" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M25 28 L13 24 L7 16M39 28 L51 24 L57 16M24 33 L12 37 L7 47M40 33 L52 37 L57 47" stroke="#00e1ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-</svg></div></div>
+            <div class="hero-visual-grid" aria-hidden="true">
+                <div class="hero-tile"><img src="i phone 15 pro max.jpg" alt="Smartphone"><span>Flagship Tech</span></div>
+                <div class="hero-tile"><img src="New Balance 550.jpg" alt="Sneakers"><span>Streetwear</span></div>
+                <div class="hero-tile"><img src="Sony WH-CH720N Wireless Noise Canceling Headphones.jpg" alt="Headphones"><span>Audio</span></div>
+                <div class="hero-tile"><img src="Designer Kurta.jpg" alt="Apparel"><span>Apparel</span></div>
             </div>
         </section>
-        <div id="spidey-marquee-band" class="spidey-marquee hidden" aria-hidden="true">
-            <div class="marquee-track">
-                <span class="marquee-item"><i class="fas fa-truck-fast"></i> Free Express Delivery</span>
-                <span class="marquee-item"><i class="fas fa-rotate-left"></i> 30-Day Hassle-Free Returns</span>
-                <span class="marquee-item"><i class="fas fa-headset"></i> 24/7 Spider-Sense Live Support</span>
-                <span class="marquee-item"><i class="fas fa-tag"></i> Use Code SPIDEY20 — 20% Off</span>
-                <span class="marquee-item"><i class="fas fa-shield-halved"></i> Secure UPI, Card &amp; COD</span>
-                <span class="marquee-item"><i class="fas fa-truck-fast"></i> Free Express Delivery</span>
-                <span class="marquee-item"><i class="fas fa-rotate-left"></i> 30-Day Hassle-Free Returns</span>
-                <span class="marquee-item"><i class="fas fa-headset"></i> 24/7 Spider-Sense Live Support</span>
-                <span class="marquee-item"><i class="fas fa-tag"></i> Use Code SPIDEY20 — 20% Off</span>
-                <span class="marquee-item"><i class="fas fa-shield-halved"></i> Secure UPI, Card &amp; COD</span>
+        <section id="categories-section" class="hidden">
+            <div class="ec-trust-bar">
+                <div class="ec-trust-bar-item"><i class="fas fa-truck-fast"></i><div><strong>Free Shipping</strong><span>Fast dispatch across India</span></div></div>
+                <div class="ec-trust-bar-item"><i class="fas fa-rotate-left"></i><div><strong>30-Day Returns</strong><span>Easy exchange or refund</span></div></div>
+                <div class="ec-trust-bar-item"><i class="fas fa-lock"></i><div><strong>Secure Checkout</strong><span>UPI, Card &amp; COD supported</span></div></div>
+                <div class="ec-trust-bar-item"><i class="fas fa-headset"></i><div><strong>Live Support</strong><span>Instant order assistance</span></div></div>
             </div>
-        </div>
-        <section id="categories-section" class="mb-12 hidden">
             <div class="deal-ticker">
-                <div class="flex items-center gap-3 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold tracking-widest uppercase">Flash Drop</span>
-                    <span class="text-sm text-slate-100 font-semibold">Save <strong class="text-cyan-300">20% OFF</strong> sitewide with code <strong class="text-white">SPIDEY20</strong></span>
-                </div>
-                <div class="flex items-center gap-2.5">
-                    <span id="deal-countdown" class="deal-clock" aria-label="Deal countdown">02:47:19</span>
-                    <button type="button" id="copy-deal-code-btn" class="spidey-btn-blue px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap"><i class="fas fa-copy mr-1"></i> Copy Code</button>
-                </div>
+                <div class="flex items-center gap-2.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold tracking-wider uppercase">Limited Offer</span><span class="text-sm text-slate-800 font-medium">Get <strong>20% OFF</strong> sitewide with code <strong>SAVE20</strong></span></div>
+                <div class="flex items-center gap-2"><span id="deal-countdown" class="deal-clock" aria-label="Offer countdown">02:42:18</span><button type="button" data-copy-code="SAVE20" class="ec-btn-accent !py-1.5 !px-3.5 !text-xs"><i class="fas fa-copy"></i> Copy</button></div>
             </div>
             <div id="spotlight-grid" class="spotlight-grid"></div>
-            <h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Our Top Categories</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-                <a href="#" class="category-link spidey-category-card cat-clothes group" data-category="clothes"><i class="fas fa-shirt spidey-category-icon"></i><div class="spidey-category-label"><span class="text-xs font-bold tracking-widest uppercase text-rose-300">Suit Drop</span><h3 class="font-hero text-2xl sm:text-3xl text-white mt-1">Clothes</h3></div></a>
-                <a href="#" class="category-link spidey-category-card cat-shoes group" data-category="shoes"><i class="fas fa-shoe-prints spidey-category-icon"></i><div class="spidey-category-label"><span class="text-xs font-bold tracking-widest uppercase text-cyan-300">Street Kicks</span><h3 class="font-hero text-2xl sm:text-3xl text-white mt-1">Shoes</h3></div></a>
-                <a href="#" class="category-link spidey-category-card cat-accessories group" data-category="accessories"><i class="fas fa-gem spidey-category-icon"></i><div class="spidey-category-label"><span class="text-xs font-bold tracking-widest uppercase text-fuchsia-300">Gear Up</span><h3 class="font-hero text-2xl sm:text-3xl text-white mt-1">Accessories</h3></div></a>
-                <a href="#" class="category-link spidey-category-card cat-electronics group" data-category="electronics"><i class="fas fa-microchip spidey-category-icon"></i><div class="spidey-category-label"><span class="text-xs font-bold tracking-widest uppercase text-cyan-200">Stark Tech</span><h3 class="font-hero text-2xl sm:text-3xl text-white mt-1">Electronics</h3></div></a>
+            <div class="mb-4"><span class="text-xs font-bold uppercase tracking-wider text-blue-600">Browse</span><h2 class="ec-section-title text-2xl sm:text-3xl">Shop by Category</h2></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <a href="#" class="category-link ec-cat-card" data-category="clothes"><span class="cat-icon"><i class="fas fa-shirt"></i></span><span class="cat-tag">Apparel</span><h3>Clothes</h3><span class="cat-link-hint">Explore →</span></a>
+                <a href="#" class="category-link ec-cat-card" data-category="shoes"><span class="cat-icon"><i class="fas fa-shoe-prints"></i></span><span class="cat-tag">Footwear</span><h3>Shoes</h3><span class="cat-link-hint">Explore →</span></a>
+                <a href="#" class="category-link ec-cat-card" data-category="accessories"><span class="cat-icon"><i class="fas fa-gem"></i></span><span class="cat-tag">Essentials</span><h3>Accessories</h3><span class="cat-link-hint">Explore →</span></a>
+                <a href="#" class="category-link ec-cat-card" data-category="electronics"><span class="cat-icon"><i class="fas fa-laptop"></i></span><span class="cat-tag">Devices</span><h3>Electronics</h3><span class="cat-link-hint">Explore →</span></a>
             </div>
+        </section>
+        <section id="lookbook-runway" class="hidden">
+            <div class="runway-header">
+                <div><span class="runway-eyebrow">Curated Edit</span><h2 class="ec-section-title text-2xl sm:text-3xl">Trending Right Now</h2></div>
+                <div class="flex gap-2"><button type="button" class="runway-arrow-btn" data-dir="-1" aria-label="Scroll left"><i class="fas fa-arrow-left text-xs"></i></button><button type="button" class="runway-arrow-btn" data-dir="1" aria-label="Scroll right"><i class="fas fa-arrow-right text-xs"></i></button></div>
+            </div>
+            <div id="runway-track" class="runway-track" role="region" aria-label="Trending products"></div>
+            <div class="runway-progress-track"><div id="runway-progress-fill" class="runway-progress-fill"></div></div>
         </section>
         <section id="product-listing-section" class="hidden">
-            <div class="spidey-toolbar mt-6">
-                <div class="spidey-input-wrap flex-grow min-w-[220px]">
-                    <i class="fas fa-magnifying-glass spidey-input-icon"></i>
-                    <input type="text" id="catalog-search-input" class="spidey-input" style="padding-left:2.55rem;padding-right:2.4rem;" placeholder="Search products, brands, gadgets... (press /)">
-                    <button type="button" id="catalog-search-clear" class="spidey-eye-btn hidden" aria-label="Clear search"><i class="fas fa-xmark"></i></button>
+            <div class="ec-toolbar mt-6">
+                <div class="ec-input-wrap flex-grow min-w-[200px]"><i class="fas fa-magnifying-glass ec-input-icon"></i><input type="text" id="catalog-search-input" class="ec-input !py-2 !text-sm" placeholder="Search products... (press /)"><button type="button" id="catalog-search-clear" class="ec-eye-btn hidden" aria-label="Clear search"><i class="fas fa-xmark"></i></button></div>
+                <div class="flex flex-wrap items-center gap-1.5" id="catalog-filter-chips">
+                    <button type="button" class="ec-chip is-active" data-filter="all">All</button>
+                    <button type="button" class="ec-chip" data-filter="clothes">Clothes</button>
+                    <button type="button" class="ec-chip" data-filter="shoes">Shoes</button>
+                    <button type="button" class="ec-chip" data-filter="accessories">Accessories</button>
+                    <button type="button" class="ec-chip" data-filter="electronics">Electronics</button>
+                    <button type="button" class="ec-chip" data-filter="wishlist"><i class="fas fa-heart text-red-500 mr-1"></i>Saved <span id="wishlist-count">0</span></button>
                 </div>
-                <div class="flex flex-wrap items-center gap-2" id="catalog-filter-chips">
-                    <button type="button" class="spidey-chip is-active" data-filter="all">All</button>
-                    <button type="button" class="spidey-chip" data-filter="clothes">Clothes</button>
-                    <button type="button" class="spidey-chip" data-filter="shoes">Shoes</button>
-                    <button type="button" class="spidey-chip" data-filter="accessories">Accessories</button>
-                    <button type="button" class="spidey-chip" data-filter="electronics">Electronics</button>
-                    <button type="button" class="spidey-chip" data-filter="wishlist"><i class="fas fa-heart text-red-400"></i> Saved <span id="wishlist-count" class="text-xs opacity-80">0</span></button>
-                </div>
-                <div class="flex items-center gap-2 ml-auto">
-                    <select id="catalog-sort-select" class="spidey-input text-xs sm:text-sm" style="width:auto;padding:0.5rem 0.85rem;">
-                        <option value="featured">Sort: Featured</option>
-                        <option value="price-asc">Price: Low to High</option>
-                        <option value="price-desc">Price: High to Low</option>
-                        <option value="rating-desc">Top Rated</option>
-                    </select>
-                    <div class="spidey-range-wrap" title="Filter by maximum price">
-                        <span class="whitespace-nowrap">Max: <strong id="catalog-price-label" class="text-cyan-300">₹90k</strong></span>
-                        <input type="range" id="catalog-price-slider" class="spidey-range" min="500" max="90000" step="500" value="90000">
+                <div class="flex items-center flex-wrap gap-2 ml-auto">
+                    <select id="catalog-sort-select" class="ec-input !w-auto !py-2 !px-3 !text-xs font-semibold"><option value="featured">Sort: Featured</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="rating-desc">Top Rated</option></select>
+                    <div class="ec-range-wrap" title="Maximum price"><span class="whitespace-nowrap">Max: <strong id="catalog-price-label" class="text-slate-900">₹90k</strong></span><input type="range" id="catalog-price-slider" class="ec-range" min="500" max="90000" step="500" value="90000"></div>
+                    <div id="view-density-group" class="view-density-group" role="group" aria-label="Layout view">
+                        <button type="button" class="density-btn is-active" data-mode="4" title="4-column grid"><i class="fas fa-grip"></i></button>
+                        <button type="button" class="density-btn" data-mode="3" title="3-column grid"><i class="fas fa-table-cells-large"></i></button>
+                        <button type="button" class="density-btn" data-mode="list" title="List view"><i class="fas fa-list"></i></button>
                     </div>
-                    <span id="catalog-result-count" class="text-xs text-slate-400 font-semibold whitespace-nowrap"></span>
+                    <span id="catalog-result-count" class="text-xs text-slate-500 font-semibold whitespace-nowrap"></span>
                 </div>
             </div>
-            <div id="mixed-products-section" class="mb-12 pt-8 product-category-section"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Featured Products</h2><div id="mixed-products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
-            <div id="clothes-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Clothes Collection</h2><div id="clothes-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
-            <div id="shoes-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Shoes Collection</h2><div id="shoes-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
-            <div id="accessories-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Accessories Collection</h2><div id="accessories-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
-            <div id="electronics-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Electronics Gadgets</h2><div id="electronics-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
-            <div id="recently-viewed-section" class="hidden mt-12 spidey-panel p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-hero text-xl text-white flex items-center gap-2"><i class="fas fa-clock-rotate-left text-cyan-400"></i> Recently Viewed</h3>
-                    <button type="button" id="clear-recent-btn" class="text-xs text-slate-400 hover:text-red-400 font-semibold">Clear</button>
-                </div>
-                <div id="recently-viewed-strip" class="recently-viewed-strip"></div>
-            </div>
+            <div id="mixed-products-section" class="mb-12 pt-8 product-category-section"><h2 class="ec-section-title text-2xl sm:text-3xl mb-6">All Products</h2><div id="mixed-products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div></div>
+            <div id="clothes-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="ec-section-title text-2xl sm:text-3xl mb-6">Clothes</h2><div id="clothes-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div></div>
+            <div id="shoes-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="ec-section-title text-2xl sm:text-3xl mb-6">Shoes</h2><div id="shoes-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div></div>
+            <div id="accessories-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="ec-section-title text-2xl sm:text-3xl mb-6">Accessories</h2><div id="accessories-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div></div>
+            <div id="electronics-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="ec-section-title text-2xl sm:text-3xl mb-6">Electronics</h2><div id="electronics-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div></div>
+            <div id="recently-viewed-section" class="hidden mt-10 ec-panel p-5"><div class="flex items-center justify-between mb-3"><h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><i class="fas fa-clock-rotate-left text-slate-500"></i> Recently Viewed</h3><button type="button" id="clear-recent-btn" class="text-xs text-slate-500 hover:text-red-600 font-semibold">Clear</button></div><div id="recently-viewed-strip" class="recently-viewed-strip"></div></div>
         </section>
-        <section id="editorial-bento" class="hidden mt-14 mb-8" style="scroll-margin-top:90px;">
-            <p class="text-center text-xs font-bold tracking-[0.22em] uppercase text-cyan-300 mb-2">Engineered Like A Flagship</p>
-            <h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Why Shop E-Cart 3D</h2>
+        <section id="editorial-bento" class="hidden mt-14 mb-8">
+            <div class="mb-6"><span class="text-xs font-bold uppercase tracking-wider text-blue-600">Why E-Cart</span><h2 class="ec-section-title text-2xl sm:text-3xl">Built for effortless shopping</h2></div>
             <div class="editorial-bento-grid">
-                <div class="bento-tile bento-span-7">
-                    <span class="bento-icon-badge"><i class="fas fa-headset"></i></span>
-                    <h3 class="font-hero text-2xl text-white mb-2">24/7 Spider-Sense Live Support</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed max-w-lg">Instant order ID lookup, promo help, return FAQs, ticket logging, and optional local BYO Gemini AI directly inside the floating glass drawer — zero page reloads.</p>
-                    <button type="button" onclick="document.getElementById('floating-chat-button')?.click();" class="spidey-btn-primary px-5 py-2.5 mt-5 text-xs">Launch Live Chat <i class="fas fa-arrow-right ml-1.5"></i></button>
-                </div>
-                <div class="bento-tile bento-span-5">
-                    <span class="bento-icon-badge"><i class="fas fa-bolt"></i></span>
-                    <h3 class="font-hero text-xl text-white mb-2">2-Step Express Checkout</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">Stripe-style side-by-side summary with saved delivery addresses, UPI QR, Card validation, COD, and instant promo codes — tap to copy:</p>
-                    <div class="bento-promo-row"><button type="button" class="bento-promo-pill" data-copy-code="SPIDEY20"><i class="fas fa-tag text-[10px] text-cyan-300"></i>SPIDEY20 <small>20% OFF</small></button><button type="button" class="bento-promo-pill" data-copy-code="WEB10"><i class="fas fa-tag text-[10px] text-cyan-300"></i>WEB10 <small>10% OFF</small></button><button type="button" class="bento-promo-pill" data-copy-code="FIRST500"><i class="fas fa-tag text-[10px] text-emerald-300"></i>FIRST500 <small>₹500 OFF</small></button></div>
-                    <button type="button" onclick="document.getElementById('cart-button')?.click();" class="bento-cta mt-5">Open Shopping Bag <i class="fas fa-bag-shopping ml-1.5"></i></button>
-                </div>
-                <div class="bento-tile bento-span-6">
-                    <span class="bento-icon-badge"><i class="fas fa-scale-balanced"></i></span>
-                    <h3 class="font-hero text-xl text-white mb-2">Side-by-Side Compare &amp; Ctrl+K</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">Compare up to 3 products with automatic lowest-price &amp; top-rating highlights, or press <strong class="text-cyan-300">Ctrl+K</strong> to jump anywhere in milliseconds.</p>
-                    <button type="button" onclick="document.querySelector('.cmdk-trigger')?.click();" class="bento-cta mt-5">Launch Ctrl+K Search <i class="fas fa-magnifying-glass ml-1.5"></i></button>
-                </div>
-                <div class="bento-tile bento-span-6">
-                    <span class="bento-icon-badge"><i class="fas fa-receipt"></i></span>
-                    <h3 class="font-hero text-xl text-white mb-2">Live Order Tracking &amp; Invoices</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">Track orders along a glowing timeline from Placed → Shipped → Delivered, filter by status, and open clean printable PDF invoices in one click.</p>
-                    <button type="button" onclick="document.getElementById('orders-nav-link')?.click();" class="bento-cta mt-5">View My Orders <i class="fas fa-box-open ml-1.5"></i></button>
-                </div>
+                <div class="bento-tile bento-span-7"><span class="bento-icon-badge"><i class="fas fa-headset"></i></span><h3 class="text-xl font-bold text-slate-900 mb-2">24/7 Live Customer Support</h3><p class="text-slate-600 text-sm leading-relaxed max-w-lg mb-5">Track any order by ID, ask about delivery times or returns, submit support tickets, or connect your own Gemini key for AI replies right inside the chat drawer.</p><button type="button" onclick="document.getElementById('floating-chat-button')?.click();" class="ec-btn-primary mt-auto !text-xs">Start Live Chat →</button></div>
+                <div class="bento-tile bento-span-5"><span class="bento-icon-badge"><i class="fas fa-tag"></i></span><h3 class="text-xl font-bold text-slate-900 mb-2">Active Promo Codes</h3><p class="text-slate-600 text-sm leading-relaxed">Click any code below to copy and apply inside our 2-step checkout:</p><div class="bento-promo-row"><button type="button" class="bento-promo-pill" data-copy-code="SAVE20">SAVE20 <small>20% OFF</small></button><button type="button" class="bento-promo-pill" data-copy-code="WELCOME10">WELCOME10 <small>10% OFF</small></button><button type="button" class="bento-promo-pill" data-copy-code="FLAT500">FLAT500 <small>₹500 OFF</small></button></div><button type="button" onclick="document.getElementById('cart-button')?.click();" class="ec-btn-secondary mt-auto !text-xs">Open Bag</button></div>
+                <div class="bento-tile bento-span-6"><span class="bento-icon-badge"><i class="fas fa-scale-balanced"></i></span><h3 class="text-lg font-bold text-slate-900 mb-2">Side-by-Side Compare &amp; Ctrl+K</h3><p class="text-slate-600 text-sm leading-relaxed mb-5">Compare up to 3 products with automatic lowest-price and top-rating highlights, or press Ctrl+K to search anywhere instantly.</p><button type="button" onclick="document.querySelector('.cmdk-trigger')?.click();" class="ec-btn-secondary mt-auto !text-xs">Quick Search (Ctrl+K)</button></div>
+                <div class="bento-tile bento-span-6"><span class="bento-icon-badge"><i class="fas fa-receipt"></i></span><h3 class="text-lg font-bold text-slate-900 mb-2">Order Tracking &amp; Invoices</h3><p class="text-slate-600 text-sm leading-relaxed mb-5">Follow every order from Placed to Shipped to Delivered, filter by status, and download clean printable invoices in one click.</p><button type="button" onclick="document.getElementById('orders-nav-link')?.click();" class="ec-btn-secondary mt-auto !text-xs">View Orders</button></div>
             </div>
         </section>
-        <section id="orders-section" class="hidden spidey-panel p-6 sm:p-8 mt-8">
-            <h2 class="spidey-section-title text-3xl font-bold mb-6 text-center">My Orders</h2>
+        <section id="orders-section" class="hidden ec-panel p-6 sm:p-8 mt-6">
+            <h2 class="ec-section-title text-2xl sm:text-3xl mb-6">My Orders</h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div class="spidey-subcard p-4 text-center"><p class="text-xs uppercase tracking-wider text-slate-400">Total Orders</p><p id="orders-stat-count" class="font-hero text-2xl text-white mt-1">0</p></div>
-                <div class="spidey-subcard p-4 text-center"><p class="text-xs uppercase tracking-wider text-slate-400">Total Spent</p><p id="orders-stat-spent" class="font-hero text-2xl text-cyan-400 mt-1">₹0.00</p></div>
-                <div class="spidey-subcard p-4 text-center"><p class="text-xs uppercase tracking-wider text-slate-400">Delivered</p><p id="orders-stat-delivered" class="font-hero text-2xl text-emerald-400 mt-1">0</p></div>
+                <div class="ec-subcard p-4"><p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Orders</p><p id="orders-stat-count" class="text-2xl font-extrabold text-slate-900 mt-1">0</p></div>
+                <div class="ec-subcard p-4"><p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Spent</p><p id="orders-stat-spent" class="text-2xl font-extrabold text-slate-900 mt-1">₹0.00</p></div>
+                <div class="ec-subcard p-4"><p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Delivered</p><p id="orders-stat-delivered" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p></div>
             </div>
             <div class="orders-filter-row mb-6">
-                <input type="text" id="orders-search-input" class="spidey-input text-sm" placeholder="Search by Order ID or tracking number...">
-                <select id="orders-status-filter" class="spidey-input text-sm">
-                    <option value="all">All Statuses</option>
-                    <option value="Processing">Processing</option>
-                    <option value="Shipped">Shipped</option>
-                    <option value="Delivered">Delivered</option>
-                </select>
+                <input type="text" id="orders-search-input" class="ec-input text-sm" placeholder="Search by Order ID or tracking number...">
+                <select id="orders-status-filter" class="ec-input text-sm"><option value="all">All Statuses</option><option value="Processing">Processing</option><option value="Shipped">Shipped</option><option value="Delivered">Delivered</option></select>
             </div>
-            <p id="no-orders-yet-message" class="text-lg text-slate-300 mb-6 text-center hidden">You haven't placed any orders yet. Start shopping now! <i class="fas fa-spider text-red-400 text-xl ml-2"></i></p>
-            <div id="orders-list" class="space-y-6"></div>
+            <p id="no-orders-yet-message" class="text-slate-500 py-8 text-center hidden">You haven't placed any orders yet.</p>
+            <div id="orders-list" class="space-y-5"></div>
         </section>
-        <section id="customer-support-section" class="hidden spidey-panel p-6 sm:p-8 mt-8">
-            <h2 class="spidey-section-title text-3xl font-bold mb-8 text-center">Customer Support</h2>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-                <div class="space-y-6">
-                <div class="spidey-subcard p-6">
-                    <h3 class="font-hero text-xl text-white mb-5 flex items-center gap-2"><i class="fas fa-circle-question text-cyan-400"></i> Frequently Asked Questions</h3>
-                    <div class="space-y-4">
-                        <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq1"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> What are your delivery options?</h4><p id="faq1" class="text-slate-300 text-sm hidden pl-6 mt-1">We offer standard delivery (3-7 business days) and express delivery (1-2 business days) for most locations.</p></div>
-                        <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq2"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> How can I track my order?</h4><p id="faq2" class="text-slate-300 text-sm hidden pl-6 mt-1">You can track your order by visiting the "My Orders" section and checking the live progress tracker on your purchase.</p></div>
-                        <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq3"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> What is your return policy?</h4><p id="faq3" class="text-slate-300 text-sm hidden pl-6 mt-1">We offer a 30-day return policy for most items, provided they are unused and in their original packaging.</p></div>
-                        <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq4"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> How do I contact customer service?</h4><p id="faq4" class="text-slate-300 text-sm hidden pl-6 mt-1">Use the floating Spider-Sense Live Support drawer, call +91 7992316671, or submit a ticket in the Contact Form.</p></div>
-                        <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq5"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> Which promo codes are active?</h4><p id="faq5" class="text-slate-300 text-sm hidden pl-6 mt-1">Use <strong>SPIDEY20</strong> (20% off), <strong>WEB10</strong> (10% off), or <strong>FIRST500</strong> (₹500 off on ₹1,500+) right inside Checkout.</p></div>
-                        <div class="faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq6"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> Which payment methods are accepted?</h4><p id="faq6" class="text-slate-300 text-sm hidden pl-6 mt-1">Cash on Delivery (COD), UPI (ID or QR scan), and Credit/Debit Cards with instant simulated verification.</p></div>
+        <section id="customer-support-section" class="hidden ec-panel p-6 sm:p-8 mt-6">
+            <h2 class="ec-section-title text-2xl sm:text-3xl mb-6">Customer Support</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                <div class="space-y-5">
+                    <div class="ec-subcard p-5">
+                        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2"><i class="fas fa-circle-question text-blue-600"></i> Frequently Asked Questions</h3>
+                        <div class="space-y-3.5 text-sm">
+                            <div class="faq-item border-b border-slate-100 pb-3"><h4 class="font-semibold text-slate-800 cursor-pointer hover:text-blue-600" data-faq-target="faq1"><i class="fas fa-plus-circle mr-2 text-slate-400"></i> What are your delivery options?</h4><p id="faq1" class="text-slate-600 hidden pl-6 mt-1.5">Standard delivery takes 3–5 business days and express delivery takes 1–2 business days.</p></div>
+                            <div class="faq-item border-b border-slate-100 pb-3"><h4 class="font-semibold text-slate-800 cursor-pointer hover:text-blue-600" data-faq-target="faq2"><i class="fas fa-plus-circle mr-2 text-slate-400"></i> How can I track my order?</h4><p id="faq2" class="text-slate-600 hidden pl-6 mt-1.5">Visit My Orders for live timelines or enter your Order ID in Live Support chat.</p></div>
+                            <div class="faq-item border-b border-slate-100 pb-3"><h4 class="font-semibold text-slate-800 cursor-pointer hover:text-blue-600" data-faq-target="faq3"><i class="fas fa-plus-circle mr-2 text-slate-400"></i> What is your return policy?</h4><p id="faq3" class="text-slate-600 hidden pl-6 mt-1.5">Unused items in original packaging can be returned within 30 days.</p></div>
+                            <div class="faq-item border-b border-slate-100 pb-3"><h4 class="font-semibold text-slate-800 cursor-pointer hover:text-blue-600" data-faq-target="faq4"><i class="fas fa-plus-circle mr-2 text-slate-400"></i> How do I contact support?</h4><p id="faq4" class="text-slate-600 hidden pl-6 mt-1.5">Use the floating Live Support chat, call +91 7992316671, or submit a ticket.</p></div>
+                            <div class="faq-item border-b border-slate-100 pb-3"><h4 class="font-semibold text-slate-800 cursor-pointer hover:text-blue-600" data-faq-target="faq5"><i class="fas fa-plus-circle mr-2 text-slate-400"></i> Which promo codes are active?</h4><p id="faq5" class="text-slate-600 hidden pl-6 mt-1.5">Apply <strong>SAVE20</strong> (20% off), <strong>WELCOME10</strong> (10% off), or <strong>FLAT500</strong> (₹500 off on ₹1,500+).</p></div>
+                            <div class="faq-item"><h4 class="font-semibold text-slate-800 cursor-pointer hover:text-blue-600" data-faq-target="faq6"><i class="fas fa-plus-circle mr-2 text-slate-400"></i> Which payment methods are accepted?</h4><p id="faq6" class="text-slate-600 hidden pl-6 mt-1.5">Cash on Delivery (COD), UPI (ID or QR scan), and Credit/Debit Cards.</p></div>
+                        </div>
                     </div>
+                    <div class="ec-subcard p-5"><h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2"><i class="fas fa-ticket text-slate-600"></i> My Support Tickets</h3><div id="support-tickets-list" class="space-y-2 text-xs text-slate-500"><p>No tickets submitted yet.</p></div></div>
                 </div>
-                <div class="spidey-subcard p-6">
-                    <h3 class="font-hero text-lg text-white mb-3 flex items-center gap-2"><i class="fas fa-ticket text-red-400"></i> My Support Tickets</h3>
-                    <div id="support-tickets-list" class="space-y-2.5 text-xs text-slate-400">
-                        <p>No tickets submitted yet. Use the form on the right to raise a ticket.</p>
-                    </div>
-                </div>
-                </div>
-                <div class="space-y-6">
-                    <div class="spidey-subcard p-6">
-                        <h4 class="font-hero text-xl text-cyan-300 mb-2 flex items-center gap-2"><i class="fas fa-comments text-red-500"></i> Live Chat</h4>
-                        <p class="text-slate-300 text-sm mb-4">Chat with our Spider-Sense AI support team instantly for quick assistance.</p>
-                        <button id="start-chat-btn" class="spidey-btn-primary px-6 py-3 rounded-full text-sm">Start Live Chat</button>
-                        <p id="chat-status" class="mt-3 text-sm text-slate-300 hidden">Connecting you with a representative...</p>
-                        <div id="chat-window" class="hidden spidey-chat-window mt-4 p-3 flex flex-col" style="height: 300px;"><div class="chat-messages-container flex-grow overflow-y-auto pr-2"></div><div class="mt-2 flex border-t border-white/15 pt-2 gap-2"><input type="text" placeholder="Type your message..." class="spidey-input flex-grow p-2 text-sm" id="chat-input"><button class="spidey-btn-primary px-4 py-2 text-sm" id="send-chat-msg-btn">Send</button></div></div>
-                    </div>
-                    <div class="spidey-subcard p-6"><h4 class="font-hero text-xl text-blue-300 mb-2 flex items-center gap-2"><i class="fas fa-phone text-cyan-400"></i> Call Us</h4><p class="text-slate-300 text-sm mb-4">Prefer to talk? Give us a call!</p><a href="tel:+917992316671" class="spidey-btn-blue inline-flex items-center px-6 py-3 rounded-full text-sm font-bold"><i class="fas fa-phone-alt mr-2"></i> +91 7992316671</a></div>
-                    <div class="spidey-subcard p-6"><h4 class="font-hero text-xl text-white mb-4 flex items-center gap-2"><i class="fas fa-envelope text-red-500"></i> Send Us a Message</h4><form id="contact-form" class="space-y-4"><div><label for="contact-name" class="spidey-field-label">Your Name</label><input type="text" id="contact-name" class="spidey-input" placeholder="Your full name" required></div><div><label for="contact-email" class="spidey-field-label">Your Email</label><input type="email" id="contact-email" class="spidey-input" placeholder="you@example.com" required></div><div><label for="contact-message" class="spidey-field-label">Message</label><textarea id="contact-message" rows="4" class="spidey-input" placeholder="How can we help?" required></textarea></div><button type="submit" class="spidey-btn-primary w-full py-3 flex items-center justify-center"><span id="contact-button-text">Send Message</span><div id="contact-spinner" class="spinner ml-2 hidden"></div></button><p id="contact-form-status" class="text-center mt-3 hidden text-sm"></p></form></div>
+                <div class="space-y-5">
+                    <div class="ec-subcard p-5"><h4 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2"><i class="fas fa-comments text-blue-600"></i> Live Chat</h4><p class="text-slate-600 text-sm mb-4">Get immediate answers on tracking, returns, and offers.</p><button id="start-chat-btn" class="ec-btn-primary">Start Live Chat</button><p id="chat-status" class="mt-3 text-sm text-slate-600 hidden">Connecting you with an agent...</p><div id="chat-window" class="hidden mt-4 p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col" style="height:290px;"><div class="chat-messages-container flex-grow overflow-y-auto pr-2"></div><div class="mt-2 flex border-t border-slate-200 pt-2 gap-2"><input type="text" placeholder="Type your message..." class="ec-input flex-grow !py-2 text-sm" id="chat-input"><button class="ec-btn-primary !py-2 !px-4 text-sm" id="send-chat-msg-btn">Send</button></div></div></div>
+                    <div class="ec-subcard p-5"><h4 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2"><i class="fas fa-phone text-emerald-600"></i> Call Us</h4><p class="text-slate-600 text-sm mb-3">Mon–Sat, 9:00 AM – 8:00 PM IST</p><a href="tel:+917992316671" class="ec-btn-secondary"><i class="fas fa-phone-alt"></i> +91 7992316671</a></div>
+                    <div class="ec-subcard p-5"><h4 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2"><i class="fas fa-envelope text-slate-700"></i> Submit a Ticket</h4><form id="contact-form" class="space-y-3.5"><div><label for="contact-name" class="ec-label">Your Name</label><input type="text" id="contact-name" class="ec-input" placeholder="Full name" required></div><div><label for="contact-email" class="ec-label">Your Email</label><input type="email" id="contact-email" class="ec-input" placeholder="you@example.com" required></div><div><label for="contact-message" class="ec-label">Message</label><textarea id="contact-message" rows="3" class="ec-input" placeholder="How can we help?" required></textarea></div><button type="submit" class="ec-btn-primary w-full !py-2.5"><span id="contact-button-text">Send Message</span><div id="contact-spinner" class="spinner hidden"></div></button><p id="contact-form-status" class="text-center text-sm hidden"></p></form></div>
                 </div>
             </div>
         </section>
     </main>
-
-    <footer class="spidey-footer text-white py-10 mt-14">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-white/10">
-                <div class="text-center md:text-left">
-                    <p class="font-hero text-xl spidey-gradient-text">E-Cart 3D</p>
-                    <p class="text-xs text-slate-400 mt-1">Spider-Verse Edition &bull; Built with Three.js, Motion 11, GSAP &amp; Lenis</p>
-                </div>
-                <div class="flex flex-wrap justify-center gap-5 text-sm text-slate-300">
-                    <a href="#hero-section" class="hover:text-cyan-300 transition-colors" onclick="event.preventDefault();document.getElementById('nav-home-link')?.click();">Home</a>
-                    <a href="#orders-section" class="hover:text-cyan-300 transition-colors" onclick="event.preventDefault();document.getElementById('orders-nav-link')?.click();">Orders</a>
-                    <a href="#customer-support-section" class="hover:text-cyan-300 transition-colors" onclick="event.preventDefault();document.getElementById('customer-support-nav-link')?.click();">Live Support</a>
-                </div>
-                <div class="flex space-x-5">
-                    <a href="https://www.instagram.com/_sumit__1107/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-slate-400 hover:text-red-400 transition-colors"><i class="fab fa-instagram text-xl"></i></a>
-                    <a href="https://www.linkedin.com/in/sumit-raj-29402828b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-slate-400 hover:text-cyan-400 transition-colors"><i class="fab fa-linkedin-in text-xl"></i></a>
-                    <a href="https://github.com/Sumit95233/E-Cart-with-live-support" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-github text-xl"></i></a>
-                </div>
+    <footer class="ec-footer py-10 mt-14">
+        <div class="max-w-[1380px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-200">
+                <div class="text-center md:text-left"><p class="font-extrabold text-lg text-slate-900 flex items-center justify-center md:justify-start gap-2"><i class="fas fa-bag-shopping"></i> E-Cart</p><p class="text-xs text-slate-500 mt-1">Modern shopping for apparel, footwear, accessories &amp; electronics.</p></div>
+                <div class="flex flex-wrap justify-center gap-5 text-sm font-medium"><a href="#hero-section" onclick="event.preventDefault();document.getElementById('nav-home-link')?.click();">Home</a><a href="#orders-section" onclick="event.preventDefault();document.getElementById('orders-nav-link')?.click();">Orders</a><a href="#customer-support-section" onclick="event.preventDefault();document.getElementById('customer-support-nav-link')?.click();">Support</a></div>
+                <div class="flex space-x-4 text-slate-500"><a href="https://www.instagram.com/_sumit__1107/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram text-lg"></i></a><a href="https://www.linkedin.com/in/sumit-raj-29402828b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in text-lg"></i></a><a href="https://github.com/Sumit95233/E-Cart-with-live-support" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github text-lg"></i></a></div>
             </div>
-            <p class="text-center text-slate-400 text-xs mt-5">&copy; 2026 E-Cart &mdash; Spider-Verse 3D Edition. Designed by Sumit Raj.</p>
+            <p class="text-center text-slate-500 text-xs mt-5">&copy; 2026 E-Cart. Built by Sumit Raj.</p>
         </div>
     </footer>
-
-    <div id="checkout-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
-        <div id="checkout-modal-box" class="modal-content spidey-modal-content p-5 sm:p-7 max-w-lg w-full max-h-[92dvh] overflow-y-auto relative transform scale-95 opacity-0 transition-all duration-300">
-            <button id="close-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-red-400 text-2xl transition-colors"><i class="fas fa-times-circle"></i></button>
-            <h2 class="spidey-section-title text-2xl sm:text-3xl font-bold mb-3 text-center">Complete Your Order</h2>
-            <div class="mb-3">
-                <div class="flex justify-between items-center mb-2">
-                    <div id="step-1-dot" class="checkout-step-dot active"><i class="fas fa-wallet text-sm"></i></div>
-                    <div class="flex-grow checkout-step-indicator active mx-2 rounded-full"></div>
-                    <div id="step-2-dot" class="checkout-step-dot"><i class="fas fa-clipboard-check text-sm"></i></div>
-                </div>
-                <div class="flex justify-between text-xs sm:text-sm font-semibold text-slate-300 -mx-2"><p class="text-center w-1/2 text-cyan-300">Payment</p><p class="text-center w-1/2">Review &amp; Place</p></div>
-            </div>
+    <div id="checkout-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
+        <div id="checkout-modal-box" class="modal-content ec-modal-content p-5 sm:p-7 max-w-lg w-full max-h-[92dvh] overflow-y-auto relative transform scale-95 opacity-0">
+            <button id="close-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-xl"><i class="fas fa-xmark"></i></button>
+            <h2 class="ec-section-title text-2xl mb-4 text-center">Checkout</h2>
+            <div class="mb-4"><div class="flex items-center mb-1.5"><div id="step-1-dot" class="checkout-step-dot active"><i class="fas fa-wallet text-xs"></i></div><div class="flex-grow checkout-step-indicator active mx-2 rounded-full"></div><div id="step-2-dot" class="checkout-step-dot"><i class="fas fa-check text-xs"></i></div></div><div class="flex justify-between text-xs font-semibold text-slate-500"><p class="w-1/2 text-center text-slate-900">Payment Method</p><p class="w-1/2 text-center">Review &amp; Place</p></div></div>
             <div id="step-1-content">
-                <div class="mb-6 text-center"><p class="text-lg font-semibold text-slate-200">Order Total: <span id="modal-cart-total" class="text-cyan-400 font-bold">₹0.00</span></p></div>
-                <h3 class="text-lg font-semibold text-white mb-4">Choose Payment Method</h3>
-                <div class="space-y-3">
-                    <button class="payment-option-btn w-full flex items-center p-4 border transition-all duration-200" data-method="cod"><i class="fas fa-handshake text-2xl text-red-400 mr-4"></i><span class="text-base sm:text-lg font-medium">Cash on Delivery (COD)</span></button>
-                    <button class="payment-option-btn w-full flex items-center p-4 border transition-all duration-200" data-method="upi"><i class="fas fa-qrcode text-2xl text-cyan-400 mr-4"></i><span class="text-base sm:text-lg font-medium">UPI Payment</span></button>
-                    <button class="payment-option-btn w-full flex items-center p-4 border transition-all duration-200" data-method="card"><i class="fas fa-credit-card text-2xl text-blue-400 mr-4"></i><span class="text-base sm:text-lg font-medium">Credit/Debit Card</span></button>
+                <div class="mb-5 text-center"><p class="text-base font-medium text-slate-600">Order Total: <span id="modal-cart-total" class="text-slate-900 font-bold">₹0.00</span></p></div>
+                <div class="space-y-2.5">
+                    <button class="payment-option-btn w-full flex items-center p-3.5" data-method="cod"><i class="fas fa-money-bill-wave text-xl text-emerald-600 mr-3.5"></i><span class="font-semibold text-sm">Cash on Delivery (COD)</span></button>
+                    <button class="payment-option-btn w-full flex items-center p-3.5" data-method="upi"><i class="fas fa-qrcode text-xl text-blue-600 mr-3.5"></i><span class="font-semibold text-sm">UPI Payment (ID / QR)</span></button>
+                    <button class="payment-option-btn w-full flex items-center p-3.5" data-method="card"><i class="fas fa-credit-card text-xl text-slate-700 mr-3.5"></i><span class="font-semibold text-sm">Credit / Debit Card</span></button>
                 </div>
-                <button id="next-step-button" class="w-full bg-gray-500 text-white py-3 rounded-xl mt-6 hover:bg-gray-600 transition-colors duration-300 font-semibold" disabled>Next Step</button>
+                <button id="next-step-button" class="w-full bg-slate-300 text-white py-3 rounded-full mt-5 font-semibold text-sm" disabled>Continue to Review</button>
             </div>
             <div id="step-2-content" class="hidden">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
                     <div class="space-y-3">
-                        <h3 class="font-hero text-base text-white flex items-center gap-2"><i class="fas fa-bag-shopping text-cyan-400"></i> Order Summary</h3>
-                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                            <div class="flex items-center justify-between mb-1.5">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300"><i class="fas fa-location-dot mr-1"></i> Deliver To</span>
-                                <button type="button" id="checkout-manage-addr-btn" class="text-[11px] text-blue-300 hover:text-cyan-300 font-semibold">Manage</button>
-                            </div>
-                            <select id="checkout-address-select" class="spidey-input text-xs py-2"></select>
-                        </div>
-                        <div id="review-order-summary" class="max-h-36 overflow-y-auto pr-1 space-y-2"></div>
-                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                            <div class="flex gap-2">
-                                <input type="text" id="promo-code-input" class="spidey-input text-xs uppercase py-2" placeholder="Enter promo code">
-                                <button type="button" id="apply-promo-btn" class="spidey-btn-blue px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap">Apply</button>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5 mt-2">
-                                <button type="button" class="quick-promo-pill text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/30" data-code="SPIDEY20">SPIDEY20</button>
-                                <button type="button" class="quick-promo-pill text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/30" data-code="WEB10">WEB10</button>
-                                <button type="button" class="quick-promo-pill text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/30" data-code="FIRST500">FIRST500</button>
-                            </div>
-                            <p id="promo-status" class="text-xs mt-1.5 hidden"></p>
-                        </div>
-                        <div class="border-t border-white/15 pt-2.5 space-y-1 text-xs sm:text-sm">
-                            <div class="flex justify-between text-slate-300"><span>Subtotal</span><span id="checkout-subtotal">₹0</span></div>
-                            <div class="flex justify-between text-emerald-400 hidden" id="checkout-discount-row"><span>Promo Discount</span><span id="checkout-discount">-₹0</span></div>
-                            <div class="flex justify-between text-slate-300"><span>Delivery</span><span class="text-emerald-400 font-semibold">FREE</span></div>
-                            <div class="flex justify-between items-center pt-2 border-t border-white/15"><span class="font-bold text-base text-white">Final Total</span><span id="final-total" class="font-hero text-xl text-cyan-400">₹0</span></div>
-                        </div>
+                        <h3 class="font-bold text-sm text-slate-900">Order Summary</h3>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Deliver To</span><button type="button" id="checkout-manage-addr-btn" class="text-[11px] text-blue-600 hover:underline font-semibold">Manage</button></div><select id="checkout-address-select" class="ec-input !text-xs !py-2"></select></div>
+                        <div id="review-order-summary" class="max-h-36 overflow-y-auto pr-1 space-y-2 text-xs"></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex gap-2"><input type="text" id="promo-code-input" class="ec-input !text-xs uppercase !py-2" placeholder="Promo code"><button type="button" id="apply-promo-btn" class="ec-btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap">Apply</button></div><div class="flex flex-wrap gap-1.5 mt-2"><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700" data-code="SAVE20">SAVE20</button><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700" data-code="WELCOME10">WELCOME10</button><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700" data-code="FLAT500">FLAT500</button></div><p id="promo-status" class="text-xs mt-1.5 hidden"></p></div>
+                        <div class="border-t border-slate-200 pt-2.5 space-y-1 text-xs"><div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="checkout-subtotal">₹0</span></div><div class="flex justify-between text-emerald-700 font-semibold hidden" id="checkout-discount-row"><span>Promo Discount</span><span id="checkout-discount">-₹0</span></div><div class="flex justify-between text-slate-600"><span>Delivery</span><span class="text-emerald-700 font-semibold">FREE</span></div><div class="flex justify-between items-center pt-2 border-t border-slate-200"><span class="font-bold text-sm text-slate-900">Total</span><span id="final-total" class="font-extrabold text-lg text-slate-900">₹0</span></div></div>
                     </div>
-                    <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
-                        <p id="selected-payment-method-display" class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3"></p>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p id="selected-payment-method-display" class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3"></p>
                         <div id="payment-forms-container" class="space-y-2">
-                    <div id="cod-form" class="payment-form hidden">
-                        <p class="text-slate-300 mb-4 text-center">You will pay <span class="font-bold text-cyan-400" id="cod-total-display">₹0.00</span> upon delivery.</p>
-                        <button class="confirm-payment-btn spidey-btn-primary w-full py-3 flex items-center justify-center" data-method="cod"><span id="cod-button-text">Confirm COD Order</span><div id="cod-spinner" class="spinner ml-2 hidden"></div></button>
-                    </div>
-                    <div id="upi-form" class="payment-form hidden">
-                        <div class="mb-4"><label for="upi-id" class="spidey-field-label">Enter your UPI ID</label><input type="text" id="upi-id" class="spidey-input" placeholder="e.g., yourname@bankname" required></div>
-                        <div class="mb-4 text-center"><p class="text-slate-300 text-sm mb-2">Or scan this QR code:</p><img src="qrcode.jpeg" alt="UPI QR Code" class="mx-auto rounded-lg bg-white p-2 w-36 h-36 shadow-lg"><p class="text-xs text-slate-400 mt-2">Open your UPI app and scan to pay.</p></div>
-                        <button class="confirm-payment-btn spidey-btn-primary w-full py-3 flex items-center justify-center" data-method="upi"><span id="upi-button-text">Pay <span id="upi-total-display">₹0.00</span> with UPI</span><div id="upi-spinner" class="spinner ml-2 hidden"></div></button>
-                    </div>
-                    <div id="card-form" class="payment-form hidden">
-                        <div class="mb-3"><label for="card-number" class="spidey-field-label">Card Number</label><input type="text" id="card-number" class="spidey-input" placeholder="XXXX XXXX XXXX XXXX" inputmode="numeric" pattern="[0-9]*" maxlength="19" required></div>
-                        <div class="mb-3"><label for="card-holder-name" class="spidey-field-label">Card Holder Name</label><input type="text" id="card-holder-name" class="spidey-input" placeholder="FULL NAME" required></div>
-                        <div class="flex flex-wrap -mx-2 mb-3">
-                            <div class="w-1/2 px-2"><label for="expiry-month" class="spidey-field-label">Expiry Month</label><select id="expiry-month" class="spidey-input" required><option value="">MM</option><option value="01">01 - January</option><option value="02">02 - February</option><option value="03">03 - March</option><option value="04">04 - April</option><option value="05">05 - May</option><option value="06">06 - June</option><option value="07">07 - July</option><option value="08">08 - August</option><option value="09">09 - September</option><option value="10">10 - October</option><option value="11">11 - November</option><option value="12">12 - December</option></select></div>
-                            <div class="w-1/2 px-2"><label for="expiry-year" class="spidey-field-label">Expiry Year</label><select id="expiry-year" class="spidey-input" required><option value="">YYYY</option></select></div>
+                            <div id="cod-form" class="payment-form hidden"><p class="text-slate-600 text-sm mb-4 text-center">Pay <span class="font-bold text-slate-900" id="cod-total-display">₹0.00</span> upon delivery.</p><button class="confirm-payment-btn ec-btn-primary w-full !py-2.5" data-method="cod"><span id="cod-button-text">Confirm COD Order</span><div id="cod-spinner" class="spinner hidden"></div></button></div>
+                            <div id="upi-form" class="payment-form hidden"><div class="mb-3"><label for="upi-id" class="ec-label">UPI ID</label><input type="text" id="upi-id" class="ec-input !text-sm" placeholder="name@bank" required></div><div class="mb-3 text-center"><p class="text-slate-600 text-xs mb-2">Or scan QR code:</p><img src="qrcode.jpeg" alt="UPI QR Code" class="mx-auto rounded-lg bg-white border border-slate-200 p-1.5 w-32 h-32"></div><button class="confirm-payment-btn ec-btn-primary w-full !py-2.5" data-method="upi"><span id="upi-button-text">Pay <span id="upi-total-display">₹0.00</span></span><div id="upi-spinner" class="spinner hidden"></div></button></div>
+                            <div id="card-form" class="payment-form hidden"><div class="mb-2.5"><label for="card-number" class="ec-label">Card Number</label><input type="text" id="card-number" class="ec-input !text-sm" placeholder="XXXX XXXX XXXX XXXX" inputmode="numeric" maxlength="19" required></div><div class="mb-2.5"><label for="card-holder-name" class="ec-label">Card Holder</label><input type="text" id="card-holder-name" class="ec-input !text-sm" placeholder="FULL NAME" required></div><div class="grid grid-cols-2 gap-2 mb-2.5"><div><label for="expiry-month" class="ec-label">Month</label><select id="expiry-month" class="ec-input !text-sm" required><option value="">MM</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div><div><label for="expiry-year" class="ec-label">Year</label><select id="expiry-year" class="ec-input !text-sm" required><option value="">YYYY</option></select></div></div><div class="mb-3"><label for="cvv" class="ec-label">CVV</label><input type="text" id="cvv" class="ec-input !text-sm" placeholder="XXX" inputmode="numeric" maxlength="4" required></div><button class="confirm-payment-btn ec-btn-primary w-full !py-2.5" data-method="card"><span id="card-button-text">Pay <span id="card-total-display">₹0.00</span></span><div id="card-spinner" class="spinner hidden"></div></button></div>
                         </div>
-                        <div class="mb-4"><label for="cvv" class="spidey-field-label">CVV</label><input type="text" id="cvv" class="spidey-input" placeholder="XXX" inputmode="numeric" pattern="[0-9]*" maxlength="4" required></div>
-                        <button class="confirm-payment-btn spidey-btn-primary w-full py-3 flex items-center justify-center" data-method="card"><span id="card-button-text">Pay <span id="card-total-display">₹0.00</span> with Card</span><div id="card-spinner" class="spinner ml-2 hidden"></div></button>
                     </div>
                 </div>
-                    </div>
-                </div>
-                <p id="payment-error-message" class="text-center text-red-500 mt-3 hidden text-sm"></p>
-                <div class="flex justify-between mt-5"><button id="back-to-step-1" class="bg-white/10 hover:bg-white/20 text-white py-2 px-4 rounded-xl transition-colors duration-300 border border-white/15"><i class="fas fa-arrow-left mr-2"></i> Back</button></div>
+                <p id="payment-error-message" class="text-center text-red-600 mt-3 hidden text-sm"></p>
+                <div class="mt-4"><button id="back-to-step-1" class="ec-btn-secondary !py-2 !px-4 !text-xs"><i class="fas fa-arrow-left"></i> Back</button></div>
             </div>
         </div>
     </div>
-
-    <div id="product-detail-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-content spidey-modal-content p-5 sm:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative transform scale-95 opacity-0">
-            <button id="close-product-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-red-400 text-2xl transition-colors"><i class="fas fa-times-circle"></i></button>
+    <div id="product-detail-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-content ec-modal-content p-5 sm:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative transform scale-95 opacity-0">
+            <button id="close-product-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-xl"><i class="fas fa-xmark"></i></button>
             <div class="flex flex-col md:flex-row gap-6 items-start">
-                <div class="md:w-1/2 flex flex-col items-center">
-                    <div class="modal-image-stage"><img id="product-modal-image" src="" alt="Product Image"></div>
-                    <div id="product-thumbnails-container" class="flex flex-wrap justify-center gap-2"></div>
-                </div>
-                <div class="md:w-1/2 text-center md:text-left">
-                    <h2 id="product-modal-name" class="font-display text-2xl sm:text-3xl font-bold text-white mb-2 pr-9"></h2>
-                    <div class="flex items-center justify-center md:justify-start mb-3"><div id="product-modal-stars" class="text-amber-400 text-lg mr-2"></div><span id="product-modal-reviews-count" class="text-slate-400 text-sm"></span></div>
-                    <p id="product-modal-description" class="text-slate-300 mb-4 text-sm sm:text-base"></p>
-                    <div class="flex items-baseline justify-center md:justify-start mb-4 gap-2"><span id="product-modal-price" class="text-3xl font-bold text-cyan-400"></span><span id="product-modal-original-price" class="text-slate-400 line-through text-lg"></span><span id="product-modal-discount" class="text-red-400 font-bold text-sm whitespace-nowrap"></span></div>
-                    <div class="flex items-center justify-center md:justify-start space-x-3 mb-6">
-                        <label for="product-modal-qty-select" class="text-slate-200 text-base font-medium">Quantity:</label>
-                        <select id="product-modal-qty-select" class="spidey-input w-20 p-2 text-sm"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
-                    </div>
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-semibold mb-4"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> In Stock &bull; Ships within 24 hrs</div>
-                    <div class="flex gap-2.5">
-                        <button id="product-modal-add-to-cart-btn" class="add-to-cart-btn spidey-btn-primary flex-1 py-3 flex items-center justify-center text-sm"><i class="fas fa-cart-plus mr-2"></i> Add to Cart</button>
-                        <button type="button" id="product-modal-buy-now-btn" class="spidey-btn-blue px-4 py-3 rounded-xl font-bold text-sm whitespace-nowrap"><i class="fas fa-bolt mr-1.5"></i> Buy Now</button>
-                    </div>
-                    <div class="trust-strip">
-                        <div class="trust-item"><i class="fas fa-truck-fast"></i>Free Delivery</div>
-                        <div class="trust-item"><i class="fas fa-rotate-left"></i>30-Day Return</div>
-                        <div class="trust-item"><i class="fas fa-shield-halved"></i>Secure Pay</div>
-                    </div>
+                <div class="md:w-1/2 w-full flex flex-col items-center"><div class="modal-image-stage"><img id="product-modal-image" src="" alt="Product Image"></div><div id="product-thumbnails-container" class="flex flex-wrap justify-center gap-2"></div></div>
+                <div class="md:w-1/2 w-full text-center md:text-left">
+                    <h2 id="product-modal-name" class="text-2xl font-extrabold text-slate-900 mb-1.5 pr-8"></h2>
+                    <div class="flex items-center justify-center md:justify-start mb-3"><div id="product-modal-stars" class="text-amber-500 text-sm mr-2"></div><span id="product-modal-reviews-count" class="text-slate-500 text-xs"></span></div>
+                    <p id="product-modal-description" class="text-slate-600 mb-4 text-sm leading-relaxed"></p>
+                    <div class="flex items-baseline justify-center md:justify-start mb-4 gap-2"><span id="product-modal-price" class="text-2xl font-extrabold text-slate-900"></span><span id="product-modal-original-price" class="text-slate-400 line-through text-base"></span><span id="product-modal-discount" class="text-red-600 font-bold text-xs whitespace-nowrap"></span></div>
+                    <div class="flex items-center justify-center md:justify-start gap-2.5 mb-4"><label for="product-modal-qty-select" class="text-slate-700 text-sm font-semibold">Qty:</label><select id="product-modal-qty-select" class="ec-input !w-20 !py-1.5 !text-sm"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold mb-4"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> In Stock &bull; Ships within 24 hrs</div>
+                    <div class="flex gap-2"><button id="product-modal-add-to-cart-btn" class="add-to-cart-btn ec-btn-primary flex-1 !py-2.5"><i class="fas fa-bag-shopping"></i> Add to Bag</button><button type="button" id="product-modal-buy-now-btn" class="ec-btn-accent !px-4 !py-2.5 whitespace-nowrap">Buy Now</button></div>
+                    <div class="trust-strip"><div class="trust-item"><i class="fas fa-truck-fast"></i>Free Delivery</div><div class="trust-item"><i class="fas fa-rotate-left"></i>30-Day Return</div><div class="trust-item"><i class="fas fa-shield-halved"></i>Secure Pay</div></div>
                 </div>
             </div>
             <div class="reviews-panel">
-                <div class="flex items-center justify-between mb-3">
-                    <h4 class="font-hero text-base text-white"><i class="fas fa-comments text-cyan-400 mr-1.5"></i> Customer Reviews</h4>
-                    <span id="modal-user-reviews-count" class="text-xs text-slate-400"></span>
-                </div>
-                <form id="product-review-form" class="mb-3 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs text-slate-300 font-semibold">Your Rating:</span>
-                        <div class="star-picker" id="review-star-picker">
-                            <button type="button" data-star="1">★</button>
-                            <button type="button" data-star="2">★</button>
-                            <button type="button" data-star="3">★</button>
-                            <button type="button" data-star="4">★</button>
-                            <button type="button" data-star="5" class="is-lit">★</button>
-                        </div>
-                    </div>
-                    <div class="flex gap-2">
-                        <input type="text" id="review-comment-input" class="spidey-input text-xs py-2" placeholder="Share a quick review..." required>
-                        <button type="submit" class="spidey-btn-blue px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap">Post</button>
-                    </div>
-                </form>
+                <div class="flex items-center justify-between mb-3"><h4 class="text-sm font-bold text-slate-900">Customer Reviews</h4><span id="modal-user-reviews-count" class="text-xs text-slate-500"></span></div>
+                <form id="product-review-form" class="mb-3 space-y-2"><div class="flex items-center justify-between gap-2"><span class="text-xs text-slate-600 font-semibold">Your Rating:</span><div class="star-picker" id="review-star-picker"><button type="button" data-star="1">★</button><button type="button" data-star="2">★</button><button type="button" data-star="3">★</button><button type="button" data-star="4">★</button><button type="button" data-star="5" class="is-lit">★</button></div></div><div class="flex gap-2"><input type="text" id="review-comment-input" class="ec-input !text-xs !py-2" placeholder="Write a short review..." required><button type="submit" class="ec-btn-secondary !py-1.5 !px-3.5 !text-xs">Post</button></div></form>
                 <div id="product-reviews-list" class="space-y-2"></div>
             </div>
         </div>
     </div>
-
-    <div id="custom-message-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-content spidey-modal-content p-7 max-w-sm w-full relative transform scale-95 opacity-0 text-center">
-            <h3 id="message-modal-title" class="font-hero text-2xl text-white mb-3"></h3>
-            <p id="message-modal-content" class="text-slate-300 mb-6 text-sm sm:text-base"></p>
-            <button id="message-modal-close-btn" class="spidey-btn-primary px-8 py-2.5">OK</button>
-        </div>
-    </div>
-
-    <div id="address-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-content spidey-modal-content p-6 sm:p-7 max-w-lg w-full relative transform scale-95 opacity-0 max-h-[88vh] overflow-y-auto">
-            <button type="button" id="close-address-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-red-400 text-2xl"><i class="fas fa-times-circle"></i></button>
-            <h3 class="spidey-section-title text-2xl font-bold mb-4 text-center">Address Book</h3>
-            <div id="saved-addresses-list" class="space-y-2.5 mb-5"></div>
-            <form id="add-address-form" class="space-y-3 border-t border-white/15 pt-4">
-                <p class="text-xs font-bold tracking-wider uppercase text-cyan-300">Add New Delivery Address</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <input type="text" id="addr-name" class="spidey-input text-sm py-2" placeholder="Full Name" required>
-                    <input type="tel" id="addr-phone" class="spidey-input text-sm py-2" placeholder="Phone Number" required>
-                </div>
-                <input type="text" id="addr-line" class="spidey-input text-sm py-2" placeholder="House / Street / Landmark" required>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <input type="text" id="addr-city" class="spidey-input text-sm py-2" placeholder="City" required>
-                    <input type="text" id="addr-pin" class="spidey-input text-sm py-2" placeholder="Pincode" maxlength="6" required>
-                </div>
-                <button type="submit" class="spidey-btn-primary w-full py-2.5 text-sm">Save Address</button>
-            </form>
-        </div>
-    </div>
-
-    <div id="exit-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-content spidey-modal-content p-7 max-w-md w-full relative transform scale-95 opacity-0 text-center">
-            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-red-600 to-blue-600 flex items-center justify-center shadow-lg">
-                <span id="exit-avatar-initials" class="font-hero text-2xl text-white">PP</span>
-            </div>
-            <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-cyan-300 mb-1">Confirm Sign Out</p>
-            <h3 class="font-hero text-2xl text-white">Leaving E-Cart?</h3>
-            <p id="exit-user-label" class="text-slate-300 text-sm mt-1">Your shopping session stays safely saved in this browser.</p>
-            <div class="exit-stat-grid">
-                <div class="exit-stat-box"><strong id="exit-stat-cart">0</strong><span>In Cart</span></div>
-                <div class="exit-stat-box"><strong id="exit-stat-wish">0</strong><span>Saved</span></div>
-                <div class="exit-stat-box"><strong id="exit-stat-orders">0</strong><span>Orders</span></div>
-            </div>
-            <div class="flex gap-3">
-                <button type="button" id="exit-cancel-btn" class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm transition-colors">Stay &amp; Shop</button>
-                <button type="button" id="exit-confirm-btn" class="spidey-btn-primary flex-1 py-3 text-sm flex items-center justify-center gap-2">Exit E-Cart <i class="fas fa-right-from-bracket"></i></button>
-            </div>
-        </div>
-    </div>
-
-    <button id="floating-chat-button" class="floating-chat-btn text-white p-4 rounded-full shadow-lg hidden" title="Spider-Sense Live Support"><i class="fas fa-comments text-2xl"></i></button>
+    <div id="custom-message-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden"><div class="modal-content ec-modal-content p-6 max-w-sm w-full relative transform scale-95 opacity-0 text-center"><h3 id="message-modal-title" class="text-xl font-bold text-slate-900 mb-2"></h3><p id="message-modal-content" class="text-slate-600 mb-5 text-sm"></p><button id="message-modal-close-btn" class="ec-btn-primary px-8">OK</button></div></div>
+    <div id="address-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden"><div class="modal-content ec-modal-content p-6 max-w-lg w-full relative transform scale-95 opacity-0 max-h-[88vh] overflow-y-auto"><button type="button" id="close-address-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-xl"><i class="fas fa-xmark"></i></button><h3 class="text-xl font-bold text-slate-900 mb-4">Address Book</h3><div id="saved-addresses-list" class="space-y-2.5 mb-5"></div><form id="add-address-form" class="space-y-3 border-t border-slate-200 pt-4"><p class="text-xs font-bold uppercase tracking-wider text-slate-600">Add New Address</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><input type="text" id="addr-name" class="ec-input !text-sm !py-2" placeholder="Full Name" required><input type="tel" id="addr-phone" class="ec-input !text-sm !py-2" placeholder="Phone Number" required></div><input type="text" id="addr-line" class="ec-input !text-sm !py-2" placeholder="House / Street / Landmark" required><div class="grid grid-cols-2 gap-2.5"><input type="text" id="addr-city" class="ec-input !text-sm !py-2" placeholder="City" required><input type="text" id="addr-pin" class="ec-input !text-sm !py-2" placeholder="Pincode" maxlength="6" required></div><button type="submit" class="ec-btn-primary w-full !py-2.5">Save Address</button></form></div></div>
+    <div id="exit-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden"><div class="modal-content ec-modal-content p-6 max-w-md w-full relative transform scale-95 opacity-0 text-center"><div class="w-14 h-14 mx-auto mb-3 rounded-full bg-slate-900 text-white flex items-center justify-center"><span id="exit-avatar-initials" class="text-lg font-bold">AR</span></div><h3 class="text-xl font-bold text-slate-900">Sign out of E-Cart?</h3><p id="exit-user-label" class="text-slate-500 text-sm mt-1">Your bag, wishlist, and orders remain saved in this browser.</p><div class="exit-stat-grid"><div class="exit-stat-box"><strong id="exit-stat-cart">0</strong><span>In Bag</span></div><div class="exit-stat-box"><strong id="exit-stat-wish">0</strong><span>Saved</span></div><div class="exit-stat-box"><strong id="exit-stat-orders">0</strong><span>Orders</span></div></div><div class="flex gap-2.5"><button type="button" id="exit-cancel-btn" class="ec-btn-secondary flex-1">Cancel</button><button type="button" id="exit-confirm-btn" class="ec-btn-primary flex-1">Sign Out</button></div></div></div>
+    <button id="floating-chat-button" class="floating-chat-btn hidden" title="Live Support" aria-label="Open live support"><i class="fas fa-comments text-xl"></i></button>
 
     <script>
         // Ensure all DOM-related operations run after the document is fully loaded
@@ -676,14 +364,14 @@
             const messageModalContent = document.getElementById('message-modal-content');
             const messageModalCloseBtn = document.getElementById('message-modal-close-btn');
 
-            function showToast(title, message, type = 'success') {
-                const stack = document.getElementById('spidey-toast-stack');
+            function _unusedOldToast(title, message, type = 'success') {
+                const stack = document.getElementById('ec-toast-stack');
                 if (!stack) { showCustomMessage(title, message); return; }
-                const icon = type === 'error' ? 'fa-circle-exclamation text-red-400'
-                    : (type === 'info' ? 'fa-circle-info text-cyan-400' : 'fa-circle-check text-emerald-400');
+                const icon = type === 'error' ? 'fa-circle-exclamation text-red-600'
+                    : (type === 'info' ? 'fa-circle-info text-slate-900' : 'fa-circle-check text-emerald-700');
                 const el = document.createElement('div');
-                el.className = `spidey-toast toast-${type}`;
-                el.innerHTML = `<i class="fas ${icon} mt-0.5 text-lg"></i><div class="text-sm flex-grow"><p class="font-bold text-white leading-tight">${escapeHtml(title)}</p><p class="text-slate-300 text-xs mt-0.5">${escapeHtml(message)}</p></div><button type="button" class="text-slate-400 hover:text-white text-xs" aria-label="Dismiss">&times;</button>`;
+                el.className = `ec-toast ${type}`;
+                el.innerHTML = `<i class="fas ${icon} mt-0.5 text-lg"></i><div class="text-sm flex-grow"><p class="font-bold text-slate-900 leading-tight">${escapeHtml(title)}</p><p class="text-slate-600 text-xs mt-0.5">${escapeHtml(message)}</p></div><button type="button" class="text-slate-500 hover:text-slate-900 text-xs" aria-label="Dismiss">&times;</button>`;
                 el.querySelector('button').addEventListener('click', () => {
                     el.classList.add('toast-out');
                     setTimeout(() => el.remove(), 250);
@@ -694,7 +382,7 @@
                     setTimeout(() => el.remove(), 250);
                 }, 3200);
             }
-            window.showToast = showToast;
+            const showToast = (t, m, ty) => window.showToast?.(t, m, ty);
 
             function showCustomMessage(title, message) {
                 messageModalTitle.textContent = title;
@@ -756,8 +444,7 @@
                     forgotPasswordForm.classList.remove('hidden');
                     backToLoginBtn.classList.remove('hidden');
                 }
-                window.SpiderVerseFX?.onAuthModeSwitch(formToShow);
-            }
+                }
 
             toggleRegisterBtn.addEventListener('click', () => showAuthForm('register'));
             toggleForgotPasswordBtn.addEventListener('click', () => showAuthForm('forgot'));
@@ -766,13 +453,13 @@
             const demoLoginBtn = document.getElementById('demo-login-btn');
             if (demoLoginBtn) {
                 demoLoginBtn.addEventListener('click', () => {
-                    if (!users['PeterParker']) {
-                        users['PeterParker'] = { password: 'Spidey@123', email: 'peter@spiderverse.com' };
+                    if (!users['AlexRivera']) {
+                        users['AlexRivera'] = { password: 'Demo@2026', email: 'alex@ecart.store' };
                         localStorage.setItem('ecartUsers', JSON.stringify(users));
                     }
                     showAuthForm('login');
-                    loginUsernameInput.value = 'PeterParker';
-                    loginPasswordInput.value = 'Spidey@123';
+                    loginUsernameInput.value = 'AlexRivera';
+                    loginPasswordInput.value = 'Demo@2026';
                     loginForm.requestSubmit();
                 });
             }
@@ -794,10 +481,10 @@
             function openExitModal() {
                 accountPopover?.classList.add('hidden');
                 cartDropdown?.classList.add('hidden');
-                document.getElementById('spidey-support-drawer')?.classList.add('hidden');
+                document.getElementById('ec-support-drawer')?.classList.add('hidden');
                 if (!exitModal) return;
                 document.getElementById('exit-avatar-initials').textContent = getInitials(currentUser?.username);
-                document.getElementById('exit-user-label').textContent = `${currentUser?.username || 'Hero'} (${currentUser?.email || ''}) — your items stay saved!`;
+                document.getElementById('exit-user-label').textContent = `${currentUser?.username || 'Customer'} (${currentUser?.email || ''}) — your items stay saved!`;
                 document.getElementById('exit-stat-cart').textContent = cart.reduce((s, i) => s + i.quantity, 0);
                 document.getElementById('exit-stat-wish').textContent = wishlist.length;
                 document.getElementById('exit-stat-orders').textContent = userOrders.length;
@@ -825,7 +512,7 @@
             document.getElementById('exit-cancel-btn')?.addEventListener('click', closeExitModal);
             exitModal?.addEventListener('click', (e) => { if (e.target === exitModal) closeExitModal(); });
             document.getElementById('exit-confirm-btn')?.addEventListener('click', () => {
-                const leavingName = currentUser?.username || 'Hero';
+                const leavingName = currentUser?.username || 'Customer';
                 closeExitModal();
                 const finish = () => {
                     currentUser = null;
@@ -833,8 +520,7 @@
                     updateAuthUI();
                     showAuthPage();
                 };
-                if (window.FluidMotion?.playExitCinema) window.FluidMotion.playExitCinema(leavingName, finish);
-                else finish();
+                finish();
             });
             accountChipBtn?.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -851,8 +537,7 @@
                 accountPopover?.classList.add('hidden');
                 showDashboardHome();
                 catalogFilter = 'wishlist'; syncCatalogChips(); applyCatalogView();
-                window.FluidMotion?.scrollToEl(productListingSection);
-            });
+                });
             document.getElementById('popover-support-btn')?.addEventListener('click', () => { accountPopover?.classList.add('hidden'); showCustomerSupportSection(); });
             document.getElementById('popover-exit-btn')?.addEventListener('click', openExitModal);
 
@@ -879,13 +564,10 @@
                         loginButtonText.classList.remove('hidden');
                         setTimeout(() => {
                             const enter = () => { showDashboardHome(); updateAuthUI(); };
-                            if (window.FluidMotion?.playLoginCinema) window.FluidMotion.playLoginCinema(username, enter);
-                            else if (window.SpiderVerseFX?.triggerLoginWarp) window.SpiderVerseFX.triggerLoginWarp(enter);
-                            else enter();
+                            enter();
                         }, 300);
                     } else {
                         loginStatus.textContent = 'Invalid username or password.';
-                        window.SpiderVerseFX?.shakeAuthCard();
                         loginStatus.className = 'text-center mt-3 text-sm text-red-600';
                         if (!users[username]) {
                             loginUsernameInput.classList.add('border-red-500', 'focus:border-red-500');
@@ -915,7 +597,6 @@
                 setTimeout(() => {
                     if (password !== confirmPassword) {
                         registerStatus.textContent = 'Passwords do not match.';
-                        window.SpiderVerseFX?.shakeAuthCard();
                         registerStatus.className = 'text-center mt-3 text-sm text-red-600';
                         registerPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
                         registerConfirmPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
@@ -925,7 +606,6 @@
                     }
                     if (users[username]) {
                         registerStatus.textContent = 'Username already exists.';
-                        window.SpiderVerseFX?.shakeAuthCard();
                         registerStatus.className = 'text-center mt-3 text-sm text-red-600';
                         registerUsernameInput.classList.add('border-red-500', 'focus:border-red-500');
                         registerSpinner.classList.add('hidden');
@@ -934,7 +614,6 @@
                     }
                     if (Object.values(users).some(user => user.email === email)) {
                         registerStatus.textContent = 'Email already registered.';
-                        window.SpiderVerseFX?.shakeAuthCard();
                         registerStatus.className = 'text-center mt-3 text-sm text-red-600';
                         registerEmailInput.classList.add('border-red-500', 'focus:border-red-500');
                         registerSpinner.classList.add('hidden');
@@ -945,8 +624,7 @@
                     users[username] = { password, email };
                     localStorage.setItem('ecartUsers', JSON.stringify(users));
                     registerStatus.textContent = 'Registration successful! Please login.';
-                        window.SpiderVerseFX?.burstConfetti('login');
-                    registerStatus.className = 'text-center mt-3 text-sm text-green-600';
+                        registerStatus.className = 'text-center mt-3 text-sm text-green-600';
                     registerForm.reset();
                     registerSpinner.classList.add('hidden');
                     registerButtonText.classList.remove('hidden');
@@ -972,7 +650,6 @@
                         forgotPasswordForm.reset();
                     } else {
                         forgotStatus.textContent = 'No account found with that email.';
-                        window.SpiderVerseFX?.shakeAuthCard();
                         forgotStatus.className = 'text-center mt-3 text-sm text-red-600';
                         forgotEmailInput.classList.add('border-red-500', 'focus:border-red-500');
                     }
@@ -993,7 +670,7 @@
                         document.getElementById('popover-avatar-initials').textContent = init;
                         document.getElementById('account-chip-name').textContent = currentUser.username;
                         document.getElementById('popover-username').textContent = currentUser.username;
-                        document.getElementById('popover-email').textContent = currentUser.email || 'Spider-Verse Member';
+                        document.getElementById('popover-email').textContent = currentUser.email || 'E-Cart Member';
                     }
                 } else {
                     userProfileButton.classList.remove('hidden');
@@ -1074,19 +751,19 @@
                 const box = document.getElementById('saved-addresses-list');
                 if (!box) return;
                 if (!addresses.length) {
-                    box.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">No saved addresses yet. Add one below!</p>';
+                    box.innerHTML = '<p class="text-xs text-slate-500 text-center py-3">No saved addresses yet. Add one below!</p>';
                     return;
                 }
                 box.innerHTML = addresses.map(a => `
                     <div class="address-card ${a.isDefault ? 'is-default' : ''}">
                         <div class="flex items-start justify-between gap-2">
-                            <div class="text-xs text-slate-200 leading-relaxed">
-                                <p class="font-bold text-white">${escapeHtml(a.name)} <span class="text-slate-400 font-normal">&bull; ${escapeHtml(a.phone)}</span> ${a.isDefault ? '<span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">DEFAULT</span>' : ''}</p>
-                                <p class="text-slate-300 mt-0.5">${escapeHtml(a.line)}, ${escapeHtml(a.city)} - ${escapeHtml(a.pin)}</p>
+                            <div class="text-xs text-slate-700 leading-relaxed">
+                                <p class="font-bold text-slate-900">${escapeHtml(a.name)} <span class="text-slate-500 font-normal">&bull; ${escapeHtml(a.phone)}</span> ${a.isDefault ? '<span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-600">DEFAULT</span>' : ''}</p>
+                                <p class="text-slate-600 mt-0.5">${escapeHtml(a.line)}, ${escapeHtml(a.city)} - ${escapeHtml(a.pin)}</p>
                             </div>
                             <div class="flex gap-1.5 flex-shrink-0">
-                                ${!a.isDefault ? `<button type="button" class="addr-default-btn text-[11px] px-2 py-1 rounded bg-white/10 hover:bg-cyan-500/30 text-cyan-200" data-id="${a.id}">Default</button>` : ''}
-                                <button type="button" class="addr-del-btn text-[11px] px-2 py-1 rounded bg-white/10 hover:bg-red-500/40 text-red-300" data-id="${a.id}"><i class="fas fa-trash-can"></i></button>
+                                ${!a.isDefault ? `<button type="button" class="addr-default-btn text-[11px] px-2 py-1 rounded bg-slate-100 hover:bg-blue-100 text-blue-700" data-id="${a.id}">Default</button>` : ''}
+                                <button type="button" class="addr-del-btn text-[11px] px-2 py-1 rounded bg-slate-100 hover:bg-red-50 text-red-600" data-id="${a.id}"><i class="fas fa-trash-can"></i></button>
                             </div>
                         </div>
                     </div>`).join('');
@@ -1158,9 +835,9 @@
 
             let appliedCoupon = null;
             const COUPONS = {
-                SPIDEY20: { type: 'percent', value: 20, label: '20% OFF Spider-Verse Special' },
-                WEB10: { type: 'percent', value: 10, label: '10% OFF Web Member Deal' },
-                FIRST500: { type: 'flat', value: 500, minSubtotal: 1500, label: '₹500 OFF orders ₹1,500+' }
+                SAVE20: { type: 'percent', value: 20, label: '20% OFF Seasonal Sale' },
+                WELCOME10: { type: 'percent', value: 10, label: '10% OFF Welcome Offer' },
+                FLAT500: { type: 'flat', value: 500, minSubtotal: 1500, label: '₹500 OFF orders ₹1,500+' }
             };
             function computeTotals() {
                 const subtotal = cart.reduce((s, item) => s + item.price * item.quantity, 0);
@@ -1202,16 +879,16 @@
                 const { subtotal } = computeTotals();
                 if (!code || !rule) {
                     appliedCoupon = null;
-                    if (status) { status.classList.remove('hidden'); status.className = 'text-xs mt-1.5 text-red-400'; status.textContent = 'Invalid promo code. Try SPIDEY20, WEB10 or FIRST500.'; }
+                    if (status) { status.classList.remove('hidden'); status.className = 'text-xs mt-1.5 text-red-600'; status.textContent = 'Invalid promo code. Try SAVE20, WELCOME10 or FLAT500.'; }
                     syncCheckoutTotalsUI(); return;
                 }
                 if (rule.minSubtotal && subtotal < rule.minSubtotal) {
                     appliedCoupon = null;
-                    if (status) { status.classList.remove('hidden'); status.className = 'text-xs mt-1.5 text-red-400'; status.textContent = `Minimum order ₹${rule.minSubtotal} required for ${code}.`; }
+                    if (status) { status.classList.remove('hidden'); status.className = 'text-xs mt-1.5 text-red-600'; status.textContent = `Minimum order ₹${rule.minSubtotal} required for ${code}.`; }
                     syncCheckoutTotalsUI(); return;
                 }
                 appliedCoupon = code;
-                if (status) { status.classList.remove('hidden'); status.className = 'text-xs mt-1.5 text-emerald-400'; status.textContent = `Applied ${code}: ${rule.label}!`; }
+                if (status) { status.classList.remove('hidden'); status.className = 'text-xs mt-1.5 text-emerald-700'; status.textContent = `Applied ${code}: ${rule.label}!`; }
                 syncCheckoutTotalsUI();
                 showToast('Promo Applied!', `${code} — ${rule.label}`, 'success');
             });
@@ -1327,7 +1004,7 @@
 
             // Toggle cart dropdown visibility
             cartButton.addEventListener('click', () => {
-                document.getElementById('spidey-support-drawer')?.classList.add('hidden');
+                document.getElementById('ec-support-drawer')?.classList.add('hidden');
                 cartDropdown.classList.toggle('hidden');
             });
             const clearCartButton = document.getElementById('clear-cart-button');
@@ -1363,21 +1040,21 @@
                     checkoutButton.classList.remove('opacity-50', 'cursor-not-allowed');
                     cart.forEach(item => {
                         const itemElement = document.createElement('div');
-                        itemElement.classList.add('flex', 'items-center', 'justify-between', 'py-2', 'border-b', 'border-white/10');
+                        itemElement.classList.add('flex', 'items-center', 'justify-between', 'py-2', 'border-b', 'border-slate-200');
                         itemElement.innerHTML = `
                             <div class="flex items-center">
                                 <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded-md mr-3">
                                 <div>
                                     <p class="font-medium text-slate-100 text-sm">${item.name}</p>
                                     <div class="flex items-center gap-1.5 mt-1">
-                                        <button type="button" class="cart-qty-btn w-5 h-5 rounded bg-white/10 hover:bg-red-500/60 text-xs text-white flex items-center justify-center transition-colors" data-action="dec" data-id="${item.id}" aria-label="Decrease quantity">&minus;</button>
-                                        <span class="text-xs font-semibold text-slate-200 w-5 text-center">${item.quantity}</span>
-                                        <button type="button" class="cart-qty-btn w-5 h-5 rounded bg-white/10 hover:bg-cyan-500/60 text-xs text-white flex items-center justify-center transition-colors" data-action="inc" data-id="${item.id}" aria-label="Increase quantity">+</button>
+                                        <button type="button" class="cart-qty-btn w-5 h-5 rounded bg-slate-100 hover:bg-red-500/60 text-xs text-white flex items-center justify-center transition-colors" data-action="dec" data-id="${item.id}" aria-label="Decrease quantity">&minus;</button>
+                                        <span class="text-xs font-semibold text-slate-700 w-5 text-center">${item.quantity}</span>
+                                        <button type="button" class="cart-qty-btn w-5 h-5 rounded bg-slate-100 hover:bg-cyan-500/60 text-xs text-white flex items-center justify-center transition-colors" data-action="inc" data-id="${item.id}" aria-label="Increase quantity">+</button>
                                     </div>
                                 </div>
                             </div>
                             <div class="flex items-center space-x-2">
-                                <span class="font-semibold text-cyan-400 text-sm">${formatINR(item.price * item.quantity)}</span>
+                                <span class="font-semibold text-slate-900 text-sm">${formatINR(item.price * item.quantity)}</span>
                                 <button class="remove-from-cart-btn text-red-500 hover:text-red-700 text-lg" data-id="${item.id}">
                                     <i class="fas fa-times-circle"></i>
                                 </button>
@@ -1463,7 +1140,6 @@
                     showToast("Added to Cart", `${selectedQuantity} × ${productName}`, "success");
                     
                     // Add bounce effect to cart icon
-                    window.SpiderVerseFX?.burstConfetti('cart');
                     cartButton.classList.add('add-to-cart-success');
                     setTimeout(() => {
                         cartButton.classList.remove('add-to-cart-success');
@@ -1526,7 +1202,7 @@
                     step2Dot.classList.remove('active');
                     nextStepButton.disabled = true;
                     nextStepButton.classList.add('bg-gray-500', 'hover:bg-gray-600');
-                    nextStepButton.classList.remove('spidey-btn-primary');
+                    nextStepButton.classList.remove('ec-btn-primary');
                     
                     appliedCoupon = null; const pcIn = document.getElementById('promo-code-input'); if (pcIn) pcIn.value = ''; const psEl = document.getElementById('promo-status'); if (psEl) psEl.classList.add('hidden'); syncCheckoutTotalsUI();
                     hideAllPaymentForms(); // Hide forms when modal first opens
@@ -1575,7 +1251,7 @@
                     selectedPaymentMethod = event.currentTarget.dataset.method;
                     nextStepButton.disabled = false;
                     nextStepButton.classList.remove('bg-gray-500', 'hover:bg-gray-600');
-                    nextStepButton.classList.add('spidey-btn-primary');
+                    nextStepButton.classList.add('ec-btn-primary');
                 });
             });
 
@@ -1589,12 +1265,12 @@
                     
                     // Populate review summary
                     reviewOrderSummary.innerHTML = cart.map(item => `
-                        <div class="flex items-center justify-between py-2 border-b border-white/10 text-sm">
+                        <div class="flex items-center justify-between py-2 border-b border-slate-200 text-sm">
                             <div class="flex items-center gap-3">
-                                <img src="${item.image}" alt="${item.name}" class="w-10 h-10 object-cover rounded-lg border border-white/15">
-                                <div><p class="text-slate-100 font-medium">${item.name}</p><p class="text-xs text-slate-400">Qty: ${item.quantity} &times; ${formatINR(item.price)}</p></div>
+                                <img src="${item.image}" alt="${item.name}" class="w-10 h-10 object-cover rounded-lg border border-slate-200">
+                                <div><p class="text-slate-100 font-medium">${item.name}</p><p class="text-xs text-slate-500">Qty: ${item.quantity} &times; ${formatINR(item.price)}</p></div>
                             </div>
-                            <span class="font-semibold text-cyan-400">${formatINR(item.price * item.quantity)}</span>
+                            <span class="font-semibold text-slate-900">${formatINR(item.price * item.quantity)}</span>
                         </div>
                     `).join('');
                     
@@ -1724,7 +1400,6 @@
                         updateCartDisplay(); // Update display to reflect empty cart
                         displayOrders(); // Re-render orders list
                         ordersSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); // Scroll to orders
-                        window.SpiderVerseFX?.burstConfetti('order');
                         showCustomMessage("Order Placed!", "Your order has been placed successfully!");
                     }, 1500); // Simulate network delay
                 });
@@ -1805,29 +1480,29 @@
                 } else {
                     noOrdersYetMessage.classList.add('hidden');
                     if (visibleOrders.length === 0) {
-                        ordersListContainer.innerHTML = '<div class="spidey-subcard p-8 text-center text-slate-400">No orders match your filter.</div>';
+                        ordersListContainer.innerHTML = '<div class="ec-subcard p-8 text-center text-slate-500">No orders match your filter.</div>';
                         return;
                     }
                     visibleOrders.forEach(order => {
                         const orderCard = document.createElement('div');
-                        orderCard.classList.add('spidey-subcard', 'p-6');
+                        orderCard.classList.add('ec-subcard', 'p-6');
                         orderCard.innerHTML = `
                             <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 pb-4 border-b">
                                 <div>
-                                    <p class="text-xl font-bold text-white">Order ID: <span class="text-cyan-400">#${order.id}</span></p>
-                                    <p class="text-sm text-slate-300 mt-1">Tracking Number: <span class="font-medium">${order.trackingNumber}</span></p>
+                                    <p class="text-xl font-bold text-slate-900">Order ID: <span class="text-slate-900">#${order.id}</span></p>
+                                    <p class="text-sm text-slate-600 mt-1">Tracking Number: <span class="font-medium">${order.trackingNumber}</span></p>
                                 </div>
                                 <div class="mt-3 md:mt-0 md:text-right">
-                                    <p class="text-lg font-semibold text-slate-200">Total: <span class="text-cyan-400">${formatINR(order.total)}</span>${order.coupon ? ` <span class="text-xs text-emerald-400">(${order.coupon})</span>` : ''}</p>
-                                    <p class="text-sm text-slate-300">Status: <span class="font-bold text-red-400">${order.status}</span></p>
+                                    <p class="text-lg font-semibold text-slate-700">Total: <span class="text-slate-900">${formatINR(order.total)}</span>${order.coupon ? ` <span class="text-xs text-emerald-700">(${order.coupon})</span>` : ''}</p>
+                                    <p class="text-sm text-slate-600">Status: <span class="font-bold text-red-600">${order.status}</span></p>
                                 </div>
                             </div>
 
                             <div class="mb-4">
-                                <p class="text-sm font-semibold text-slate-300">Estimated Delivery: <span class="text-cyan-300 font-normal">${order.estimatedDelivery}</span></p>${order.address ? `<p class="text-xs text-slate-400 mt-1"><i class="fas fa-location-dot text-red-400 mr-1"></i>${escapeHtml(order.address)}</p>` : ''}
+                                <p class="text-sm font-semibold text-slate-600">Estimated Delivery: <span class="text-blue-600 font-normal">${order.estimatedDelivery}</span></p>${order.address ? `<p class="text-xs text-slate-500 mt-1"><i class="fas fa-location-dot text-red-600 mr-1"></i>${escapeHtml(order.address)}</p>` : ''}
                             </div>
 
-                            <h4 class="text-lg font-semibold text-white mb-4">Order Progress:</h4>
+                            <h4 class="text-lg font-semibold text-slate-900 mb-4">Order Progress:</h4>
                             <div class="orders-timeline relative grid grid-cols-1 sm:grid-cols-3 gap-4 text-center max-w-xl mx-auto">
                                 <div class="timeline-track hidden sm:block"><div class="timeline-fill" style="width: ${order.status === 'Delivered' ? '100%' : (order.status === 'Shipped' ? '50%' : '8%')};"></div></div>
                                 <div class="tracking-step flex flex-col items-center ${order.status === 'Processing' ? 'active' : (order.dates.shipped || order.dates.delivered ? 'completed' : '')}" data-status="Processing">
@@ -1835,38 +1510,38 @@
                                         <i class="fas fa-box"></i>
                                     </div>
                                     <p class="font-medium">Order Placed</p>
-                                    <p class="text-sm text-gray-500">${order.dates.placed || ''}</p>
+                                    <p class="text-sm text-slate-500">${order.dates.placed || ''}</p>
                                 </div>
                                 <div class="tracking-step flex flex-col items-center ${order.status === 'Shipped' ? 'active' : (order.dates.delivered ? 'completed' : '')}" data-status="Shipped">
                                     <div class="rounded-full h-12 w-12 flex items-center justify-center text-2xl mb-2">
                                         <i class="fas fa-truck"></i>
                                     </div>
                                     <p class="font-medium">Shipped</p>
-                                    <p class="text-sm text-gray-500">${order.dates.shipped || 'Pending'}</p>
+                                    <p class="text-sm text-slate-500">${order.dates.shipped || 'Pending'}</p>
                                 </div>
                                 <div class="tracking-step flex flex-col items-center ${order.status === 'Delivered' ? 'active completed' : ''}" data-status="Delivered">
                                     <div class="rounded-full h-12 w-12 flex items-center justify-center text-2xl mb-2">
                                         <i class="fas fa-home"></i>
                                     </div>
                                     <p class="font-medium">Delivered</p>
-                                    <p class="text-sm text-gray-500">${order.dates.delivered || 'Pending'}</p>
+                                    <p class="text-sm text-slate-500">${order.dates.delivered || 'Pending'}</p>
                                 </div>
                             </div>
 
                             <div class="flex flex-wrap gap-3 mt-6">
                                 ${order.status !== 'Delivered' ? `
-                                    <button class="simulate-status-update-btn spidey-btn-blue px-5 py-2.5 rounded-full transition-colors duration-300 flex items-center justify-center text-sm font-semibold">
+                                    <button class="simulate-status-update-btn ec-btn-accent px-5 py-2.5 rounded-full transition-colors duration-300 flex items-center justify-center text-sm font-semibold">
                                         Simulate Status Update <i class="fas fa-sync-alt ml-2"></i>
                                     </button>
                                 ` : ''}
-                                <button type="button" class="download-invoice-btn px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold flex items-center gap-2 transition-colors">
-                                    <i class="fas fa-receipt text-cyan-400"></i> View Invoice
+                                <button type="button" class="download-invoice-btn px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-white text-sm font-semibold flex items-center gap-2 transition-colors">
+                                    <i class="fas fa-receipt text-slate-900"></i> View Invoice
                                 </button>
                             </div>
 
                             <div class="mt-6 border-t pt-4">
-                                <h4 class="text-base font-semibold text-white mb-2">Items:</h4>
-                                <ul class="list-disc list-inside text-slate-300 text-sm">
+                                <h4 class="text-base font-semibold text-slate-900 mb-2">Items:</h4>
+                                <ul class="list-disc list-inside text-slate-600 text-sm">
                                     ${order.items.map(item => `<li>${item.name} (Qty: ${item.quantity}) - ${formatINR(item.price * item.quantity)}</li>`).join('')}
                                 </ul>
                             </div>
@@ -2043,7 +1718,7 @@
             }
             updateWishlistCount();
             function syncCatalogChips() {
-                document.querySelectorAll('#catalog-filter-chips .spidey-chip').forEach(btn => {
+                document.querySelectorAll('#catalog-filter-chips .ec-chip').forEach(btn => {
                     btn.classList.toggle('is-active', btn.dataset.filter === catalogFilter);
                 });
             }
@@ -2081,7 +1756,7 @@
                 if (catalogPriceLabel) catalogPriceLabel.textContent = catalogMaxPrice >= 1000 ? `₹${Math.round(catalogMaxPrice / 1000)}k` : `₹${catalogMaxPrice}`;
                 applyCatalogView();
             });
-            document.querySelectorAll('#catalog-filter-chips .spidey-chip').forEach(btn => {
+            document.querySelectorAll('#catalog-filter-chips .ec-chip').forEach(btn => {
                 btn.addEventListener('click', () => { catalogFilter = btn.dataset.filter; syncCatalogChips(); applyCatalogView(); });
             });
             document.addEventListener('keydown', (e) => {
@@ -2131,7 +1806,7 @@
             function renderProducts(products, containerElement) {
                 containerElement.innerHTML = ''; // Clear existing products
                 if (!products.length) {
-                    containerElement.innerHTML = `<div class="col-span-full spidey-subcard p-10 text-center"><i class="fas fa-spider text-4xl text-red-500 mb-3"></i><p class="font-hero text-xl text-white">No matching gear found</p><p class="text-slate-400 text-sm mt-1">Try a different keyword or clear your filters.</p><button type="button" id="reset-catalog-filters" class="spidey-btn-blue px-5 py-2 rounded-full text-sm font-semibold mt-4">Reset Filters</button></div>`;
+                    containerElement.innerHTML = `<div class="col-span-full ec-subcard p-10 text-center"><i class="fas fa-box-open text-4xl text-slate-500 mb-3"></i><p class="font-bold text-lg text-slate-900">No matching products found</p><p class="text-slate-500 text-sm mt-1">Try a different keyword or clear your filters.</p><button type="button" id="reset-catalog-filters" class="ec-btn-accent px-5 py-2 rounded-full text-sm font-semibold mt-4">Reset Filters</button></div>`;
                     document.getElementById('reset-catalog-filters')?.addEventListener('click', () => {
                         catalogSearch = ''; catalogFilter = 'all'; catalogSort = 'featured'; catalogMaxPrice = 90000; if (catalogPriceSlider) catalogPriceSlider.value = 90000; if (catalogPriceLabel) catalogPriceLabel.textContent = '₹90k';
                         if (catalogSearchInput) catalogSearchInput.value = '';
@@ -2165,8 +1840,8 @@
                         }
 
                         discountHtml = `
-                            <span class="text-slate-400 line-through text-sm whitespace-nowrap">${formatINR(originalPrice)}</span>
-                            <span class="text-red-400 font-bold text-xs whitespace-nowrap">(${discountPercentage}% OFF)</span>
+                            <span class="text-slate-500 line-through text-sm whitespace-nowrap">${formatINR(originalPrice)}</span>
+                            <span class="text-red-600 font-bold text-xs whitespace-nowrap">(${discountPercentage}% OFF)</span>
                         `;
                     }
 
@@ -2188,22 +1863,22 @@
                     const productCard = `
                         <div class="product-card p-5 flex flex-col items-center justify-between cursor-pointer group"
                              data-product='${productDataAttr.replace(/'/g, "&#39;")}'>
-                            <span class="rating-pill"><i class="fas fa-star mr-1"></i>${(item.rating || 4.5).toFixed(1)}${(item.rating || 0) >= 4.7 ? ' <span class="text-white/90">&bull; TOP</span>' : ''}</span>
+                            <span class="rating-pill"><i class="fas fa-star mr-1"></i>${(item.rating || 4.5).toFixed(1)}${(item.rating || 0) >= 4.7 ? ' <span class="text-amber-600">&bull; TOP</span>' : ''}</span>
                             <button type="button" class="wishlist-toggle-btn ${wishlist.includes(productId) ? 'is-liked' : ''}" data-id="${productId}" data-name="${escapeHtml(item.name)}" aria-label="Save to wishlist"><i class="${wishlist.includes(productId) ? 'fas' : 'far'} fa-heart"></i></button>
                             <button type="button" class="compare-toggle-btn" data-id="${productId}" title="Compare product" aria-label="Compare product"><i class="fas fa-scale-balanced"></i></button>
                             <div class="product-stage">
                                 <img src="${imageUrl}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x200/b80f24/ffffff?text=E-Cart';" alt="${escapeHtml(item.name)}">
                                 <span class="product-quick-badge"><i class="fas fa-eye mr-1"></i> Quick View</span>
                             </div>
-                            <h3 class="text-xl font-semibold text-gray-900 mb-2 text-center">${item.name}</h3>
-                            <p class="text-gray-600 text-center mb-4">${item.description}</p>
+                            <h3 class="text-xl font-semibold text-slate-900 mb-2 text-center">${item.name}</h3>
+                            <p class="text-slate-500 text-center mb-4">${item.description}</p>
                             <div class="flex flex-col items-center justify-center w-full space-y-2">
                                 <div class="flex items-baseline flex-wrap justify-center gap-x-1.5 gap-y-0.5">
                                     <span class="product-price-tag text-2xl font-bold mr-2">${formatINR(dealPrice)}</span>
                                     ${discountHtml}
                                 </div>
                                 <div class="flex items-center space-x-2">
-                                    <label for="qty-${productId}" class="text-slate-300 text-xs uppercase font-semibold">Qty:</label>
+                                    <label for="qty-${productId}" class="text-slate-600 text-xs uppercase font-semibold">Qty:</label>
                                     <select id="qty-${productId}" class="product-qty-select text-sm">
                                         <option value="1">1</option>
                                         <option value="2">2</option>
@@ -2212,7 +1887,7 @@
                                         <option value="5">5</option>
                                     </select>
                                 </div>
-                                <button class="add-to-cart-btn spidey-btn-primary w-full py-2.5 px-4 flex items-center justify-center text-xs sm:text-sm"
+                                <button class="add-to-cart-btn ec-btn-primary w-full py-2.5 px-4 flex items-center justify-center text-xs sm:text-sm"
                                         data-id="${productId}" data-name="${item.name}" data-price="${dealPrice.toFixed(2)}" data-image="${imageUrl}">
                                     <i class="fas fa-cart-plus mr-2 text-lg"></i> Add to Cart
                                 </button>
@@ -2221,16 +1896,15 @@
                     `;
                     containerElement.insertAdjacentHTML('beforeend', productCard);
                 });
-                window.SpiderVerseFX?.initTilts();
                 window.ECartCompare?.syncButtons?.();
-                if (window.FluidMotion?.fluidStaggerCards) window.FluidMotion.fluidStaggerCards(containerElement, '.product-card'); else window.SpiderVerseFX?.animateProducts(containerElement);
             }
 
+                
             // Function to show the login/registration page
             function showAuthPage() {
-                header.classList.add('hidden'); // Hide the header
+                header.classList.add('hidden'); document.body.classList.add('is-auth-mode');
                 heroSection.classList.add('hidden');
-                document.getElementById('spidey-marquee-band')?.classList.add('hidden');
+                document.getElementById('ec-marquee-removed')?.classList.add('hidden');
                 document.getElementById('editorial-bento')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 productListingSection.classList.add('hidden');
@@ -2239,8 +1913,7 @@
                 floatingChatButton.classList.add('hidden');
                 authSection.classList.remove('hidden'); // Ensure auth section is visible
                 showAuthForm('login'); // Always start with login form
-                window.SpiderVerseFX?.setView('auth');
-            }
+                }
 
             // Function to show the default homepage view (Hero + Categories)
             function showHomepage() {
@@ -2249,20 +1922,17 @@
                     showAuthPage();
                     return;
                 }
-                header.classList.remove('hidden'); // Show the header
+                header.classList.remove('hidden'); document.body.classList.remove('is-auth-mode');
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.remove('hidden');
-                document.getElementById('spidey-marquee-band')?.classList.remove('hidden');
+                document.getElementById('ec-marquee-removed')?.classList.remove('hidden');
                 document.getElementById('editorial-bento')?.classList.remove('hidden');
                 categoriesSection.classList.remove('hidden');
-                window.FluidMotion?.fluidStaggerCards(categoriesSection, '.spidey-category-card');
                 productListingSection.classList.add('hidden'); // Hide the entire product listing
                 ordersSection.classList.add('hidden');
                 customerSupportSection.classList.add('hidden');
                 floatingChatButton.classList.remove('hidden');
-                window.SpiderVerseFX?.setView('home');
-                window.FluidMotion?.fluidBlurIn ? window.FluidMotion.fluidBlurIn(heroSection) : window.SpiderVerseFX?.animateSectionIn(heroSection);
-                window.FluidMotion?.scrollToTop ? window.FluidMotion.scrollToTop() : window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top
+                // Scroll to top
             }
 
             // Function to show the dashboard-like home view (Hero + Categories + Mixed Products)
@@ -2272,10 +1942,10 @@
                     showAuthPage();
                     return;
                 }
-                header.classList.remove('hidden'); // Show the header
+                header.classList.remove('hidden'); document.body.classList.remove('is-auth-mode');
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.remove('hidden');
-                document.getElementById('spidey-marquee-band')?.classList.remove('hidden');
+                document.getElementById('ec-marquee-removed')?.classList.remove('hidden');
                 document.getElementById('editorial-bento')?.classList.remove('hidden');
                 categoriesSection.classList.remove('hidden');
                 productListingSection.classList.remove('hidden'); // Show the product listing container
@@ -2292,9 +1962,7 @@
                 const mixedProductsSection = document.getElementById('mixed-products-section');
                 mixedProductsSection.classList.remove('hidden');
                 catalogFilter = 'all'; syncCatalogChips(); applyCatalogView();
-                window.SpiderVerseFX?.setView('dashboard');
-                window.SpiderVerseFX?.animateSectionIn(heroSection);
-                window.FluidMotion?.scrollToTop ? window.FluidMotion.scrollToTop() : window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top for a fresh view
+                window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top for a fresh view
             }
 
             // Function to show products for a specific category
@@ -2304,11 +1972,11 @@
                     showAuthPage();
                     return;
                 }
-                header.classList.remove('hidden'); // Show the header
+                header.classList.remove('hidden'); document.body.classList.remove('is-auth-mode');
                 // Hide all main content sections
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.add('hidden');
-                document.getElementById('spidey-marquee-band')?.classList.add('hidden');
+                document.getElementById('ec-marquee-removed')?.classList.add('hidden');
                 document.getElementById('editorial-bento')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 ordersSection.classList.add('hidden');
@@ -2330,7 +1998,7 @@
                 else if (category === 'accessories') targetContainer = accessoriesProductsContainer;
                 else if (category === 'electronics') targetContainer = electronicsProductsContainer;
 
-                catalogFilter = category; syncCatalogChips(); applyCatalogView(); window.SpiderVerseFX?.setView('category'); productListingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                catalogFilter = category; syncCatalogChips(); applyCatalogView(); productListingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
 
             // Function to show the Orders section
@@ -2340,10 +2008,10 @@
                     showAuthPage();
                     return;
                 }
-                header.classList.remove('hidden'); // Show the header
+                header.classList.remove('hidden'); document.body.classList.remove('is-auth-mode');
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.add('hidden');
-                document.getElementById('spidey-marquee-band')?.classList.add('hidden');
+                document.getElementById('ec-marquee-removed')?.classList.add('hidden');
                 document.getElementById('editorial-bento')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 productListingSection.classList.add('hidden'); // Hide all product categories
@@ -2351,10 +2019,7 @@
                 ordersSection.classList.remove('hidden');
                 floatingChatButton.classList.remove('hidden');
                 displayOrders();
-                window.SpiderVerseFX?.setView('orders');
-                window.FluidMotion?.fluidBlurIn ? window.FluidMotion.fluidBlurIn(ordersSection) : window.SpiderVerseFX?.animateSectionIn(ordersSection);
-                ordersSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+                }
 
             // Function to show the Customer Support section
             function showCustomerSupportSection() {
@@ -2363,20 +2028,17 @@
                     showAuthPage();
                     return;
                 }
-                header.classList.remove('hidden'); // Show the header
+                header.classList.remove('hidden'); document.body.classList.remove('is-auth-mode');
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.add('hidden');
-                document.getElementById('spidey-marquee-band')?.classList.add('hidden');
+                document.getElementById('ec-marquee-removed')?.classList.add('hidden');
                 document.getElementById('editorial-bento')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 productListingSection.classList.add('hidden'); // Hide all product categories
                 ordersSection.classList.add('hidden');
                 customerSupportSection.classList.remove('hidden'); // Removed 'hidden' here to show the section
                 floatingChatButton.classList.remove('hidden');
-                window.SpiderVerseFX?.setView('support');
-                window.FluidMotion?.fluidBlurIn ? window.FluidMotion.fluidBlurIn(customerSupportSection) : window.SpiderVerseFX?.animateSectionIn(customerSupportSection);
-                window.FluidMotion?.scrollToTop ? window.FluidMotion.scrollToTop() : window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+                }
 
             // Function to render star rating
             function renderStars(rating, container) {
@@ -2424,7 +2086,7 @@
                 list.forEach(p => {
                     const card = document.createElement('div');
                     card.className = 'recent-mini-card';
-                    card.innerHTML = `<img src="${p.image}" alt="${escapeHtml(p.name)}"><div class="min-w-0"><p class="text-xs font-semibold text-white truncate">${escapeHtml(p.name)}</p><p class="text-xs text-cyan-400 font-bold">₹${Number(p.price).toFixed(0)}</p></div>`;
+                    card.innerHTML = `<img src="${p.image}" alt="${escapeHtml(p.name)}"><div class="min-w-0"><p class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(p.name)}</p><p class="text-xs text-slate-900 font-bold">₹${Number(p.price).toFixed(0)}</p></div>`;
                     card.addEventListener('click', () => openProductDetailModal(p));
                     strip.appendChild(card);
                 });
@@ -2449,7 +2111,7 @@
                 if (!listEl) return;
                 const revs = loadProductReviews(pid);
                 if (cntEl) cntEl.textContent = revs.length ? `${revs.length} verified note${revs.length > 1 ? 's' : ''}` : 'Be the first to review!';
-                listEl.innerHTML = revs.map(r => `<div class="review-item"><div class="flex items-center justify-between text-xs"><strong class="text-white">${escapeHtml(r.user)}</strong><span class="text-amber-400">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span></div><p class="text-slate-300 text-xs mt-1">${escapeHtml(r.text)}</p><p class="text-[10px] text-slate-500 mt-1">${escapeHtml(r.date)}</p></div>`).join('');
+                listEl.innerHTML = revs.map(r => `<div class="review-item"><div class="flex items-center justify-between text-xs"><strong class="text-white">${escapeHtml(r.user)}</strong><span class="text-amber-400">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span></div><p class="text-slate-600 text-xs mt-1">${escapeHtml(r.text)}</p><p class="text-[10px] text-slate-500 mt-1">${escapeHtml(r.date)}</p></div>`).join('');
             }
             function paintStarPicker() {
                 document.querySelectorAll('#review-star-picker button').forEach(b => {
@@ -2630,7 +2292,7 @@
             async function getChatbotResponse(userMessage) {
                 const apiKey = (localStorage.getItem('ecartGeminiApiKey') || '').trim(); // User-supplied optional BYO key stored locally only
                 if (!apiKey) {
-                    return window.ECartSupport ? window.ECartSupport.reply(userMessage, userOrders) : "Hi! I am E-Cart Live Support. Ask me about orders, delivery, returns, coupons (SPIDEY20 / WEB10), or payments!";
+                    return window.ECartSupport ? window.ECartSupport.reply(userMessage, userOrders) : "Hi! I am E-Cart Live Support. Ask me about orders, delivery, returns, coupons (SAVE20 / WELCOME10), or payments!";
                 }
                 const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
 
@@ -2688,10 +2350,10 @@
                 messageDiv.classList.add('mb-2', 'flex');
                 if (isUser) {
                     messageDiv.classList.add('justify-end');
-                    messageDiv.innerHTML = `<p class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-3 py-2 rounded-2xl rounded-br-sm max-w-[82%] text-sm shadow-md">${escapeHtml(message)}</p>`;
+                    messageDiv.innerHTML = `<p class="bg-slate-900 text-white px-3 py-2 rounded-2xl rounded-br-sm max-w-[82%] text-sm shadow-md">${escapeHtml(message)}</p>`;
                 } else {
                     messageDiv.classList.add('justify-start');
-                    messageDiv.innerHTML = `<p class="bg-slate-800/90 border border-red-500/40 text-slate-100 px-3 py-2 rounded-2xl rounded-bl-sm max-w-[82%] text-sm shadow-md"><span class="text-red-400 font-bold">Agent:</span> ${escapeHtml(message)}</p>`;
+                    messageDiv.innerHTML = `<p class="bg-slate-800/90 border border-red-500/40 text-slate-100 px-3 py-2 rounded-2xl rounded-bl-sm max-w-[82%] text-sm shadow-md"><span class="text-red-600 font-bold">Agent:</span> ${escapeHtml(message)}</p>`;
                 }
                 chatMessagesContainer.appendChild(messageDiv);
                 chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight; // Scroll to bottom
@@ -2739,7 +2401,7 @@
             startChatBtn.addEventListener('click', async () => {
                 startChatBtn.disabled = true;
                 chatStatus.classList.remove('hidden', 'text-green-600', 'text-red-600');
-                chatStatus.classList.add('text-gray-600');
+                chatStatus.classList.add('text-slate-500');
                 chatStatus.textContent = "Connecting...";
 
                 // Dynamically set up the chat window structure
@@ -2748,8 +2410,8 @@
                     <div class="chat-messages-container flex-grow overflow-y-auto pr-2" style="height: calc(100% - 60px);">
                         </div>
                     <div class="mt-2 flex border-t pt-2">
-                        <input type="text" placeholder="Type your message..." class="spidey-input flex-grow p-2 text-sm" id="chat-input">
-                        <button class="spidey-btn-primary px-4 py-2 text-sm" id="send-chat-msg-btn">Send</button>
+                        <input type="text" placeholder="Type your message..." class="ec-input flex-grow p-2 text-sm" id="chat-input">
+                        <button class="ec-btn-primary px-4 py-2 text-sm" id="send-chat-msg-btn">Send</button>
                     </div>
                 `;
                 // Re-assign DOM elements after innerHTML update
@@ -2759,7 +2421,7 @@
 
                 // Create and append typing indicator
                 typingIndicator = document.createElement('p');
-                typingIndicator.classList.add('text-sm', 'text-gray-500', 'italic', 'mb-1', 'agent-typing-indicator', 'hidden');
+                typingIndicator.classList.add('text-sm', 'text-slate-500', 'italic', 'mb-1', 'agent-typing-indicator', 'hidden');
                 typingIndicator.textContent = 'Agent is typing...';
                 chatMessagesContainer.appendChild(typingIndicator);
                 // Clear chat history for a new session and set up initial prompt for the LLM
@@ -2778,7 +2440,7 @@
 
 
                 chatStatus.textContent = "Chat session started.";
-                chatStatus.classList.remove('text-gray-600', 'text-red-600');
+                chatStatus.classList.remove('text-slate-500', 'text-red-600');
                 chatStatus.classList.add('text-green-600');
 
                 // Enable input and button
@@ -2807,10 +2469,10 @@
                 let tickets = [];
                 try { tickets = JSON.parse(localStorage.getItem(TKT_KEY) || '[]'); } catch {}
                 if (!tickets.length) {
-                    box.innerHTML = '<p class="text-slate-400">No tickets submitted yet. Use the form on the right to raise a ticket.</p>';
+                    box.innerHTML = '<p class="text-slate-500">No tickets submitted yet. Use the form on the right to raise a ticket.</p>';
                     return;
                 }
-                box.innerHTML = tickets.map(t => `<div class="p-3 rounded-xl bg-white/5 border border-white/10"><div class="flex items-center justify-between gap-2"><strong class="text-cyan-300">#${escapeHtml(t.id)}</strong><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">OPEN</span></div><p class="text-slate-200 mt-1">${escapeHtml(t.message)}</p><p class="text-[10px] text-slate-500 mt-1">${escapeHtml(t.name)} &bull; ${escapeHtml(t.date)}</p></div>`).join('');
+                box.innerHTML = tickets.map(t => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex items-center justify-between gap-2"><strong class="text-blue-600">#${escapeHtml(t.id)}</strong><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">OPEN</span></div><p class="text-slate-700 mt-1">${escapeHtml(t.message)}</p><p class="text-[10px] text-slate-500 mt-1">${escapeHtml(t.name)} &bull; ${escapeHtml(t.date)}</p></div>`).join('');
             }
             renderSupportTickets();
 
@@ -2884,10 +2546,9 @@
                     tick(); setInterval(tick, 1000);
                 }
                 document.getElementById('copy-deal-code-btn')?.addEventListener('click', async () => {
-                    try { await navigator.clipboard.writeText('SPIDEY20'); } catch {}
-                    showToast('Code Copied!', 'Apply SPIDEY20 at checkout for 20% OFF.', 'success');
-                    window.ECartSFX?.play?.('chime');
-                });
+                    try { await navigator.clipboard.writeText('SAVE20'); } catch {}
+                    showToast('Code Copied!', 'Apply SAVE20 at checkout for 20% OFF.', 'success');
+                    });
                 const spot = document.getElementById('spotlight-grid');
                 if (spot) {
                     const picks = [
@@ -2899,9 +2560,9 @@
                         <div class="spotlight-card" data-spot-idx="${idx}">
                             <div class="spotlight-thumb"><img src="${p.item.images[0]}" alt="${escapeHtml(p.item.name)}"></div>
                             <div class="min-w-0">
-                                <span class="text-[10px] font-bold tracking-widest uppercase text-red-400">${p.tag}</span>
-                                <h4 class="font-display text-sm font-bold text-white truncate mt-0.5">${escapeHtml(p.item.name)}</h4>
-                                <p class="text-cyan-400 font-bold text-base mt-1">${formatINR(p.item.price)}</p>
+                                <span class="text-[10px] font-bold tracking-widest uppercase text-red-600">${p.tag}</span>
+                                <h4 class="font-display text-sm font-bold text-slate-900 truncate mt-0.5">${escapeHtml(p.item.name)}</h4>
+                                <p class="text-slate-900 font-bold text-base mt-1">${formatINR(p.item.price)}</p>
                             </div>
                         </div>`).join('');
                     spot.querySelectorAll('.spotlight-card').forEach(card => {
