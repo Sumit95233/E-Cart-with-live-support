@@ -243,6 +243,17 @@
             </div>
         </section>
         <section id="categories-section" class="mb-12 hidden">
+            <div class="deal-ticker">
+                <div class="flex items-center gap-3 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold tracking-widest uppercase">Flash Drop</span>
+                    <span class="text-sm text-slate-100 font-semibold">Save <strong class="text-cyan-300">20% OFF</strong> sitewide with code <strong class="text-white">SPIDEY20</strong></span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <span id="deal-countdown" class="deal-clock" aria-label="Deal countdown">02:47:19</span>
+                    <button type="button" id="copy-deal-code-btn" class="spidey-btn-blue px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap"><i class="fas fa-copy mr-1"></i> Copy Code</button>
+                </div>
+            </div>
+            <div id="spotlight-grid" class="spotlight-grid"></div>
             <h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Our Top Categories</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
                 <a href="#" class="category-link spidey-category-card cat-clothes group" data-category="clothes"><i class="fas fa-shirt spidey-category-icon"></i><div class="spidey-category-label"><span class="text-xs font-bold tracking-widest uppercase text-rose-300">Suit Drop</span><h3 class="font-hero text-2xl sm:text-3xl text-white mt-1">Clothes</h3></div></a>
@@ -2771,6 +2782,56 @@
                 }, 1500);
             });
 
+
+
+            // Flash Deal Countdown + Copy Promo + Featured Drop Spotlight
+            (function initDealsAndSpotlight() {
+                const clockEl = document.getElementById('deal-countdown');
+                if (clockEl) {
+                    let secs = 2 * 3600 + 47 * 60 + 19;
+                    const tick = () => {
+                        const hh = String(Math.floor(secs / 3600)).padStart(2, '0');
+                        const mm = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+                        const ss = String(secs % 60).padStart(2, '0');
+                        clockEl.textContent = `${hh}:${mm}:${ss}`;
+                        secs = secs > 0 ? secs - 1 : 3 * 3600;
+                    };
+                    tick(); setInterval(tick, 1000);
+                }
+                document.getElementById('copy-deal-code-btn')?.addEventListener('click', async () => {
+                    try { await navigator.clipboard.writeText('SPIDEY20'); } catch {}
+                    showToast('Code Copied!', 'Apply SPIDEY20 at checkout for 20% OFF.', 'success');
+                    window.ECartSFX?.play?.('chime');
+                });
+                const spot = document.getElementById('spotlight-grid');
+                if (spot) {
+                    const picks = [
+                        { tag: 'FLAGSHIP PICK', item: allProducts.electronics[1], group: 'electronics' },
+                        { tag: 'STREET ICON', item: allProducts.shoes[4], group: 'shoes' },
+                        { tag: 'TOP RATED', item: allProducts.electronics[11], group: 'electronics' }
+                    ].filter(p => p.item);
+                    spot.innerHTML = picks.map((p, idx) => `
+                        <div class="spotlight-card" data-spot-idx="${idx}">
+                            <div class="spotlight-thumb"><img src="${p.item.images[0]}" alt="${escapeHtml(p.item.name)}"></div>
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-bold tracking-widest uppercase text-red-400">${p.tag}</span>
+                                <h4 class="font-display text-sm font-bold text-white truncate mt-0.5">${escapeHtml(p.item.name)}</h4>
+                                <p class="text-cyan-400 font-bold text-base mt-1">${formatINR(p.item.price)}</p>
+                            </div>
+                        </div>`).join('');
+                    spot.querySelectorAll('.spotlight-card').forEach(card => {
+                        card.addEventListener('click', () => {
+                            const p = picks[Number(card.dataset.spotIdx)].item;
+                            openProductDetailModal({
+                                id: `${p.category}-${p.name.replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase()}`,
+                                name: p.name, description: p.description, price: p.price,
+                                originalPrice: p.price, discountHtml: '', image: p.images[0],
+                                images: p.images, rating: p.rating, reviewsCount: p.reviewsCount
+                            });
+                        });
+                    });
+                }
+            })();
 
             // Initial display logic: show login page if not logged in, otherwise show home.
             updateCartDisplay();
