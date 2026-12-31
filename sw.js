@@ -1,5 +1,5 @@
 // E-Cart Spider-Verse 3D — Lightweight Offline-Ready Service Worker
-const CACHE = 'ecart-spidey-v6';
+const CACHE = 'ecart-spidey-v7';
 const SHELL = [
   './',
   './E-cart.html',

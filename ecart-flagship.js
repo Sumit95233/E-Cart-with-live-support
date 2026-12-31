@@ -200,6 +200,7 @@
             if (!btn) return;
             const mode = btn.dataset.mode;
             listing.dataset.viewMode = mode;
+            setTimeout(() => window.dispatchEvent(new Event('scroll')), 80);
             localStorage.setItem('ecartViewMode', mode);
             grp.querySelectorAll('.density-btn').forEach(b => b.classList.toggle('is-active', b === btn));
             window.showToast?.(`Switched to ${mode === 'list' ? 'Editorial List' : mode + '-Column Grid'} view`, 'info');
@@ -294,6 +295,7 @@
             bar.querySelector('#mqb-total').textContent = fmt.format(Math.round(total));
             const visible = count > 0 && window.scrollY > 280 && !document.body.classList.contains('is-auth-mode') && !document.body.classList.contains('bag-drawer-open');
             bar.classList.toggle('is-visible', visible);
+            document.body.classList.toggle('has-quick-bag', visible);
         };
         window.addEventListener('scroll', sync, { passive: true });
         document.addEventListener('click', () => setTimeout(sync, 80));
