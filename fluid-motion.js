@@ -240,8 +240,33 @@ window.FluidMotion = {
     }
 };
 
+
+// 9. Global Escape-Key Dismissal for Modals, Drawers & Popovers
+function initEscapeDismiss() {
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const clickClose = [
+            ['#product-detail-modal:not(.hidden)', '#close-product-modal-button'],
+            ['#checkout-modal:not(.hidden)', '#close-modal-button'],
+            ['#address-modal:not(.hidden)', '#close-address-modal-btn'],
+            ['#exit-modal:not(.hidden)', '#exit-cancel-btn'],
+            ['#custom-message-modal:not(.hidden)', '#message-modal-close-btn']
+        ];
+        for (const [modalSel, btnSel] of clickClose) {
+            if (document.querySelector(modalSel)) {
+                document.querySelector(btnSel)?.click();
+                return;
+            }
+        }
+        document.getElementById('spidey-support-drawer')?.classList.add('hidden');
+        document.getElementById('cart-dropdown')?.classList.add('hidden');
+        document.getElementById('account-popover')?.classList.add('hidden');
+    });
+}
+
 function boot() {
     initLenis();
+    initEscapeDismiss();
     initScrollFX();
     initPasswordStrength();
     observeScrollLocks();

@@ -424,3 +424,16 @@ body::after {
 .spidey-modal-content, .support-messages, #cart-items, #review-order-summary {
     -webkit-overflow-scrolling: touch;
 }
+
+/* AAS ui-review a11y: crisp keyboard focus rings & mobile horizontal overflow guard */
+html, body { max-width: 100%; overflow-x: clip; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--spidey-cyan) !important;
+    outline-offset: 2px;
+}
+@media (max-width: 640px) {
+    .spidey-toolbar { padding: 0.85rem; gap: 0.65rem; }
+    .spidey-range-wrap { width: 100%; justify-content: space-between; }
+    .spidey-range { flex: 1; }
+    #spidey-toast-stack { left: 12px; right: 12px; bottom: 16px; width: auto; max-width: none; }
+}
