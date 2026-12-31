@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="ecart-extras.css">
     <link rel="stylesheet" href="ecart-pro-suite.css">
     <script src="ecart-command.js" defer></script>
+    <script src="ecart-compare.js" defer></script>
     <script src="ecart-extras.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script type="module" src="fluid-motion.js"></script>
@@ -2124,6 +2125,7 @@
                              data-product='${productDataAttr.replace(/'/g, "&#39;")}'>
                             <span class="rating-pill"><i class="fas fa-star mr-1"></i>${(item.rating || 4.5).toFixed(1)}${(item.rating || 0) >= 4.7 ? ' <span class="text-white/90">&bull; TOP</span>' : ''}</span>
                             <button type="button" class="wishlist-toggle-btn ${wishlist.includes(productId) ? 'is-liked' : ''}" data-id="${productId}" data-name="${escapeHtml(item.name)}" aria-label="Save to wishlist"><i class="${wishlist.includes(productId) ? 'fas' : 'far'} fa-heart"></i></button>
+                            <button type="button" class="compare-toggle-btn" data-id="${productId}" title="Compare product" aria-label="Compare product"><i class="fas fa-scale-balanced"></i></button>
                             <div class="product-stage">
                                 <img src="${imageUrl}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x200/b80f24/ffffff?text=E-Cart';" alt="${escapeHtml(item.name)}">
                                 <span class="product-quick-badge"><i class="fas fa-eye mr-1"></i> Quick View</span>
@@ -2155,6 +2157,7 @@
                     containerElement.insertAdjacentHTML('beforeend', productCard);
                 });
                 window.SpiderVerseFX?.initTilts();
+                window.ECartCompare?.syncButtons?.();
                 if (window.FluidMotion?.fluidStaggerCards) window.FluidMotion.fluidStaggerCards(containerElement, '.product-card'); else window.SpiderVerseFX?.animateProducts(containerElement);
             }
 
