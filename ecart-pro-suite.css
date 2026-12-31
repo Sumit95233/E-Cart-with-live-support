@@ -1,0 +1,81 @@
+/* =========================================================
+   E-CART PRO SUITE: COMMAND PALETTE, COMPARE MATRIX,
+   SPOTLIGHT, DEAL TICKER & 3D ZOOM LOUPE
+   ========================================================= */
+
+/* Command Palette Trigger Pill */
+.cmdk-trigger {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.34rem 0.68rem; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(155, 185, 255, 0.24);
+    color: #dbe8ff; font-size: 0.74rem; font-weight: 600;
+    cursor: pointer; transition: all 0.22s ease;
+}
+.cmdk-trigger:hover { border-color: var(--spidey-cyan); color: #fff; background: rgba(0, 225, 255, 0.14); }
+.cmdk-trigger kbd {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.64rem; padding: 1px 5px; border-radius: 5px;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Command Palette Overlay */
+#cmdk-overlay {
+    position: fixed; inset: 0; z-index: 9700;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 10vh 1rem 1rem;
+    background: rgba(3, 5, 14, 0.72);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    animation: popoverBlurIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#cmdk-overlay.hidden { display: none; }
+.cmdk-panel {
+    width: min(620px, 100%);
+    border-radius: 22px; overflow: hidden;
+    background: linear-gradient(165deg, rgba(12, 18, 42, 0.96), rgba(6, 9, 22, 0.98));
+    border: 1px solid rgba(0, 225, 255, 0.36);
+    box-shadow: 0 36px 100px rgba(0, 0, 0, 0.85), 0 0 42px rgba(255, 30, 56, 0.2);
+}
+.cmdk-input-row {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.cmdk-input-row input {
+    flex: 1; background: transparent !important; border: none !important;
+    box-shadow: none !important; padding: 0 !important;
+    color: #fff !important; font-size: 0.98rem; outline: none !important;
+}
+.cmdk-results {
+    max-height: min(56dvh, 420px); overflow-y: auto;
+    padding: 0.55rem; display: flex; flex-direction: column; gap: 0.25rem;
+}
+.cmdk-group-label {
+    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #7e93bf;
+    padding: 0.45rem 0.7rem 0.2rem;
+}
+.cmdk-item {
+    width: 100%; text-align: left;
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.62rem 0.78rem; border-radius: 12px;
+    background: transparent; border: 1px solid transparent;
+    color: #e4edff; font-size: 0.86rem; cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease;
+}
+.cmdk-item:hover, .cmdk-item.is-selected {
+    background: linear-gradient(90deg, rgba(255, 30, 56, 0.22), rgba(0, 225, 255, 0.14));
+    border-color: rgba(0, 225, 255, 0.34); color: #fff;
+}
+.cmdk-item img {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: #fff; object-fit: contain; padding: 2px; flex-shrink: 0;
+}
+.cmdk-item .cmdk-meta { margin-left: auto; font-size: 0.76rem; font-weight: 700; color: var(--spidey-cyan); }
+.cmdk-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.55rem 1rem; font-size: 0.68rem; color: #8499c4;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(4, 7, 18, 0.6);
+}
