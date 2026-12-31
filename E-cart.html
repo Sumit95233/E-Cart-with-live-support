@@ -3,654 +3,302 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Cart Store</title>
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b80f24'/%3E%3Cpath d='M32 18l-5 7 5 4 5-4zm0 12l-8 8 8 12 8-12z' fill='%23fff'/%3E%3Cpath d='M25 28L13 24 7 16m32 12l12-4 6-8M24 33l-12 4-5 10m33-14l12 4 5 10' stroke='%2300e1ff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+    <title>E-Cart — Spider-Verse 3D Edition</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8f8f8;
-        }
-        /* Custom scrollbar for better aesthetics */
-        ::-webkit-scrollbar {
-            width: 10px; /* Slightly wider for better visibility but still sleek */
-        }
-        ::-webkit-scrollbar-track {
-            background: #f0f0f0; /* Lighter track */
-            border-radius: 5px; /* Slightly less rounded for a modern feel */
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #a0a0a0; /* A professional medium gray */
-            border-radius: 5px;
-            border: 2px solid #f0f0f0; /* Border to create a subtle separation from the track */
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #707070; /* Darker gray on hover */
-            cursor: pointer;
-        }
-
-        /* Modal specific styles for smooth entry/exit */
-        .modal {
-            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
-        }
-        .modal-content {
-            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s ease-in-out;
-        }
-        .modal.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-        .modal.hidden .modal-content {
-            transform: translateY(20px) scale(0.98);
-            opacity: 0;
-        }
-        .modal:not(.hidden) .modal-content {
-            transform: translateY(0) scale(1);
-            opacity: 1;
-        }
-
-        /* Order tracking step styling */
-        .tracking-step.active .rounded-full {
-            background-color: #d1fae5; /* Tailwind green-100 */
-            color: #047857; /* Tailwind green-700 */
-            box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.2); /* Light green shadow */
-        }
-        .tracking-step.active p:first-of-type {
-            font-weight: 600; /* semi-bold */
-            color: #1f2937; /* Tailwind gray-900 */
-        }
-        .tracking-step.completed .rounded-full {
-            background-color: #6ee7b7; /* Tailwind green-300 */
-            color: #047857; /* Tailwind green-700 */
-            box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.4); /* Darker green shadow */
-        }
-        .tracking-step.completed p:first-of-type {
-            font-weight: 700; /* bold */
-            color: #047857; /* Tailwind green-700 */
-        }
-        .tracking-step:not(.active):not(.completed) .rounded-full {
-            background-color: #e5e7eb; /* Tailwind gray-200 */
-            color: #6b7280; /* Tailwind gray-500 */
-        }
-        .tracking-step:not(.active):not(.completed) p:first-of-type {
-            color: #6b7280; /* Tailwind gray-500 */
-        }
-
-        /* Custom message modal styles */
-        #custom-message-modal .modal-content {
-            max-width: 400px;
-        }
-
-        /* Payment option button active state */
-        .payment-option-btn.selected {
-            border-color: #047857; /* Teal-700 */
-            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.2);
-            transform: translateY(-2px);
-        }
-
-        /* Loading spinner styles */
-        .spinner {
-            border: 4px solid rgba(255, 255, 255, 0.3);
-            border-top: 4px solid #fff;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* New style to prevent body and html scrolling */
-        html.no-scroll, body.no-scroll {
-            overflow: hidden;
-        }
-        
-        /* New Styles for UI/UX enhancements */
-        .floating-chat-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 1000;
-            transition: transform 0.3s ease-in-out;
-        }
-        .floating-chat-btn:hover {
-            transform: scale(1.1);
-        }
-        .add-to-cart-success {
-            animation: bounceIn 0.5s ease-in-out;
-        }
-        @keyframes bounceIn {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-        .checkout-step-indicator {
-            height: 4px;
-            background-color: #e5e7eb;
-        }
-        .checkout-step-indicator.active {
-            background-color: #047857;
-        }
-        .checkout-step-dot {
-            width: 24px;
-            height: 24px;
-            background-color: #e5e7eb;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #6b7280;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-        .checkout-step-dot.active {
-            background-color: #047857;
-            color: #ffffff;
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Russo+One&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="spiderverse-3d.css">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+    <script type="module" src="spiderverse-3d.js"></script>
 </head>
 <body class="flex flex-col min-h-screen">
-    <header class="bg-gray-800 text-white shadow-lg sticky top-0 z-50">
-        <div class="container mx-auto p-4 flex justify-between items-center flex-wrap">
-            <a href="#" class="text-3xl font-bold text-teal-400 hover:text-teal-300 transition-colors duration-300" id="home-link">E-Cart</a>
-            <nav class="flex items-center space-x-6">
-                <a href="#" id="nav-home-link" class="hover:text-teal-400 transition-colors duration-300">Home</a>
-                <a href="#" class="category-link hover:text-teal-400 transition-colors duration-300" data-category="clothes">Clothes</a>
-                <a href="#" class="category-link hover:text-teal-400 transition-colors duration-300" data-category="shoes">Shoes</a>
-                <a href="#" class="category-link hover:text-teal-400 transition-colors duration-300" data-category="accessories">Accessories</a>
-                <a href="#" class="category-link hover:text-teal-400 transition-colors duration-300" data-category="electronics">Electronics</a>
-                <a href="#orders-section" id="orders-nav-link" class="hover:text-teal-400 transition-colors duration-300">Orders</a>
-                <a href="#customer-support-section" id="customer-support-nav-link" class="hover:text-teal-400 transition-colors duration-300">Support</a>
-                <div class="relative">
-                    <button id="cart-button" class="relative hover:text-teal-400 transition-colors duration-300 p-2 rounded-full">
-                        <i class="fas fa-shopping-cart text-2xl"></i>
-                        <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+    <canvas id="spidey-webgl-canvas" aria-hidden="true"></canvas>
+    <div class="spidey-halftone-overlay" aria-hidden="true"></div>
+    <div class="spidey-scanlines" aria-hidden="true"></div>
+    <canvas id="spidey-fx-canvas" aria-hidden="true"></canvas>
+    <div id="spidey-warp-flash" class="spidey-warp-flash" aria-hidden="true"></div>
+
+    <div id="spidey-hud-top" class="spidey-hud-top">
+        <div class="spidey-hud-pill"><span class="spidey-live-dot"></span><span>EARTH-616 // E-CART 3D</span></div>
+        <button type="button" class="spidey-fx-toggle" title="Toggle 3D & Motion Effects"><i class="fas fa-bolt"></i><span>3D FX: ON</span></button>
+    </div>
+
+    <header class="spidey-header text-white sticky top-0 z-50 hidden">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center flex-wrap gap-3">
+            <a href="#" class="flex items-center gap-3 group" id="home-link">
+                <span class="spidey-logo-badge"><svg viewBox="0 0 64 64" width="26" height="26" fill="none" aria-hidden="true">
+  <path d="M32 18 L27 25 L32 29 L37 25 Z" fill="#fff"/>
+  <path d="M32 30 L24 38 L32 50 L40 38 Z" fill="#fff"/>
+  <path d="M26 24 L17 17 L13 8M38 24 L47 17 L51 8M26 39 L17 47 L15 57M38 39 L47 47 L49 57" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 28 L13 24 L7 16M39 28 L51 24 L57 16M24 33 L12 37 L7 47M40 33 L52 37 L57 47" stroke="#00e1ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+                <span class="font-hero text-2xl sm:text-3xl spidey-glitch spidey-gradient-text" data-text="E-Cart">E-Cart</span>
+            </a>
+            <nav class="flex items-center flex-wrap gap-1 sm:gap-2">
+                <a href="#" id="nav-home-link" class="spidey-nav-link">Home</a>
+                <a href="#" class="category-link spidey-nav-link" data-category="clothes">Clothes</a>
+                <a href="#" class="category-link spidey-nav-link" data-category="shoes">Shoes</a>
+                <a href="#" class="category-link spidey-nav-link" data-category="accessories">Accessories</a>
+                <a href="#" class="category-link spidey-nav-link" data-category="electronics">Electronics</a>
+                <a href="#orders-section" id="orders-nav-link" class="spidey-nav-link">Orders</a>
+                <a href="#customer-support-section" id="customer-support-nav-link" class="spidey-nav-link">Support</a>
+                <button type="button" class="spidey-fx-toggle ml-1" title="Toggle 3D & Motion Effects"><i class="fas fa-bolt"></i><span>3D FX: ON</span></button>
+                <div class="relative ml-1">
+                    <button id="cart-button" class="relative text-white hover:text-cyan-300 transition-all duration-300 p-2 rounded-full">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-gradient-to-r from-red-600 to-rose-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center shadow-lg">0</span>
                     </button>
-                    <div id="cart-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-xl p-4 text-gray-900 border border-gray-200 z-50">
-                        <h3 class="text-lg font-semibold mb-3 border-b pb-2">Your Cart</h3>
-                        <div id="cart-items" class="space-y-3 max-h-60 overflow-y-auto pr-2">
-                            <p class="text-gray-500" id="empty-cart-message">Your cart is empty.</p>
-                        </div>
-                        <div class="border-t pt-3 mt-4 flex justify-between items-center">
-                            <span class="font-bold text-lg">Total:</span>
-                            <span id="cart-total" class="font-bold text-lg text-teal-600">₹0.00</span>
-                        </div>
-                        <button id="checkout-button" class="w-full bg-teal-600 text-white py-2 rounded-md mt-4 hover:bg-teal-700 transition-colors duration-300">Checkout</button>
+                    <div id="cart-dropdown" class="hidden spidey-cart-dropdown absolute right-0 mt-3 w-80 p-4 z-50">
+                        <h3 class="font-hero text-lg mb-3 border-b border-white/15 pb-2 flex items-center gap-2"><i class="fas fa-bag-shopping text-red-500"></i> Your Cart</h3>
+                        <div id="cart-items" class="space-y-3 max-h-60 overflow-y-auto pr-2"><p class="text-slate-400 text-sm" id="empty-cart-message">Your cart is empty.</p></div>
+                        <div class="border-t border-white/15 pt-3 mt-4 flex justify-between items-center"><span class="font-bold text-base text-slate-200">Total:</span><span id="cart-total" class="font-bold text-lg text-cyan-400">₹0.00</span></div>
+                        <button id="checkout-button" class="spidey-btn-primary w-full py-2.5 mt-4">Checkout</button>
                     </div>
                 </div>
-                <button id="user-profile-button" class="relative hover:text-teal-400 transition-colors duration-300 p-2 rounded-full">
-                    <i class="fas fa-user-circle text-2xl"></i>
-                </button>
-                <button id="logout-button" class="bg-red-500 text-white px-3 py-1 rounded-md text-sm hover:bg-red-600 transition-colors duration-300 hidden">Logout</button>
+                <button id="user-profile-button" class="relative text-slate-200 hover:text-cyan-300 transition-colors duration-300 p-2 rounded-full"><i class="fas fa-user-circle text-2xl"></i></button>
+                <button id="logout-button" class="spidey-logout-btn text-white text-sm transition-all duration-300 hidden"><i class="fas fa-right-from-bracket mr-1"></i> Logout</button>
             </nav>
         </div>
     </header>
 
-    <main class="container mx-auto p-6 flex-grow">
-        <section id="auth-section" class="flex items-center justify-center min-h-screen px-4">
-            <div class="bg-white rounded-lg shadow-xl p-8 max-w-md w-full border-t-4 border-teal-500">
-                <h2 id="auth-title" class="text-3xl font-bold text-gray-800 mb-6 text-center">Login to E-Cart</h2>
-
-                <form id="login-form" class="space-y-4">
-                    <div>
-                        <label for="login-username" class="block text-gray-700 text-sm font-bold mb-2">Username/Email:</label>
-                        <input type="text" id="login-username" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required>
+    <main class="container mx-auto px-4 sm:px-6 py-6 flex-grow is-auth-active">
+        <section id="auth-section" class="flex items-center justify-center">
+            <div class="spidey-auth-grid">
+                <div class="auth-hero-stage">
+                    <div class="auth-edition-badge"><i class="fas fa-spider text-red-400"></i><span>Spider-Verse Edition // 2026</span></div>
+                    <h1 class="auth-hero-title">SWING INTO<br><span class="spidey-glitch spidey-gradient-text" data-text="E-CART 3D.">E-CART 3D.</span></h1>
+                    <p class="auth-hero-subtitle">Next-gen multiverse shopping powered by interactive WebGL 3D visuals, crimson-blue glass UI, instant checkout, and 24/7 AI live support.</p>
+                    <div class="spidey-sense-bar">
+                        <div class="sense-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                        <div class="text-xs leading-tight"><p class="font-bold tracking-widest uppercase text-cyan-300">Spider-Sense Online</p><p class="text-slate-300 mt-0.5">Live Web-AI Support &bull; 3D Tilt Engine Active</p></div>
                     </div>
-                    <div>
-                        <label for="login-password" class="block text-gray-700 text-sm font-bold mb-2">Password:</label>
-                        <input type="password" id="login-password" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required>
-                    </div>
-                    <button type="submit" class="w-full bg-teal-600 text-white py-3 rounded-md hover:bg-teal-700 transition-colors duration-300 font-semibold flex items-center justify-center">
-                        <span id="login-button-text">Login</span>
-                        <div id="login-spinner" class="spinner ml-2 hidden"></div>
-                    </button>
-                    <p id="login-status" class="text-center mt-3 text-sm"></p>
-                </form>
-
-                <form id="register-form" class="space-y-4 hidden">
-                    <div>
-                        <label for="register-username" class="block text-gray-700 text-sm font-bold mb-2">Username:</label>
-                        <input type="text" id="register-username" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required>
-                    </div>
-                    <div>
-                        <label for="register-email" class="block text-gray-700 text-sm font-bold mb-2">Email:</label>
-                        <input type="email" id="register-email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required>
-                    </div>
-                    <div>
-                        <label for="register-password" class="block text-gray-700 text-sm font-bold mb-2">Password:</label>
-                        <input type="password" id="register-password" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required>
-                    </div>
-                    <div>
-                        <label for="register-confirm-password" class="block text-gray-700 text-sm font-bold mb-2">Confirm Password:</label>
-                        <input type="password" id="register-confirm-password" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required>
-                    </div>
-                    <button type="submit" class="w-full bg-teal-600 text-white py-3 rounded-md hover:bg-teal-700 transition-colors duration-300 font-semibold flex items-center justify-center">
-                        <span id="register-button-text">Register</span>
-                        <div id="register-spinner" class="spinner ml-2 hidden"></div>
-                    </button>
-                    <p id="register-status" class="text-center mt-3 text-sm"></p>
-                </form>
-
-                <form id="forgot-password-form" class="space-y-4 hidden">
-                    <div>
-                        <label for="forgot-email" class="block text-gray-700 text-sm font-bold mb-2">Enter your Email:</label>
-                        <input type="email" id="forgot-email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required>
-                    </div>
-                    <button type="submit" class="w-full bg-teal-600 text-white py-3 rounded-md hover:bg-teal-700 transition-colors duration-300 font-semibold flex items-center justify-center">
-                        <span id="forgot-button-text">Reset Password</span>
-                        <div id="forgot-spinner" class="spinner ml-2 hidden"></div>
-                    </button>
-                    <p id="forgot-status" class="text-center mt-3 text-sm"></p>
-                </form>
-
-                <div class="flex justify-between items-center mt-6 text-sm">
-                    <button type="button" id="toggle-register" class="text-teal-600 hover:text-teal-800 transition-colors duration-300 focus:outline-none">
-                        New User? Register
-                    </button>
-                    <button type="button" id="toggle-forgot-password" class="text-teal-600 hover:text-teal-800 transition-colors duration-300 focus:outline-none">
-                        Forgot Password?
-                    </button>
-                    <button type="button" id="back-to-login" class="text-gray-600 hover:text-gray-800 transition-colors duration-300 focus:outline-none hidden">
-                        Back to Login
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section id="hero-section" class="bg-gradient-to-r from-teal-500 to-teal-700 text-white rounded-lg p-8 mb-10 shadow-lg flex items-center justify-between flex-wrap md:flex-nowrap hidden">
-            <div class="md:w-1/2 mb-6 md:mb-0">
-                <h1 class="text-5xl font-extrabold mb-4 leading-tight">Discover the Latest Trends!</h1>
-                <p class="text-lg mb-6 opacity-90">Shop exclusive collections for clothes, shoes, accessories, and cutting-edge electronics.</p>
-                <button id="shop-now-button" class="bg-white text-teal-700 px-8 py-3 rounded-full text-lg font-semibold shadow-md hover:bg-gray-100 transform hover:scale-105 transition-all duration-300">
-                    Shop Now <i class="fas fa-arrow-right ml-2 text-lg"></i>
-                </button>
-            </div>
-            <div class="md:w-1/2 flex justify-center">
-                <img src="https://placehold.co/400x300/4CAF50/ffffff?text=Great+Deals" alt="Hero Image" class="rounded-lg shadow-xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
-            </div>
-        </section>
-
-        <section id="categories-section" class="mb-10 hidden">
-            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">Our Top Categories</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <a href="#" class="category-link group relative block rounded-xl overflow-hidden shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300" data-category="clothes">
-                    <img src="https://placehold.co/600x400/FF5722/ffffff?text=Clothes" alt="Clothes Category" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center p-4">
-                        <h3 class="text-3xl font-extrabold text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">Clothes</h3>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
-                        <h3 class="text-2xl font-bold text-white">Clothes</h3>
-                    </div>
-                </a>
-                <a href="#" class="category-link group relative block rounded-xl overflow-hidden shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300" data-category="shoes">
-                    <img src="https://placehold.co/600x400/2196F3/ffffff?text=Shoes" alt="Shoes Category" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center p-4">
-                        <h3 class="text-3xl font-extrabold text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">Shoes</h3>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
-                        <h3 class="text-2xl font-bold text-white">Shoes</h3>
-                    </div>
-                </a>
-                <a href="#" class="category-link group relative block rounded-xl overflow-hidden shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300" data-category="accessories">
-                    <img src="https://placehold.co/600x400/9C27B0/ffffff?text=Accessories" alt="Accessories Category" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center p-4">
-                        <h3 class="text-3xl font-extrabold text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">Accessories</h3>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
-                        <h3 class="text-2xl font-bold text-white">Accessories</h3>
-                    </div>
-                </a>
-                <a href="#" class="category-link group relative block rounded-xl overflow-hidden shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300" data-category="electronics">
-                    <img src="https://placehold.co/600x400/009688/ffffff?text=Electronics" alt="Electronics Category" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center p-4">
-                        <h3 class="text-3xl font-extrabold text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">Electronics</h3>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
-                        <h3 class="text-2xl font-bold text-white">Electronics</h3>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <section id="product-listing-section" class="hidden">
-            <div id="mixed-products-section" class="mb-12 pt-12 product-category-section">
-                <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">Featured Products</h2>
-                <div id="mixed-products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                    </div>
-            </div>
-
-            <div id="clothes-section" class="mb-12 pt-12 product-category-section hidden">
-                <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">Clothes Collection</h2>
-                <div id="clothes-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                    </div>
-            </div>
-
-            <div id="shoes-section" class="mb-12 pt-12 product-category-section hidden">
-                <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">Shoes Collection</h2>
-                <div id="shoes-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                    </div>
-            </div>
-
-            <div id="accessories-section" class="mb-12 pt-12 product-category-section hidden">
-                <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">Accessories Collection</h2>
-                <div id="accessories-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                    </div>
-            </div>
-
-            <div id="electronics-section" class="mb-12 pt-12 product-category-section hidden">
-                <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">Electronics Gadgets</h2>
-                <div id="electronics-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                    </div>
-            </div>
-        </section>
-
-        <section id="orders-section" class="hidden bg-white rounded-lg shadow-lg p-8 mt-10 border-t-4 border-teal-500">
-            <h2 class="text-3xl font-bold text-teal-700 mb-6 text-center">My Orders</h2>
-
-            <p id="no-orders-yet-message" class="text-lg text-gray-700 mb-6 text-center hidden">
-                You haven't placed any orders yet. Start shopping now! <i class="fas fa-smile-wink text-xl ml-2"></i>
-            </p>
-
-            <div id="orders-list" class="space-y-8">
-                </div>
-        </section>
-
-        <section id="customer-support-section" class="hidden bg-white rounded-lg shadow-lg p-8 mt-10 border-t-4 border-teal-500">
-            <h2 class="text-3xl font-bold text-teal-700 mb-6 text-center">Customer Support</h2>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                <div>
-                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Frequently Asked Questions (FAQs)</h3>
-                    <div class="space-y-4">
-                        <div class="faq-item border-b pb-2">
-                            <h4 class="font-semibold text-lg text-gray-700 mb-1 cursor-pointer hover:text-teal-600" data-faq-target="faq1">
-                                <i class="fas fa-plus-circle mr-2 text-teal-500 transition-transform duration-300"></i> What are your delivery options?
-                            </h4>
-                            <p id="faq1" class="text-gray-600 hidden pl-6 transition-all duration-300 ease-in-out">We offer standard delivery (3-7 business days) and express delivery (1-2 business days) for most locations.</p>
-                        </div>
-                        <div class="faq-item border-b pb-2">
-                            <h4 class="font-semibold text-lg text-gray-700 mb-1 cursor-pointer hover:text-teal-600" data-faq-target="faq2">
-                                <i class="fas fa-plus-circle mr-2 text-teal-500 transition-transform duration-300"></i> How can I track my order?
-                            </h4>
-                            <p id="faq2" class="text-gray-600 hidden pl-6 transition-all duration-300 ease-in-out">You can track your order by visiting the "My Orders" section and clicking on the tracking number associated with your purchase.</p>
-                        </div>
-                        <div class="faq-item border-b pb-2">
-                            <h4 class="font-semibold text-lg text-gray-700 mb-1 cursor-pointer hover:text-teal-600" data-faq-target="faq3">
-                                <i class="fas fa-plus-circle mr-2 text-teal-500 transition-transform duration-300"></i> What is your return policy?
-                            </h4>
-                            <p id="faq3" class="text-gray-600 hidden pl-6 transition-all duration-300 ease-in-out">We offer a 30-day return policy for most items, provided they are unused and in their original packaging. Please see our full returns policy for more details.</p>
-                        </div>
-                        <div class="faq-item">
-                            <h4 class="font-semibold text-lg text-gray-700 mb-1 cursor-pointer hover:text-teal-600" data-faq-target="faq4">
-                                <i class="fas fa-plus-circle mr-2 text-teal-500 transition-transform duration-300"></i> How do I contact customer service?
-                            </h4>
-                            <p id="faq4" class="text-gray-600 hidden pl-6 transition-all duration-300 ease-in-out">You can reach us via the contact form on this page, or use our live chat feature for immediate assistance during business hours.</p>
-                        </div>
+                    <div class="auth-feature-pills">
+                        <span class="auth-feature-pill"><i class="fas fa-cubes"></i> Real Three.js 3D</span>
+                        <span class="auth-feature-pill"><i class="fas fa-headset"></i> Live AI Support</span>
+                        <span class="auth-feature-pill"><i class="fas fa-bolt"></i> Instant Checkout</span>
                     </div>
                 </div>
-
-                <div>
-                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Get in Touch</h3>
-
-                    <div class="mb-8 p-6 bg-teal-50 rounded-lg shadow-inner">
-                        <h4 class="text-xl font-semibold text-teal-800 mb-3"><i class="fas fa-comments mr-2"></i> Live Chat</h4>
-                        <p class="text-gray-700 mb-4">Chat with our support team instantly for quick assistance.</p>
-                        <button id="start-chat-btn" class="bg-teal-600 text-white px-6 py-3 rounded-full text-lg font-semibold hover:bg-teal-700 transition-colors duration-300">
-                            Start Live Chat
-                        </button>
-                        <p id="chat-status" class="mt-3 text-sm text-gray-600 hidden">Connecting you with a representative...</p>
-                        <div id="chat-window" class="hidden mt-4 border border-gray-300 rounded-lg p-3 bg-white flex flex-col" style="height: 300px;">
-                            <div class="chat-messages-container flex-grow overflow-y-auto pr-2">
+                <div class="auth-card-perspective">
+                    <div class="spidey-auth-shell">
+                        <div class="spidey-auth-card">
+                            <div class="spidey-auth-glare" aria-hidden="true"></div>
+                            <div class="spidey-auth-inner">
+                                <div class="spidey-crest-wrap">
+                                    <div class="spidey-crest-ring outer"></div>
+                                    <div class="spidey-crest-ring"></div>
+                                    <div class="spidey-crest-core"><svg viewBox="0 0 64 64" width="36" height="36" fill="none" aria-hidden="true">
+  <path d="M32 18 L27 25 L32 29 L37 25 Z" fill="#fff"/>
+  <path d="M32 30 L24 38 L32 50 L40 38 Z" fill="#fff"/>
+  <path d="M26 24 L17 17 L13 8M38 24 L47 17 L51 8M26 39 L17 47 L15 57M38 39 L47 47 L49 57" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 28 L13 24 L7 16M39 28 L51 24 L57 16M24 33 L12 37 L7 47M40 33 L52 37 L57 47" stroke="#00e1ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
                                 </div>
-                            <div class="mt-2 flex border-t pt-2">
-                                <input type="text" placeholder="Type your message..." class="flex-grow border border-gray-300 rounded-md p-2 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500" id="chat-input">
-                                <button class="ml-2 bg-teal-600 text-white px-4 py-2 rounded-md hover:bg-teal-700 transition-colors duration-300" id="send-chat-msg-btn">Send</button>
+                                <h2 id="auth-title" class="text-2xl sm:text-3xl font-bold mb-1 text-center">Login to E-Cart</h2>
+                                <p id="auth-subtitle-mini" class="auth-subtitle-mini">Enter the Spider-Verse storefront with your credentials.</p>
+                                <div class="auth-mode-tabs" role="tablist" aria-label="Authentication mode">
+                                    <div id="auth-tab-indicator" class="auth-tab-indicator"></div>
+                                    <button type="button" class="auth-tab-btn is-active" data-auth-tab="login">Login</button>
+                                    <button type="button" class="auth-tab-btn" data-auth-tab="register">Register</button>
+                                    <button type="button" class="auth-tab-btn" data-auth-tab="forgot">Reset</button>
+                                </div>
+                                <form id="login-form" class="space-y-4">
+                                    <div><label for="login-username" class="spidey-field-label">Username</label><div class="spidey-input-wrap"><i class="fas fa-user-astronaut spidey-input-icon"></i><input type="text" id="login-username" placeholder="e.g. PeterParker" autocomplete="username" required></div></div>
+                                    <div><label for="login-password" class="spidey-field-label">Password</label><div class="spidey-input-wrap"><i class="fas fa-lock spidey-input-icon"></i><input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="spidey-eye-btn" data-target="login-password" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button></div></div>
+                                    <button type="submit" class="spidey-btn-primary w-full py-3.5 flex items-center justify-center gap-2"><span id="login-button-text">Swing In <i class="fas fa-arrow-right ml-1"></i></span><div id="login-spinner" class="spinner ml-2 hidden"></div></button>
+                                    <p id="login-status" class="text-center mt-2 text-sm font-medium"></p>
+                                </form>
+                                <form id="register-form" class="space-y-3.5 hidden">
+                                    <div><label for="register-username" class="spidey-field-label">Username</label><div class="spidey-input-wrap"><i class="fas fa-user-plus spidey-input-icon"></i><input type="text" id="register-username" placeholder="Choose a hero handle" autocomplete="username" required></div></div>
+                                    <div><label for="register-email" class="spidey-field-label">Email</label><div class="spidey-input-wrap"><i class="fas fa-envelope spidey-input-icon"></i><input type="email" id="register-email" placeholder="hero@spiderverse.com" autocomplete="email" required></div></div>
+                                    <div><label for="register-password" class="spidey-field-label">Password</label><div class="spidey-input-wrap"><i class="fas fa-lock spidey-input-icon"></i><input type="password" id="register-password" placeholder="Create strong password" autocomplete="new-password" required><button type="button" class="spidey-eye-btn" data-target="register-password" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button></div></div>
+                                    <div><label for="register-confirm-password" class="spidey-field-label">Confirm Password</label><div class="spidey-input-wrap"><i class="fas fa-shield-halved spidey-input-icon"></i><input type="password" id="register-confirm-password" placeholder="Confirm password" autocomplete="new-password" required><button type="button" class="spidey-eye-btn" data-target="register-confirm-password" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button></div></div>
+                                    <button type="submit" class="spidey-btn-primary w-full py-3.5 flex items-center justify-center gap-2"><span id="register-button-text">Join The Verse <i class="fas fa-bolt ml-1"></i></span><div id="register-spinner" class="spinner ml-2 hidden"></div></button>
+                                    <p id="register-status" class="text-center mt-2 text-sm font-medium"></p>
+                                </form>
+                                <form id="forgot-password-form" class="space-y-4 hidden">
+                                    <div><label for="forgot-email" class="spidey-field-label">Registered Email</label><div class="spidey-input-wrap"><i class="fas fa-paper-plane spidey-input-icon"></i><input type="email" id="forgot-email" placeholder="hero@spiderverse.com" autocomplete="email" required></div></div>
+                                    <button type="submit" class="spidey-btn-primary w-full py-3.5 flex items-center justify-center gap-2"><span id="forgot-button-text">Send Reset Signal</span><div id="forgot-spinner" class="spinner ml-2 hidden"></div></button>
+                                    <p id="forgot-status" class="text-center mt-2 text-sm font-medium"></p>
+                                </form>
+                                <button type="button" id="demo-login-btn" class="spidey-demo-btn"><i class="fas fa-wand-magic-sparkles"></i><span>Quick Demo Login (PeterParker)</span></button>
+                                <div class="spidey-auth-links flex justify-between items-center mt-5 text-xs sm:text-sm">
+                                    <button type="button" id="toggle-register" class="focus:outline-none">New User? Register</button>
+                                    <button type="button" id="toggle-forgot-password" class="focus:outline-none">Forgot Password?</button>
+                                    <button type="button" id="back-to-login" class="focus:outline-none hidden"><i class="fas fa-arrow-left mr-1"></i> Back to Login</button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="mb-8 p-6 bg-blue-50 rounded-lg shadow-inner">
-                        <h4 class="text-xl font-semibold text-blue-800 mb-3"><i class="fas fa-phone mr-2"></i> Call Us</h4>
-                        <p class="text-gray-700 mb-4">Prefer to talk? Give us a call!</p>
-                        <a href="tel:+918102985206" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-full text-lg font-semibold hover:bg-blue-700 transition-colors duration-300">
-                            <i class="fas fa-phone-alt mr-2"></i> +91 7992316671
-                        </a>
-                    </div>
-
-                    <div class="p-6 bg-gray-50 rounded-lg shadow-inner">
-                        <h4 class="text-xl font-semibold text-gray-800 mb-3"><i class="fas fa-envelope mr-2"></i> Send Us a Message</h4>
-                        <form id="contact-form" class="space-y-4">
-                            <div>
-                                <label for="contact-name" class="block text-gray-700 text-sm font-bold mb-2">Your Name:</label>
-                                <input type="text" id="contact-name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required>
-                            </div>
-                            <div>
-                                <label for="contact-email" class="block text-gray-700 text-sm font-bold mb-2">Your Email:</label>
-                                <input type="email" id="contact-email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required>
-                            </div>
-                            <div>
-                                <label for="contact-message" class="block text-gray-700 text-sm font-bold mb-2">Message:</label>
-                                <textarea id="contact-message" rows="4" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required></textarea>
-                            </div>
-                            <button type="submit" class="w-full bg-teal-600 text-white py-3 rounded-md hover:bg-teal-700 transition-colors duration-300 font-semibold flex items-center justify-center">
-                                <span id="contact-button-text">Send Message</span>
-                                <div id="contact-spinner" class="spinner ml-2 hidden"></div>
-                            </button>
-                            <p id="contact-form-status" class="text-center mt-3 hidden"></p>
-                        </form>
                     </div>
                 </div>
             </div>
         </section>
-
+        <section id="hero-section" class="spidey-hero text-white mb-12 flex items-center justify-between gap-8 flex-wrap md:flex-nowrap hidden">
+            <div class="md:w-3/5 relative z-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-cyan-400/35 text-cyan-200 text-xs font-bold tracking-widest uppercase mb-4"><span class="spidey-live-dot"></span> Multiverse Drop Live</div>
+                <h1 class="font-hero text-4xl sm:text-5xl lg:text-6xl mb-4 leading-tight spidey-glitch" data-text="Discover The Latest Trends!">Discover The Latest Trends!</h1>
+                <p class="text-base sm:text-lg text-slate-200/90 mb-7 max-w-xl">Shop exclusive collections for clothes, shoes, accessories, and cutting-edge electronics — wrapped in a full 3D Spider-Verse experience.</p>
+                <button id="shop-now-button" class="spidey-btn-primary px-8 py-3.5 text-base sm:text-lg inline-flex items-center gap-3"><span>Shop Now</span> <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="md:w-2/5 flex justify-center relative z-10 mx-auto">
+                <div class="spidey-hero-portal" aria-hidden="true"><div class="spidey-orbit-ring r1"></div><div class="spidey-orbit-ring r2"></div><div class="spidey-orbit-ring r3"></div><div class="spidey-hero-core"><svg viewBox="0 0 64 64" width="82" height="82" fill="none" aria-hidden="true">
+  <path d="M32 18 L27 25 L32 29 L37 25 Z" fill="#fff"/>
+  <path d="M32 30 L24 38 L32 50 L40 38 Z" fill="#fff"/>
+  <path d="M26 24 L17 17 L13 8M38 24 L47 17 L51 8M26 39 L17 47 L15 57M38 39 L47 47 L49 57" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 28 L13 24 L7 16M39 28 L51 24 L57 16M24 33 L12 37 L7 47M40 33 L52 37 L57 47" stroke="#00e1ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></div>
+            </div>
+        </section>
+        <section id="categories-section" class="mb-12 hidden">
+            <h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Our Top Categories</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+                <a href="#" class="category-link spidey-category-card cat-clothes group" data-category="clothes"><i class="fas fa-shirt spidey-category-icon"></i><div class="spidey-category-label"><span class="text-xs font-bold tracking-widest uppercase text-rose-300">Suit Drop</span><h3 class="font-hero text-2xl sm:text-3xl text-white mt-1">Clothes</h3></div></a>
+                <a href="#" class="category-link spidey-category-card cat-shoes group" data-category="shoes"><i class="fas fa-shoe-prints spidey-category-icon"></i><div class="spidey-category-label"><span class="text-xs font-bold tracking-widest uppercase text-cyan-300">Street Kicks</span><h3 class="font-hero text-2xl sm:text-3xl text-white mt-1">Shoes</h3></div></a>
+                <a href="#" class="category-link spidey-category-card cat-accessories group" data-category="accessories"><i class="fas fa-gem spidey-category-icon"></i><div class="spidey-category-label"><span class="text-xs font-bold tracking-widest uppercase text-fuchsia-300">Gear Up</span><h3 class="font-hero text-2xl sm:text-3xl text-white mt-1">Accessories</h3></div></a>
+                <a href="#" class="category-link spidey-category-card cat-electronics group" data-category="electronics"><i class="fas fa-microchip spidey-category-icon"></i><div class="spidey-category-label"><span class="text-xs font-bold tracking-widest uppercase text-cyan-200">Stark Tech</span><h3 class="font-hero text-2xl sm:text-3xl text-white mt-1">Electronics</h3></div></a>
+            </div>
+        </section>
+        <section id="product-listing-section" class="hidden">
+            <div id="mixed-products-section" class="mb-12 pt-8 product-category-section"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Featured Products</h2><div id="mixed-products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
+            <div id="clothes-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Clothes Collection</h2><div id="clothes-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
+            <div id="shoes-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Shoes Collection</h2><div id="shoes-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
+            <div id="accessories-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Accessories Collection</h2><div id="accessories-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
+            <div id="electronics-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Electronics Gadgets</h2><div id="electronics-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
+        </section>
+        <section id="orders-section" class="hidden spidey-panel p-6 sm:p-8 mt-8">
+            <h2 class="spidey-section-title text-3xl font-bold mb-6 text-center">My Orders</h2>
+            <p id="no-orders-yet-message" class="text-lg text-slate-300 mb-6 text-center hidden">You haven't placed any orders yet. Start shopping now! <i class="fas fa-spider text-red-400 text-xl ml-2"></i></p>
+            <div id="orders-list" class="space-y-6"></div>
+        </section>
+        <section id="customer-support-section" class="hidden spidey-panel p-6 sm:p-8 mt-8">
+            <h2 class="spidey-section-title text-3xl font-bold mb-8 text-center">Customer Support</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="spidey-subcard p-6">
+                    <h3 class="font-hero text-xl text-white mb-5 flex items-center gap-2"><i class="fas fa-circle-question text-cyan-400"></i> Frequently Asked Questions</h3>
+                    <div class="space-y-4">
+                        <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq1"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> What are your delivery options?</h4><p id="faq1" class="text-slate-300 text-sm hidden pl-6 mt-1">We offer standard delivery (3-7 business days) and express delivery (1-2 business days) for most locations.</p></div>
+                        <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq2"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> How can I track my order?</h4><p id="faq2" class="text-slate-300 text-sm hidden pl-6 mt-1">You can track your order by visiting the "My Orders" section and checking the live progress tracker on your purchase.</p></div>
+                        <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq3"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> What is your return policy?</h4><p id="faq3" class="text-slate-300 text-sm hidden pl-6 mt-1">We offer a 30-day return policy for most items, provided they are unused and in their original packaging.</p></div>
+                        <div class="faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq4"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> How do I contact customer service?</h4><p id="faq4" class="text-slate-300 text-sm hidden pl-6 mt-1">You can reach us via the contact form on this page, or launch our Live AI Chat for instant assistance.</p></div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="spidey-subcard p-6">
+                        <h4 class="font-hero text-xl text-cyan-300 mb-2 flex items-center gap-2"><i class="fas fa-comments text-red-500"></i> Live Chat</h4>
+                        <p class="text-slate-300 text-sm mb-4">Chat with our Spider-Sense AI support team instantly for quick assistance.</p>
+                        <button id="start-chat-btn" class="spidey-btn-primary px-6 py-3 rounded-full text-sm">Start Live Chat</button>
+                        <p id="chat-status" class="mt-3 text-sm text-slate-300 hidden">Connecting you with a representative...</p>
+                        <div id="chat-window" class="hidden spidey-chat-window mt-4 p-3 flex flex-col" style="height: 300px;"><div class="chat-messages-container flex-grow overflow-y-auto pr-2"></div><div class="mt-2 flex border-t border-white/15 pt-2 gap-2"><input type="text" placeholder="Type your message..." class="spidey-input flex-grow p-2 text-sm" id="chat-input"><button class="spidey-btn-primary px-4 py-2 text-sm" id="send-chat-msg-btn">Send</button></div></div>
+                    </div>
+                    <div class="spidey-subcard p-6"><h4 class="font-hero text-xl text-blue-300 mb-2 flex items-center gap-2"><i class="fas fa-phone text-cyan-400"></i> Call Us</h4><p class="text-slate-300 text-sm mb-4">Prefer to talk? Give us a call!</p><a href="tel:+918102985206" class="spidey-btn-blue inline-flex items-center px-6 py-3 rounded-full text-sm font-bold"><i class="fas fa-phone-alt mr-2"></i> +91 7992316671</a></div>
+                    <div class="spidey-subcard p-6"><h4 class="font-hero text-xl text-white mb-4 flex items-center gap-2"><i class="fas fa-envelope text-red-500"></i> Send Us a Message</h4><form id="contact-form" class="space-y-4"><div><label for="contact-name" class="spidey-field-label">Your Name</label><input type="text" id="contact-name" class="spidey-input" placeholder="Your full name" required></div><div><label for="contact-email" class="spidey-field-label">Your Email</label><input type="email" id="contact-email" class="spidey-input" placeholder="you@example.com" required></div><div><label for="contact-message" class="spidey-field-label">Message</label><textarea id="contact-message" rows="4" class="spidey-input" placeholder="How can we help?" required></textarea></div><button type="submit" class="spidey-btn-primary w-full py-3 flex items-center justify-center"><span id="contact-button-text">Send Message</span><div id="contact-spinner" class="spinner ml-2 hidden"></div></button><p id="contact-form-status" class="text-center mt-3 hidden text-sm"></p></form></div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer class="bg-gray-800 text-white py-8 mt-10">
+    <footer class="spidey-footer text-white py-8 mt-12">
         <div class="container mx-auto px-6 text-center">
-            <div class="flex justify-center space-x-6 mb-6">
-                <a href="https://www.instagram.com/_sumit__1107/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-teal-400 transition-colors duration-300"><i class="fab fa-instagram text-2xl"></i></a>
-                <a href="https://www.linkedin.com/in/sumit-raj-29402828b" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-teal-400 transition-colors duration-300"><i class="fab fa-linkedin-in text-2xl"></i></a>
+            <div class="flex justify-center space-x-6 mb-5">
+                <a href="https://www.instagram.com/_sumit__1107/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-red-400 transition-colors duration-300"><i class="fab fa-instagram text-2xl"></i></a>
+                <a href="https://www.linkedin.com/in/sumit-raj-29402828b" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-cyan-400 transition-colors duration-300"><i class="fab fa-linkedin-in text-2xl"></i></a>
             </div>
-            <p class="text-gray-400">&copy; 2025 E-Cart. All rights reserved.</p>
-            <p class="text-gray-400 text-sm mt-2">Designed by SMP by ELITE CODERS</p>
+            <p class="text-slate-300 font-medium">&copy; 2026 E-Cart &mdash; Spider-Verse 3D Edition. All rights reserved.</p>
+            <p class="text-slate-400 text-sm mt-1">Designed by SMP by ELITE CODERS</p>
         </div>
     </footer>
 
-    <div id="checkout-modal" class="modal fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-content bg-white rounded-lg shadow-2xl p-8 max-w-lg w-full relative transform scale-95 opacity-0">
-            <button id="close-modal-button" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl">
-                <i class="fas fa-times-circle"></i>
-            </button>
-            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Complete Your Order</h2>
-            
+    <div id="checkout-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-content spidey-modal-content p-6 sm:p-8 max-w-lg w-full relative transform scale-95 opacity-0">
+            <button id="close-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-red-400 text-2xl transition-colors"><i class="fas fa-times-circle"></i></button>
+            <h2 class="spidey-section-title text-2xl sm:text-3xl font-bold mb-6 text-center">Complete Your Order</h2>
             <div class="mb-6">
                 <div class="flex justify-between items-center mb-2">
-                    <div id="step-1-dot" class="checkout-step-dot active"><i class="fas fa-wallet"></i></div>
-                    <div class="flex-grow checkout-step-indicator active"></div>
-                    <div id="step-2-dot" class="checkout-step-dot"><i class="fas fa-clipboard-check"></i></div>
+                    <div id="step-1-dot" class="checkout-step-dot active"><i class="fas fa-wallet text-sm"></i></div>
+                    <div class="flex-grow checkout-step-indicator active mx-2 rounded-full"></div>
+                    <div id="step-2-dot" class="checkout-step-dot"><i class="fas fa-clipboard-check text-sm"></i></div>
                 </div>
-                <div class="flex justify-between text-xs sm:text-sm font-semibold text-gray-600 -mx-2">
-                    <p class="text-center w-1/2 text-teal-700">Payment</p>
-                    <p class="text-center w-1/2">Review & Place</p>
-                </div>
+                <div class="flex justify-between text-xs sm:text-sm font-semibold text-slate-300 -mx-2"><p class="text-center w-1/2 text-cyan-300">Payment</p><p class="text-center w-1/2">Review &amp; Place</p></div>
             </div>
-
             <div id="step-1-content">
-                <div class="mb-6 text-center">
-                    <p class="text-lg font-semibold text-gray-700">Order Total: <span id="modal-cart-total" class="text-teal-600">₹0.00</span></p>
+                <div class="mb-6 text-center"><p class="text-lg font-semibold text-slate-200">Order Total: <span id="modal-cart-total" class="text-cyan-400 font-bold">₹0.00</span></p></div>
+                <h3 class="text-lg font-semibold text-white mb-4">Choose Payment Method</h3>
+                <div class="space-y-3">
+                    <button class="payment-option-btn w-full flex items-center p-4 border transition-all duration-200" data-method="cod"><i class="fas fa-handshake text-2xl text-red-400 mr-4"></i><span class="text-base sm:text-lg font-medium">Cash on Delivery (COD)</span></button>
+                    <button class="payment-option-btn w-full flex items-center p-4 border transition-all duration-200" data-method="upi"><i class="fas fa-qrcode text-2xl text-cyan-400 mr-4"></i><span class="text-base sm:text-lg font-medium">UPI Payment</span></button>
+                    <button class="payment-option-btn w-full flex items-center p-4 border transition-all duration-200" data-method="card"><i class="fas fa-credit-card text-2xl text-blue-400 mr-4"></i><span class="text-base sm:text-lg font-medium">Credit/Debit Card</span></button>
                 </div>
-                
-                <h3 class="text-xl font-semibold text-gray-800 mb-4">Choose Payment Method</h3>
-                
-                <div class="space-y-4">
-                    <button class="payment-option-btn w-full flex items-center p-4 border border-gray-300 rounded-lg shadow-sm hover:shadow-md hover:border-teal-500 transition-all duration-200" data-method="cod">
-                        <i class="fas fa-handshake text-2xl text-teal-600 mr-4"></i>
-                        <span class="text-lg font-medium text-gray-800">Cash on Delivery (COD)</span>
-                    </button>
-                    
-                    <button class="payment-option-btn w-full flex items-center p-4 border border-gray-300 rounded-lg shadow-sm hover:shadow-md hover:border-teal-500 transition-all duration-200" data-method="upi">
-                        <i class="fas fa-qrcode text-2xl text-green-600 mr-4"></i>
-                        <span class="text-lg font-medium text-gray-800">UPI Payment</span>
-                    </button>
-                    
-                    <button class="payment-option-btn w-full flex items-center p-4 border border-gray-300 rounded-lg shadow-sm hover:shadow-md hover:border-teal-500 transition-all duration-200" data-method="card">
-                        <i class="fas fa-credit-card text-2xl text-blue-600 mr-4"></i>
-                        <span class="text-lg font-medium text-gray-800">Credit/Debit Card</span>
-                    </button>
-                </div>
-                
-                <button id="next-step-button" class="w-full bg-gray-500 text-white py-3 rounded-md mt-6 hover:bg-gray-600 transition-colors duration-300 font-semibold" disabled>
-                    Next Step
-                </button>
+                <button id="next-step-button" class="w-full bg-gray-500 text-white py-3 rounded-xl mt-6 hover:bg-gray-600 transition-colors duration-300 font-semibold" disabled>Next Step</button>
             </div>
-
             <div id="step-2-content" class="hidden">
-                <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Review Your Order</h3>
-                <div id="review-order-summary" class="max-h-60 overflow-y-auto pr-2 space-y-4 mb-6">
-                    </div>
-                <div class="border-t pt-4 flex justify-between items-center">
-                    <span class="font-bold text-xl text-gray-800">Final Total:</span>
-                    <span id="final-total" class="font-bold text-xl text-teal-600">₹0.00</span>
-                </div>
-                <p id="selected-payment-method-display" class="mt-2 text-sm text-gray-600 text-center"></p>
-
-                <div id="payment-forms-container" class="mt-6 border-t pt-6 max-h-60 overflow-y-auto pr-2">
+                <h3 class="text-xl font-semibold text-white mb-4 text-center">Review Your Order</h3>
+                <div id="review-order-summary" class="max-h-56 overflow-y-auto pr-2 space-y-3 mb-5"></div>
+                <div class="border-t border-white/15 pt-4 flex justify-between items-center"><span class="font-bold text-xl text-slate-200">Final Total:</span><span id="final-total" class="font-bold text-xl text-cyan-400">₹0.00</span></div>
+                <p id="selected-payment-method-display" class="mt-2 text-sm text-slate-300 text-center"></p>
+                <div id="payment-forms-container" class="mt-5 border-t border-white/15 pt-5 max-h-60 overflow-y-auto pr-2">
                     <div id="cod-form" class="payment-form hidden">
-                        <p class="text-gray-700 mb-4 text-center">You will pay <span class="font-bold text-teal-600" id="cod-total-display">₹0.00</span> upon delivery.</p>
-                        <button class="confirm-payment-btn w-full bg-teal-600 text-white py-3 rounded-md hover:bg-teal-700 transition-colors duration-300 flex items-center justify-center" data-method="cod">
-                            <span id="cod-button-text">Confirm COD Order</span>
-                            <div id="cod-spinner" class="spinner ml-2 hidden"></div>
-                        </button>
+                        <p class="text-slate-300 mb-4 text-center">You will pay <span class="font-bold text-cyan-400" id="cod-total-display">₹0.00</span> upon delivery.</p>
+                        <button class="confirm-payment-btn spidey-btn-primary w-full py-3 flex items-center justify-center" data-method="cod"><span id="cod-button-text">Confirm COD Order</span><div id="cod-spinner" class="spinner ml-2 hidden"></div></button>
                     </div>
-
                     <div id="upi-form" class="payment-form hidden">
-                        <div class="mb-4">
-                            <label for="upi-id" class="block text-gray-700 text-sm font-bold mb-2">Enter your UPI ID:</label>
-                            <input type="text" id="upi-id" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" placeholder="e.g., yourname@bankname" required>
-                        </div>
-                        <div class="mb-4 text-center">
-                            <p class="text-gray-700 text-sm mb-2">Or scan this QR code:</p>
-                            <img src="qrcode.jpeg" alt="UPI QR Code" class="mx-auto rounded-md border border-gray-300 p-2 w-36 h-36" >
-                            <p class="text-xs text-gray-500 mt-2">Open your UPI app and scan to pay.</p>
-                        </div>
-                        <button class="confirm-payment-btn w-full bg-teal-600 text-white py-3 rounded-md hover:bg-teal-700 transition-colors duration-300 flex items-center justify-center" data-method="upi">
-                            <span id="upi-button-text">Pay <span id="upi-total-display">₹0.00</span> with UPI</span>
-                            <div id="upi-spinner" class="spinner ml-2 hidden"></div>
-                        </button>
+                        <div class="mb-4"><label for="upi-id" class="spidey-field-label">Enter your UPI ID</label><input type="text" id="upi-id" class="spidey-input" placeholder="e.g., yourname@bankname" required></div>
+                        <div class="mb-4 text-center"><p class="text-slate-300 text-sm mb-2">Or scan this QR code:</p><img src="qrcode.jpeg" alt="UPI QR Code" class="mx-auto rounded-lg bg-white p-2 w-36 h-36 shadow-lg"><p class="text-xs text-slate-400 mt-2">Open your UPI app and scan to pay.</p></div>
+                        <button class="confirm-payment-btn spidey-btn-primary w-full py-3 flex items-center justify-center" data-method="upi"><span id="upi-button-text">Pay <span id="upi-total-display">₹0.00</span> with UPI</span><div id="upi-spinner" class="spinner ml-2 hidden"></div></button>
                     </div>
-
                     <div id="card-form" class="payment-form hidden">
-                        <div class="mb-4">
-                            <label for="card-number" class="block text-gray-700 text-sm font-bold mb-2">Card Number:</label>
-                            <input type="text" id="card-number" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" placeholder="XXXX XXXX XXXX XXXX" inputmode="numeric" pattern="[0-9]*" maxlength="19" required>
+                        <div class="mb-3"><label for="card-number" class="spidey-field-label">Card Number</label><input type="text" id="card-number" class="spidey-input" placeholder="XXXX XXXX XXXX XXXX" inputmode="numeric" pattern="[0-9]*" maxlength="19" required></div>
+                        <div class="mb-3"><label for="card-holder-name" class="spidey-field-label">Card Holder Name</label><input type="text" id="card-holder-name" class="spidey-input" placeholder="FULL NAME" required></div>
+                        <div class="flex flex-wrap -mx-2 mb-3">
+                            <div class="w-1/2 px-2"><label for="expiry-month" class="spidey-field-label">Expiry Month</label><select id="expiry-month" class="spidey-input" required><option value="">MM</option><option value="01">01 - January</option><option value="02">02 - February</option><option value="03">03 - March</option><option value="04">04 - April</option><option value="05">05 - May</option><option value="06">06 - June</option><option value="07">07 - July</option><option value="08">08 - August</option><option value="09">09 - September</option><option value="10">10 - October</option><option value="11">11 - November</option><option value="12">12 - December</option></select></div>
+                            <div class="w-1/2 px-2"><label for="expiry-year" class="spidey-field-label">Expiry Year</label><select id="expiry-year" class="spidey-input" required><option value="">YYYY</option></select></div>
                         </div>
-                        <div class="mb-4">
-                            <label for="card-holder-name" class="block text-gray-700 text-sm font-bold mb-2">Card Holder Name:</label>
-                            <input type="text" id="card-holder-name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" placeholder="FULL NAME" required>
-                        </div>
-                        <div class="flex flex-wrap -mx-2 mb-4">
-                            <div class="w-1/2 px-2">
-                                <label for="expiry-month" class="block text-gray-700 text-sm font-bold mb-2">Expiry Month:</label>
-                                <select id="expiry-month" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required>
-                                    <option value="">MM</option>
-                                    <option value="01">01 - January</option>
-                                    <option value="02">02 - February</option>
-                                    <option value="03">03 - March</option>
-                                    <option value="04">04 - April</option>
-                                    <option value="05">05 - May</option>
-                                    <option value="06">06 - June</option>
-                                    <option value="07">07 - July</option>
-                                    <option value="08">08 - August</option>
-                                    <option value="09">09 - September</option>
-                                    <option value="10">10 - October</option>
-                                    <option value="11">11 - November</option>
-                                    <option value="12">12 - December</option>
-                                </select>
-                            </div>
-                            <div class="w-1/2 px-2">
-                                <label for="expiry-year" class="block text-gray-700 text-sm font-bold mb-2">Expiry Year:</label>
-                                <select id="expiry-year" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" required>
-                                    <option value="">YYYY</option>
-                                    </select>
-                            </div>
-                        </div>
-                        <div class="mb-4">
-                            <label for="cvv" class="block text-gray-700 text-sm font-bold mb-2">CVV:</label>
-                            <input type="text" id="cvv" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-teal-500" placeholder="XXX" inputmode="numeric" pattern="[0-9]*" maxlength="4" required>
-                        </div>
-                        <button class="confirm-payment-btn w-full bg-teal-600 text-white py-3 rounded-md hover:bg-teal-700 transition-colors duration-300 flex items-center justify-center" data-method="card">
-                            <span id="card-button-text">Pay <span id="card-total-display">₹0.00</span> with Card</span>
-                            <div id="card-spinner" class="spinner ml-2 hidden"></div>
-                        </button>
+                        <div class="mb-4"><label for="cvv" class="spidey-field-label">CVV</label><input type="text" id="cvv" class="spidey-input" placeholder="XXX" inputmode="numeric" pattern="[0-9]*" maxlength="4" required></div>
+                        <button class="confirm-payment-btn spidey-btn-primary w-full py-3 flex items-center justify-center" data-method="card"><span id="card-button-text">Pay <span id="card-total-display">₹0.00</span> with Card</span><div id="card-spinner" class="spinner ml-2 hidden"></div></button>
                     </div>
                 </div>
-                <p id="payment-error-message" class="text-center text-red-500 mt-4 hidden"></p>
-                <div class="flex justify-between mt-6">
-                    <button id="back-to-step-1" class="bg-gray-300 text-gray-800 py-2 px-4 rounded-md hover:bg-gray-400 transition-colors duration-300">
-                        <i class="fas fa-arrow-left mr-2"></i> Back
-                    </button>
-                </div>
+                <p id="payment-error-message" class="text-center text-red-500 mt-4 hidden text-sm"></p>
+                <div class="flex justify-between mt-5"><button id="back-to-step-1" class="bg-white/10 hover:bg-white/20 text-white py-2 px-4 rounded-xl transition-colors duration-300 border border-white/15"><i class="fas fa-arrow-left mr-2"></i> Back</button></div>
             </div>
         </div>
     </div>
 
-    <div id="product-detail-modal" class="modal fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-content bg-white rounded-lg shadow-2xl p-8 max-w-2xl w-full relative transform scale-95 opacity-0">
-            <button id="close-product-modal-button" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl">
-                <i class="fas fa-times-circle"></i>
-            </button>
+    <div id="product-detail-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-content spidey-modal-content p-6 sm:p-8 max-w-2xl w-full relative transform scale-95 opacity-0">
+            <button id="close-product-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-red-400 text-2xl transition-colors"><i class="fas fa-times-circle"></i></button>
             <div class="flex flex-col md:flex-row gap-6 items-start">
                 <div class="md:w-1/2 flex flex-col items-center">
-                    <img id="product-modal-image" src="" alt="Product Image" class="w-full h-auto max-h-80 object-contain rounded-md shadow-lg mb-4">
-                    <div id="product-thumbnails-container" class="flex flex-wrap justify-center gap-2">
-                        </div>
+                    <img id="product-modal-image" src="" alt="Product Image" class="w-full h-auto max-h-80 object-contain rounded-xl shadow-lg mb-4 border border-white/10 bg-black/30">
+                    <div id="product-thumbnails-container" class="flex flex-wrap justify-center gap-2"></div>
                 </div>
                 <div class="md:w-1/2 text-center md:text-left">
-                    <h2 id="product-modal-name" class="text-3xl font-bold text-gray-900 mb-2"></h2>
-                    <div class="flex items-center justify-center md:justify-start mb-3">
-                        <div id="product-modal-stars" class="text-yellow-400 text-xl mr-2">
-                            </div>
-                        <span id="product-modal-reviews-count" class="text-gray-600 text-sm"></span>
-                    </div>
-                    <p id="product-modal-description" class="text-gray-700 mb-4"></p>
-                    <div class="flex items-baseline justify-center md:justify-start mb-4">
-                        <span id="product-modal-price" class="text-3xl font-bold text-teal-600 mr-2"></span>
-                        <span id="product-modal-original-price" class="text-gray-500 line-through text-lg mr-2"></span>
-                        <span id="product-modal-discount" class="text-red-600 font-bold text-sm"></span>
-                    </div>
+                    <h2 id="product-modal-name" class="font-display text-2xl sm:text-3xl font-bold text-white mb-2"></h2>
+                    <div class="flex items-center justify-center md:justify-start mb-3"><div id="product-modal-stars" class="text-amber-400 text-lg mr-2"></div><span id="product-modal-reviews-count" class="text-slate-400 text-sm"></span></div>
+                    <p id="product-modal-description" class="text-slate-300 mb-4 text-sm sm:text-base"></p>
+                    <div class="flex items-baseline justify-center md:justify-start mb-4 gap-2"><span id="product-modal-price" class="text-3xl font-bold text-cyan-400"></span><span id="product-modal-original-price" class="text-slate-400 line-through text-lg"></span><span id="product-modal-discount" class="text-red-400 font-bold text-sm"></span></div>
                     <div class="flex items-center justify-center md:justify-start space-x-3 mb-6">
-                        <label for="product-modal-qty-select" class="text-gray-700 text-lg font-medium">Quantity:</label>
-                        <select id="product-modal-qty-select" class="border border-gray-300 rounded-md p-2 text-md focus:outline-none focus:ring-2 focus:ring-teal-500">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                        </select>
+                        <label for="product-modal-qty-select" class="text-slate-200 text-base font-medium">Quantity:</label>
+                        <select id="product-modal-qty-select" class="spidey-input w-20 p-2 text-sm"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
                     </div>
-                    <button id="product-modal-add-to-cart-btn" class="add-to-cart-btn w-full bg-teal-600 text-white py-3 rounded-md hover:bg-teal-700 transition-colors duration-300 flex items-center justify-center text-lg font-semibold">
-                        <i class="fas fa-cart-plus mr-3"></i> Add to Cart
-                    </button>
+                    <button id="product-modal-add-to-cart-btn" class="add-to-cart-btn spidey-btn-primary w-full py-3.5 flex items-center justify-center text-base"><i class="fas fa-cart-plus mr-3"></i> Add to Cart</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="custom-message-modal" class="modal fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-content bg-white rounded-lg shadow-2xl p-8 max-w-sm w-full relative transform scale-95 opacity-0 text-center">
-            <h3 id="message-modal-title" class="text-2xl font-bold text-gray-800 mb-4"></h3>
-            <p id="message-modal-content" class="text-gray-700 mb-6"></p>
-            <button id="message-modal-close-btn" class="bg-teal-600 text-white px-6 py-2 rounded-md hover:bg-teal-700 transition-colors duration-300 font-semibold">
-                OK
-            </button>
+    <div id="custom-message-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-content spidey-modal-content p-7 max-w-sm w-full relative transform scale-95 opacity-0 text-center">
+            <h3 id="message-modal-title" class="font-hero text-2xl text-white mb-3"></h3>
+            <p id="message-modal-content" class="text-slate-300 mb-6 text-sm sm:text-base"></p>
+            <button id="message-modal-close-btn" class="spidey-btn-primary px-8 py-2.5">OK</button>
         </div>
     </div>
 
-    <button id="floating-chat-button" class="floating-chat-btn bg-teal-600 text-white p-4 rounded-full shadow-lg">
-        <i class="fas fa-comments text-2xl"></i>
-    </button>
-
+    <button id="floating-chat-button" class="floating-chat-btn text-white p-4 rounded-full shadow-lg hidden" title="Spider-Sense Live Support"><i class="fas fa-comments text-2xl"></i></button>
 
     <script>
         // Ensure all DOM-related operations run after the document is fully loaded
@@ -763,11 +411,26 @@
                     forgotPasswordForm.classList.remove('hidden');
                     backToLoginBtn.classList.remove('hidden');
                 }
+                window.SpiderVerseFX?.onAuthModeSwitch(formToShow);
             }
 
             toggleRegisterBtn.addEventListener('click', () => showAuthForm('register'));
             toggleForgotPasswordBtn.addEventListener('click', () => showAuthForm('forgot'));
             backToLoginBtn.addEventListener('click', () => showAuthForm('login'));
+            document.querySelectorAll('.auth-tab-btn').forEach(btn => btn.addEventListener('click', () => showAuthForm(btn.dataset.authTab)));
+            const demoLoginBtn = document.getElementById('demo-login-btn');
+            if (demoLoginBtn) {
+                demoLoginBtn.addEventListener('click', () => {
+                    if (!users['PeterParker']) {
+                        users['PeterParker'] = { password: 'Spidey@123', email: 'peter@spiderverse.com' };
+                        localStorage.setItem('ecartUsers', JSON.stringify(users));
+                    }
+                    showAuthForm('login');
+                    loginUsernameInput.value = 'PeterParker';
+                    loginPasswordInput.value = 'Spidey@123';
+                    loginForm.requestSubmit();
+                });
+            }
             userProfileButton.addEventListener('click', (event) => {
                 event.preventDefault();
                 if (currentUser) {
@@ -807,11 +470,14 @@
                         loginSpinner.classList.add('hidden');
                         loginButtonText.classList.remove('hidden');
                         setTimeout(() => {
-                            showDashboardHome(); // Redirect to main shopping page
-                            updateAuthUI();
-                        }, 500);
+                            window.SpiderVerseFX?.triggerLoginWarp(() => {
+                                showDashboardHome();
+                                updateAuthUI();
+                            });
+                        }, 300);
                     } else {
                         loginStatus.textContent = 'Invalid username or password.';
+                        window.SpiderVerseFX?.shakeAuthCard();
                         loginStatus.className = 'text-center mt-3 text-sm text-red-600';
                         if (!users[username]) {
                             loginUsernameInput.classList.add('border-red-500', 'focus:border-red-500');
@@ -841,6 +507,7 @@
                 setTimeout(() => {
                     if (password !== confirmPassword) {
                         registerStatus.textContent = 'Passwords do not match.';
+                        window.SpiderVerseFX?.shakeAuthCard();
                         registerStatus.className = 'text-center mt-3 text-sm text-red-600';
                         registerPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
                         registerConfirmPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
@@ -850,6 +517,7 @@
                     }
                     if (users[username]) {
                         registerStatus.textContent = 'Username already exists.';
+                        window.SpiderVerseFX?.shakeAuthCard();
                         registerStatus.className = 'text-center mt-3 text-sm text-red-600';
                         registerUsernameInput.classList.add('border-red-500', 'focus:border-red-500');
                         registerSpinner.classList.add('hidden');
@@ -858,6 +526,7 @@
                     }
                     if (Object.values(users).some(user => user.email === email)) {
                         registerStatus.textContent = 'Email already registered.';
+                        window.SpiderVerseFX?.shakeAuthCard();
                         registerStatus.className = 'text-center mt-3 text-sm text-red-600';
                         registerEmailInput.classList.add('border-red-500', 'focus:border-red-500');
                         registerSpinner.classList.add('hidden');
@@ -868,6 +537,7 @@
                     users[username] = { password, email };
                     localStorage.setItem('ecartUsers', JSON.stringify(users));
                     registerStatus.textContent = 'Registration successful! Please login.';
+                        window.SpiderVerseFX?.burstConfetti('login');
                     registerStatus.className = 'text-center mt-3 text-sm text-green-600';
                     registerForm.reset();
                     registerSpinner.classList.add('hidden');
@@ -894,6 +564,7 @@
                         forgotPasswordForm.reset();
                     } else {
                         forgotStatus.textContent = 'No account found with that email.';
+                        window.SpiderVerseFX?.shakeAuthCard();
                         forgotStatus.className = 'text-center mt-3 text-sm text-red-600';
                         forgotEmailInput.classList.add('border-red-500', 'focus:border-red-500');
                     }
@@ -1108,17 +779,17 @@
                     checkoutButton.classList.remove('opacity-50', 'cursor-not-allowed');
                     cart.forEach(item => {
                         const itemElement = document.createElement('div');
-                        itemElement.classList.add('flex', 'items-center', 'justify-between', 'py-2', 'border-b', 'border-gray-100');
+                        itemElement.classList.add('flex', 'items-center', 'justify-between', 'py-2', 'border-b', 'border-white/10');
                         itemElement.innerHTML = `
                             <div class="flex items-center">
                                 <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded-md mr-3">
                                 <div>
-                                    <p class="font-medium text-gray-800">${item.name}</p>
-                                    <p class="text-sm text-gray-500">Qty: ${item.quantity}</p>
+                                    <p class="font-medium text-slate-100 text-sm">${item.name}</p>
+                                    <p class="text-xs text-slate-400">Qty: ${item.quantity}</p>
                                 </div>
                             </div>
                             <div class="flex items-center space-x-2">
-                                <span class="font-semibold text-teal-600">₹${(item.price * item.quantity).toFixed(2)}</span>
+                                <span class="font-semibold text-cyan-400 text-sm">₹${(item.price * item.quantity).toFixed(2)}</span>
                                 <button class="remove-from-cart-btn text-red-500 hover:text-red-700 text-lg" data-id="${item.id}">
                                     <i class="fas fa-times-circle"></i>
                                 </button>
@@ -1186,6 +857,7 @@
                     console.log(`${selectedQuantity} of ${productName} added to cart. Current cart:`, cart);
                     
                     // Add bounce effect to cart icon
+                    window.SpiderVerseFX?.burstConfetti('cart');
                     cartButton.classList.add('add-to-cart-success');
                     setTimeout(() => {
                         cartButton.classList.remove('add-to-cart-success');
@@ -1236,7 +908,7 @@
                     step2Dot.classList.remove('active');
                     nextStepButton.disabled = true;
                     nextStepButton.classList.add('bg-gray-500', 'hover:bg-gray-600');
-                    nextStepButton.classList.remove('bg-teal-600', 'hover:bg-teal-700');
+                    nextStepButton.classList.remove('spidey-btn-primary');
                     
                     hideAllPaymentForms(); // Hide forms when modal first opens
                     paymentErrorMessage.classList.add('hidden'); // Clear any previous errors
@@ -1288,7 +960,7 @@
                     console.log(`Payment option selected: ${selectedPaymentMethod}`); // Debugging
                     nextStepButton.disabled = false;
                     nextStepButton.classList.remove('bg-gray-500', 'hover:bg-gray-600');
-                    nextStepButton.classList.add('bg-teal-600', 'hover:bg-teal-700');
+                    nextStepButton.classList.add('spidey-btn-primary');
                 });
             });
 
@@ -1429,6 +1101,7 @@
                         updateCartDisplay(); // Update display to reflect empty cart
                         displayOrders(); // Re-render orders list
                         ordersSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); // Scroll to orders
+                        window.SpiderVerseFX?.burstConfetti('order');
                         showCustomMessage("Order Placed!", "Your order has been placed successfully!");
                         console.log("Order placed and cart cleared."); // Debugging
                     }, 1500); // Simulate network delay
@@ -1500,24 +1173,24 @@
                     noOrdersYetMessage.classList.add('hidden');
                     userOrders.forEach(order => {
                         const orderCard = document.createElement('div');
-                        orderCard.classList.add('bg-white', 'rounded-xl', 'shadow-lg', 'p-6', 'border', 'border-gray-200');
+                        orderCard.classList.add('spidey-subcard', 'p-6');
                         orderCard.innerHTML = `
                             <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 pb-4 border-b">
                                 <div>
-                                    <p class="text-xl font-bold text-gray-800">Order ID: <span class="text-teal-600">#${order.id}</span></p>
-                                    <p class="text-md text-gray-600 mt-1">Tracking Number: <span class="font-medium">${order.trackingNumber}</span></p>
+                                    <p class="text-xl font-bold text-white">Order ID: <span class="text-cyan-400">#${order.id}</span></p>
+                                    <p class="text-sm text-slate-300 mt-1">Tracking Number: <span class="font-medium">${order.trackingNumber}</span></p>
                                 </div>
                                 <div class="mt-3 md:mt-0 md:text-right">
-                                    <p class="text-lg font-semibold text-gray-700">Total: <span class="text-teal-600">₹${order.total.toFixed(2)}</span></p>
-                                    <p class="text-md text-gray-600">Status: <span class="font-bold text-teal-700">${order.status}</span></p>
+                                    <p class="text-lg font-semibold text-slate-200">Total: <span class="text-cyan-400">₹${order.total.toFixed(2)}</span></p>
+                                    <p class="text-sm text-slate-300">Status: <span class="font-bold text-red-400">${order.status}</span></p>
                                 </div>
                             </div>
 
                             <div class="mb-4">
-                                <p class="text-md font-semibold text-gray-700">Estimated Delivery: <span class="text-teal-600 font-normal">${order.estimatedDelivery}</span></p>
+                                <p class="text-sm font-semibold text-slate-300">Estimated Delivery: <span class="text-cyan-300 font-normal">${order.estimatedDelivery}</span></p>
                             </div>
 
-                            <h4 class="text-lg font-semibold text-gray-800 mb-4">Order Progress:</h4>
+                            <h4 class="text-lg font-semibold text-white mb-4">Order Progress:</h4>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left max-w-xl mx-auto">
                                 <div class="tracking-step flex flex-col items-center ${order.status === 'Processing' ? 'active' : (order.dates.shipped || order.dates.delivered ? 'completed' : '')}" data-status="Processing">
                                     <div class="rounded-full h-12 w-12 flex items-center justify-center text-2xl mb-2">
@@ -1543,14 +1216,14 @@
                             </div>
 
                             ${order.status !== 'Delivered' ? `
-                                <button class="simulate-status-update-btn bg-blue-600 text-white px-6 py-2 rounded-full mt-6 hover:bg-blue-700 transition-colors duration-300 flex items-center justify-center">
+                                <button class="simulate-status-update-btn spidey-btn-blue px-6 py-2.5 rounded-full mt-6 transition-colors duration-300 flex items-center justify-center">
                                     Simulate Status Update <i class="fas fa-sync-alt ml-2"></i>
                                 </button>
                             ` : ''}
 
                             <div class="mt-6 border-t pt-4">
-                                <h4 class="text-lg font-semibold text-gray-800 mb-2">Items:</h4>
-                                <ul class="list-disc list-inside text-gray-700">
+                                <h4 class="text-base font-semibold text-white mb-2">Items:</h4>
+                                <ul class="list-disc list-inside text-slate-300 text-sm">
                                     ${order.items.map(item => `<li>${item.name} (Qty: ${item.quantity}) - ₹${(item.price * item.quantity).toFixed(2)}</li>`).join('')}
                                 </ul>
                             </div>
@@ -1763,8 +1436,8 @@
                         }
 
                         discountHtml = `
-                            <span class="text-gray-500 line-through text-lg mr-2">₹${originalPrice.toFixed(2)}</span>
-                            <span class="text-red-600 font-bold text-sm ml-2">(${discountPercentage}% OFF)</span>
+                            <span class="text-slate-400 line-through text-sm whitespace-nowrap">₹${originalPrice.toFixed(2)}</span>
+                            <span class="text-red-400 font-bold text-xs whitespace-nowrap">(${discountPercentage}% OFF)</span>
                         `;
                     }
 
@@ -1784,20 +1457,20 @@
 
 
                     const productCard = `
-                        <div class="product-card bg-white rounded-xl shadow-lg p-6 flex flex-col items-center transform hover:scale-105 transition-transform duration-300 cursor-pointer"
+                        <div class="product-card p-5 flex flex-col items-center justify-between cursor-pointer group"
                              data-product='${productDataAttr}'>
-                            <img src="${imageUrl}" onerror="this.onerror=null;this.src='https://placehold.co/300x200/F44336/ffffff?text=Product';" alt="${item.name}"
+                            <img src="${imageUrl}" onerror="this.onerror=null;this.src='https://placehold.co/300x200/b80f24/ffffff?text=E-Cart';" alt="${item.name}"
                                  class="w-full h-48 object-cover rounded-md mb-4 transform group-hover:scale-110 transition-transform duration-300">
                             <h3 class="text-xl font-semibold text-gray-900 mb-2 text-center">${item.name}</h3>
                             <p class="text-gray-600 text-center mb-4">${item.description}</p>
                             <div class="flex flex-col items-center justify-center w-full space-y-2">
                                 <div class="flex items-baseline justify-center">
-                                    <span class="text-2xl font-bold text-teal-600 mr-2">₹${dealPrice.toFixed(2)}</span>
+                                    <span class="product-price-tag text-2xl font-bold mr-2">₹${dealPrice.toFixed(2)}</span>
                                     ${discountHtml}
                                 </div>
                                 <div class="flex items-center space-x-2">
-                                    <label for="qty-${productId}" class="text-gray-700 text-sm">Qty:</label>
-                                    <select id="qty-${productId}" class="product-qty-select border border-gray-300 rounded-md p-1 text-sm">
+                                    <label for="qty-${productId}" class="text-slate-300 text-xs uppercase font-semibold">Qty:</label>
+                                    <select id="qty-${productId}" class="product-qty-select text-sm">
                                         <option value="1">1</option>
                                         <option value="2">2</option>
                                         <option value="3">3</option>
@@ -1805,7 +1478,7 @@
                                         <option value="5">5</option>
                                     </select>
                                 </div>
-                                <button class="add-to-cart-btn bg-teal-600 text-white px-5 py-2 rounded-full hover:bg-teal-700 transition-colors duration-300 flex items-center justify-center"
+                                <button class="add-to-cart-btn spidey-btn-primary w-full py-2.5 px-4 flex items-center justify-center text-xs sm:text-sm"
                                         data-id="${productId}" data-name="${item.name}" data-price="${dealPrice.toFixed(2)}" data-image="${imageUrl}">
                                     <i class="fas fa-cart-plus mr-2 text-lg"></i> Add to Cart
                                 </button>
@@ -1814,6 +1487,8 @@
                     `;
                     containerElement.insertAdjacentHTML('beforeend', productCard);
                 });
+                window.SpiderVerseFX?.initTilts();
+                window.SpiderVerseFX?.animateProducts(containerElement);
             }
 
             // Function to show the login/registration page
@@ -1827,6 +1502,7 @@
                 floatingChatButton.classList.add('hidden');
                 authSection.classList.remove('hidden'); // Ensure auth section is visible
                 showAuthForm('login'); // Always start with login form
+                window.SpiderVerseFX?.setView('auth');
             }
 
             // Function to show the default homepage view (Hero + Categories)
@@ -1845,6 +1521,8 @@
                 ordersSection.classList.add('hidden');
                 customerSupportSection.classList.add('hidden');
                 floatingChatButton.classList.remove('hidden');
+                window.SpiderVerseFX?.setView('home');
+                window.SpiderVerseFX?.animateSectionIn(heroSection);
                 window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top
             }
 
@@ -1874,6 +1552,8 @@
                 const mixedProductsSection = document.getElementById('mixed-products-section');
                 mixedProductsSection.classList.remove('hidden');
                 renderProducts(featuredProductsForHome, mixedProductsContainer);
+                window.SpiderVerseFX?.setView('dashboard');
+                window.SpiderVerseFX?.animateSectionIn(heroSection);
                 window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top for a fresh view
             }
 
@@ -1912,6 +1592,7 @@
                 if (targetSection && targetContainer) {
                     targetSection.classList.remove('hidden');
                     renderProducts(allProducts[category], targetContainer); // Use allProducts for specific categories
+                    window.SpiderVerseFX?.setView('category');
                     targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             }
@@ -1933,6 +1614,8 @@
                 ordersSection.classList.remove('hidden');
                 floatingChatButton.classList.remove('hidden');
                 displayOrders();
+                window.SpiderVerseFX?.setView('orders');
+                window.SpiderVerseFX?.animateSectionIn(ordersSection);
                 ordersSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
 
@@ -1952,6 +1635,8 @@
                 ordersSection.classList.add('hidden');
                 customerSupportSection.classList.remove('hidden'); // Removed 'hidden' here to show the section
                 floatingChatButton.classList.remove('hidden');
+                window.SpiderVerseFX?.setView('support');
+                window.SpiderVerseFX?.animateSectionIn(customerSupportSection);
                 window.scrollTo({ top: 0, behavior: 'smooth', block: 'start' });
             }
 
@@ -1992,7 +1677,7 @@
                     const thumbnail = document.createElement('img');
                     thumbnail.src = imgSrc;
                     thumbnail.alt = product.name;
-                    thumbnail.classList.add('w-16', 'h-16', 'object-cover', 'rounded-md', 'shadow-sm', 'cursor-pointer', 'border-2', 'border-transparent', 'hover:border-teal-500', 'transition-all', 'duration-200');
+                    thumbnail.classList.add('w-16', 'h-16', 'object-cover', 'rounded-md', 'shadow-sm', 'cursor-pointer', 'border-2', 'border-transparent', 'hover:border-cyan-400', 'transition-all', 'duration-200');
                     thumbnail.addEventListener('click', () => {
                         productModalImage.src = imgSrc; // Change main image on thumbnail click
                     });
@@ -2162,10 +1847,10 @@
                 messageDiv.classList.add('mb-2', 'flex');
                 if (isUser) {
                     messageDiv.classList.add('justify-end');
-                    messageDiv.innerHTML = `<p class="bg-blue-100 text-blue-800 p-2 rounded-lg max-w-[80%]">${message}</p>`;
+                    messageDiv.innerHTML = `<p class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-3 py-2 rounded-2xl rounded-br-sm max-w-[82%] text-sm shadow-md">${message}</p>`;
                 } else {
                     messageDiv.classList.add('justify-start');
-                    messageDiv.innerHTML = `<p class="bg-gray-100 text-gray-800 p-2 rounded-lg max-w-[80%]">Agent: ${message}</p>`;
+                    messageDiv.innerHTML = `<p class="bg-slate-800/90 border border-red-500/40 text-slate-100 px-3 py-2 rounded-2xl rounded-bl-sm max-w-[82%] text-sm shadow-md"><span class="text-red-400 font-bold">Agent:</span> ${message}</p>`;
                 }
                 chatMessagesContainer.appendChild(messageDiv);
                 chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight; // Scroll to bottom
@@ -2223,8 +1908,8 @@
                     <div class="chat-messages-container flex-grow overflow-y-auto pr-2" style="height: calc(100% - 60px);">
                         </div>
                     <div class="mt-2 flex border-t pt-2">
-                        <input type="text" placeholder="Type your message..." class="flex-grow border border-gray-300 rounded-md p-2 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500" id="chat-input">
-                        <button class="ml-2 bg-teal-600 text-white px-4 py-2 rounded-md hover:bg-teal-700 transition-colors duration-300" id="send-chat-msg-btn">Send</button>
+                        <input type="text" placeholder="Type your message..." class="spidey-input flex-grow p-2 text-sm" id="chat-input">
+                        <button class="spidey-btn-primary px-4 py-2 text-sm" id="send-chat-msg-btn">Send</button>
                     </div>
                 `;
                 // Re-assign DOM elements after innerHTML update
