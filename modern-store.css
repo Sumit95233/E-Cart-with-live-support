@@ -740,3 +740,6 @@ body.has-toast #scroll-top-btn { opacity: 0; pointer-events: none; }
 #chat-window .chat-messages-container p { color: var(--ink) !important; background: var(--surface) !important; border: 1px solid var(--line); }
 #chat-window .chat-messages-container .justify-end p { color: #fff !important; background: var(--primary) !important; border-color: var(--primary); }
 #cart-dropdown .bg-slate-100.text-white { color: var(--ink) !important; }
+
+.download-invoice-btn { color: var(--ink) !important; background: var(--surface) !important; border-color: var(--line-strong) !important; }
+.download-invoice-btn:hover { background: var(--surface-alt) !important; }
