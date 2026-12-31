@@ -1266,6 +1266,8 @@ body.is-auth-mode .auth-moodboard { display: none !important; }
   transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
   filter: saturate(0.95) contrast(1.03);
 }
+.campaign-slide[data-slide="2"] { object-position: center 4%; }
+.campaign-slide[data-slide="0"] { object-position: center 10%; }
 .campaign-slide.is-active {
   opacity: 1;
   transform: scale(1);
