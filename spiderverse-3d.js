@@ -60,6 +60,53 @@ function createGlowSpriteTexture(hex) {
     return new THREE.CanvasTexture(c);
 }
 
+
+let portalUniforms = null;
+function buildGLSLPortal() {
+    portalUniforms = {
+        uTime: { value: 0 },
+        uColorA: { value: new THREE.Color(0xff1e38) },
+        uColorB: { value: new THREE.Color(0x1a6dff) },
+        uColorC: { value: new THREE.Color(0x00e1ff) }
+    };
+    const mat = new THREE.ShaderMaterial({
+        uniforms: portalUniforms,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        vertexShader: `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `,
+        fragmentShader: `
+            uniform float uTime;
+            uniform vec3 uColorA;
+            uniform vec3 uColorB;
+            uniform vec3 uColorC;
+            varying vec2 vUv;
+            void main() {
+                vec2 p = vUv * 2.0 - 1.0;
+                float r = length(p);
+                float a = atan(p.y, p.x);
+                float swirl = sin(a * 7.0 - uTime * 2.1 + r * 11.0) * 0.5 + 0.5;
+                float pulse = sin(r * 16.0 - uTime * 3.0) * 0.5 + 0.5;
+                float ring = smoothstep(0.96, 0.72, r) * smoothstep(0.28, 0.62, r);
+                vec3 col = mix(uColorA, uColorB, swirl);
+                col = mix(col, uColorC, pulse * 0.65);
+                float alpha = ring * (0.28 + 0.24 * swirl) * smoothstep(1.0, 0.85, r);
+                gl_FragColor = vec4(col, alpha);
+            }
+        `
+    });
+    const disc = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 7.2), mat);
+    disc.position.set(0, 0, -1.2);
+    return disc;
+}
+
 function buildSpiderEmblem() {
     const group = new THREE.Group();
 
@@ -167,7 +214,8 @@ function buildSpiderEmblem() {
     arcB.material = new THREE.MeshBasicMaterial({ color: 0x00e1ff, transparent: true, opacity: 0.55 });
 
     group.userData = { ring1, ring2, ring3, arcA, arcB };
-    group.add(ring1, ring2, ring3, arcA, arcB);
+    const glslPortal = buildGLSLPortal();
+    group.add(glslPortal, ring1, ring2, ring3, arcA, arcB);
 
     return group;
 }
@@ -441,6 +489,12 @@ function animateThree() {
 
     const motionScale = fxEnabled ? 1 : 0.25;
 
+    if (portalUniforms) { portalUniforms.uTime.value = t * (fxEnabled ? 1 : 0.25); }
+    const scrollRatio = Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+    if (window._spideyLights?.key) {
+        window._spideyLights.key.position.x = -3.8 + mouse.smoothX * 4.5;
+        window._spideyLights.key.position.y = 2.6 - mouse.smoothY * 3.0;
+    }
     if (emblemGroup) {
         const { ring1, ring2, ring3, arcA, arcB } = emblemGroup.userData;
         emblemGroup.rotation.y = Math.sin(t * 0.65) * 0.28 + mouse.smoothX * 0.42 * motionScale;
@@ -481,7 +535,8 @@ function animateThree() {
 
     camera.position.x += ((targetCam.x + mouse.smoothX * 0.85 * motionScale) - camera.position.x) * 0.05;
     camera.position.y += ((targetCam.y - mouse.smoothY * 0.45 * motionScale) - camera.position.y) * 0.05;
-    camera.position.z += (targetCam.z - camera.position.z) * 0.05;
+    const scrollZoom = currentView === 'auth' ? 0 : scrollRatio * 2.2;
+    camera.position.z += ((targetCam.z - scrollZoom) - camera.position.z) * 0.05;
     camera.lookAt(targetCam.lookX, targetCam.lookY, 0);
 
     renderer.render(scene, camera);
@@ -839,6 +894,11 @@ window.SpiderVerseFX = {
             emblemGroup.userData.ring1?.material?.color?.setHex(p.r1);
             emblemGroup.userData.ring2?.material?.color?.setHex(p.r2);
             emblemGroup.userData.ring3?.material?.color?.setHex(p.r3);
+        }
+        if (portalUniforms) {
+            portalUniforms.uColorA.value.setHex(p.r1);
+            portalUniforms.uColorB.value.setHex(p.r3);
+            portalUniforms.uColorC.value.setHex(p.r2);
         }
     }
 };
