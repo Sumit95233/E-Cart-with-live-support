@@ -735,3 +735,8 @@ body.has-toast #scroll-top-btn { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Dynamic inline-chat & modal light-surface safeguards */
+#chat-window .chat-messages-container p { color: var(--ink) !important; background: var(--surface) !important; border: 1px solid var(--line); }
+#chat-window .chat-messages-container .justify-end p { color: #fff !important; background: var(--primary) !important; border-color: var(--primary); }
+#cart-dropdown .bg-slate-100.text-white { color: var(--ink) !important; }

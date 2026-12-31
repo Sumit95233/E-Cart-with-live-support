@@ -3,7 +3,7 @@
    Smart order lookup, promo info, FAQs & optional BYO Gemini
    ========================================================= */
 (function () {
-  const HISTORY_KEY = 'ecartSupportHistory';
+  const HISTORY_KEY = 'ecartSupportHistoryV2';
   const API_KEY = 'ecartGeminiApiKey';
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -112,7 +112,7 @@
 
     let history = [];
     try { history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch {}
-    if (!history.length) {
+        if (!history.length) {
       history.push({ role: 'agent', text: "Hi! I'm E-Cart Support. Ask me to track an order, grab promo codes (SAVE20), or check returns & delivery." });
     }
 

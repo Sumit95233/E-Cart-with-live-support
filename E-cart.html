@@ -164,7 +164,7 @@
         </section>
         <section id="product-listing-section" class="hidden">
             <div class="ec-toolbar mt-6">
-                <div class="ec-input-wrap flex-grow min-w-[200px]"><i class="fas fa-magnifying-glass ec-input-icon"></i><input type="text" id="catalog-search-input" class="ec-input !py-2 !text-sm" placeholder="Search products... (press /)"><button type="button" id="catalog-search-clear" class="ec-eye-btn hidden" aria-label="Clear search"><i class="fas fa-xmark"></i></button></div>
+                <div class="ec-input-wrap flex-grow min-w-[200px]"><i class="fas fa-magnifying-glass ec-input-icon"></i><input type="text" id="catalog-search-input" class="ec-input !py-2 !text-sm" placeholder="Search products..."><button type="button" id="catalog-search-clear" class="ec-eye-btn hidden" aria-label="Clear search"><i class="fas fa-xmark"></i></button></div>
                 <div class="flex flex-wrap items-center gap-1.5" id="catalog-filter-chips">
                     <button type="button" class="ec-chip is-active" data-filter="all">All</button>
                     <button type="button" class="ec-chip" data-filter="clothes">Clothes</button>
@@ -1043,13 +1043,13 @@
                         itemElement.classList.add('flex', 'items-center', 'justify-between', 'py-2', 'border-b', 'border-slate-200');
                         itemElement.innerHTML = `
                             <div class="flex items-center">
-                                <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded-md mr-3">
+                                <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-contain rounded-lg border border-slate-200 bg-white p-1 mr-3 flex-shrink-0">
                                 <div>
-                                    <p class="font-medium text-slate-100 text-sm">${item.name}</p>
+                                    <p class="font-semibold text-slate-900 text-sm leading-snug">${item.name}</p>
                                     <div class="flex items-center gap-1.5 mt-1">
-                                        <button type="button" class="cart-qty-btn w-5 h-5 rounded bg-slate-100 hover:bg-red-500/60 text-xs text-white flex items-center justify-center transition-colors" data-action="dec" data-id="${item.id}" aria-label="Decrease quantity">&minus;</button>
+                                        <button type="button" class="cart-qty-btn w-6 h-6 rounded-md bg-slate-100 border border-slate-200 hover:bg-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center transition-colors" data-action="dec" data-id="${item.id}" aria-label="Decrease quantity">&minus;</button>
                                         <span class="text-xs font-semibold text-slate-700 w-5 text-center">${item.quantity}</span>
-                                        <button type="button" class="cart-qty-btn w-5 h-5 rounded bg-slate-100 hover:bg-cyan-500/60 text-xs text-white flex items-center justify-center transition-colors" data-action="inc" data-id="${item.id}" aria-label="Increase quantity">+</button>
+                                        <button type="button" class="cart-qty-btn w-6 h-6 rounded-md bg-slate-100 border border-slate-200 hover:bg-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center transition-colors" data-action="inc" data-id="${item.id}" aria-label="Increase quantity">+</button>
                                     </div>
                                 </div>
                             </div>
@@ -1268,7 +1268,7 @@
                         <div class="flex items-center justify-between py-2 border-b border-slate-200 text-sm">
                             <div class="flex items-center gap-3">
                                 <img src="${item.image}" alt="${item.name}" class="w-10 h-10 object-cover rounded-lg border border-slate-200">
-                                <div><p class="text-slate-100 font-medium">${item.name}</p><p class="text-xs text-slate-500">Qty: ${item.quantity} &times; ${formatINR(item.price)}</p></div>
+                                <div><p class="text-slate-800 font-medium">${item.name}</p><p class="text-xs text-slate-500">Qty: ${item.quantity} &times; ${formatINR(item.price)}</p></div>
                             </div>
                             <span class="font-semibold text-slate-900">${formatINR(item.price * item.quantity)}</span>
                         </div>
@@ -2111,7 +2111,7 @@
                 if (!listEl) return;
                 const revs = loadProductReviews(pid);
                 if (cntEl) cntEl.textContent = revs.length ? `${revs.length} verified note${revs.length > 1 ? 's' : ''}` : 'Be the first to review!';
-                listEl.innerHTML = revs.map(r => `<div class="review-item"><div class="flex items-center justify-between text-xs"><strong class="text-white">${escapeHtml(r.user)}</strong><span class="text-amber-400">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span></div><p class="text-slate-600 text-xs mt-1">${escapeHtml(r.text)}</p><p class="text-[10px] text-slate-500 mt-1">${escapeHtml(r.date)}</p></div>`).join('');
+                listEl.innerHTML = revs.map(r => `<div class="review-item"><div class="flex items-center justify-between text-xs"><strong class="text-white">${escapeHtml(r.user)}</strong><span class="text-amber-500">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span></div><p class="text-slate-600 text-xs mt-1">${escapeHtml(r.text)}</p><p class="text-[10px] text-slate-500 mt-1">${escapeHtml(r.date)}</p></div>`).join('');
             }
             function paintStarPicker() {
                 document.querySelectorAll('#review-star-picker button').forEach(b => {
@@ -2353,7 +2353,7 @@
                     messageDiv.innerHTML = `<p class="bg-slate-900 text-white px-3 py-2 rounded-2xl rounded-br-sm max-w-[82%] text-sm shadow-md">${escapeHtml(message)}</p>`;
                 } else {
                     messageDiv.classList.add('justify-start');
-                    messageDiv.innerHTML = `<p class="bg-slate-800/90 border border-red-500/40 text-slate-100 px-3 py-2 rounded-2xl rounded-bl-sm max-w-[82%] text-sm shadow-md"><span class="text-red-600 font-bold">Agent:</span> ${escapeHtml(message)}</p>`;
+                    messageDiv.innerHTML = `<p class="bg-white border border-slate-200/90 border border-red-500/40 text-slate-800 px-3 py-2 rounded-2xl rounded-bl-sm max-w-[82%] text-sm shadow-md"><span class="text-red-600 font-bold">Agent:</span> ${escapeHtml(message)}</p>`;
                 }
                 chatMessagesContainer.appendChild(messageDiv);
                 chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight; // Scroll to bottom
