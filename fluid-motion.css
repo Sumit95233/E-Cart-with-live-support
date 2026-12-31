@@ -407,7 +407,7 @@ body.fx-reduced .aurora-orb { animation: none !important; opacity: 0.12; }
 /* Fluid Blur helper for smooth section reveals */
 .fluid-reveal-init { opacity: 0; filter: blur(12px); transform: translateY(20px) scale(0.97); }
 /* Clean scroll offsets under sticky navbar */
-.spidey-toolbar, #orders-section, #customer-support-section, .product-category-section { scroll-margin-top: 90px; }
+#categories-section, .spidey-toolbar, #orders-section, #customer-support-section, .product-category-section { scroll-margin-top: 90px; }
 
 /* AAS high-end-visual-design: concentric radii, subtle film grain & touch safety */
 .product-card { padding: 14px !important; border-radius: 22px !important; }

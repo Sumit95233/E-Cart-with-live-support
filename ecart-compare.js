@@ -67,11 +67,13 @@
             if (!list.length) closeModal(); else openModal();
         }));
         m.classList.remove('hidden');
+        document.getElementById('compare-dock')?.classList.add('hidden');
         document.body.classList.add('no-scroll');
     }
 
     function closeModal() {
         document.getElementById('compare-modal')?.classList.add('hidden');
+        renderDock();
         document.body.classList.remove('no-scroll');
     }
 
