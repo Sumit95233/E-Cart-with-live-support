@@ -249,6 +249,20 @@
 </svg></div></div>
             </div>
         </section>
+        <div id="spidey-marquee-band" class="spidey-marquee hidden" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-item"><i class="fas fa-truck-fast"></i> Free Express Delivery</span>
+                <span class="marquee-item"><i class="fas fa-rotate-left"></i> 30-Day Hassle-Free Returns</span>
+                <span class="marquee-item"><i class="fas fa-headset"></i> 24/7 Spider-Sense Live Support</span>
+                <span class="marquee-item"><i class="fas fa-tag"></i> Use Code SPIDEY20 — 20% Off</span>
+                <span class="marquee-item"><i class="fas fa-shield-halved"></i> Secure UPI, Card &amp; COD</span>
+                <span class="marquee-item"><i class="fas fa-truck-fast"></i> Free Express Delivery</span>
+                <span class="marquee-item"><i class="fas fa-rotate-left"></i> 30-Day Hassle-Free Returns</span>
+                <span class="marquee-item"><i class="fas fa-headset"></i> 24/7 Spider-Sense Live Support</span>
+                <span class="marquee-item"><i class="fas fa-tag"></i> Use Code SPIDEY20 — 20% Off</span>
+                <span class="marquee-item"><i class="fas fa-shield-halved"></i> Secure UPI, Card &amp; COD</span>
+            </div>
+        </div>
         <section id="categories-section" class="mb-12 hidden">
             <div class="deal-ticker">
                 <div class="flex items-center gap-3 flex-wrap">
@@ -2183,6 +2197,7 @@
             function showAuthPage() {
                 header.classList.add('hidden'); // Hide the header
                 heroSection.classList.add('hidden');
+                document.getElementById('spidey-marquee-band')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 productListingSection.classList.add('hidden');
                 ordersSection.classList.add('hidden');
@@ -2203,6 +2218,8 @@
                 header.classList.remove('hidden'); // Show the header
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.remove('hidden');
+                document.getElementById('spidey-marquee-band')?.classList.remove('hidden');
+                document.getElementById('spidey-marquee-band')?.classList.remove('hidden');
                 categoriesSection.classList.remove('hidden');
                 window.FluidMotion?.fluidStaggerCards(categoriesSection, '.spidey-category-card');
                 productListingSection.classList.add('hidden'); // Hide the entire product listing
@@ -2224,6 +2241,7 @@
                 header.classList.remove('hidden'); // Show the header
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.remove('hidden');
+                document.getElementById('spidey-marquee-band')?.classList.remove('hidden');
                 categoriesSection.classList.remove('hidden');
                 productListingSection.classList.remove('hidden'); // Show the product listing container
                 ordersSection.classList.add('hidden');
@@ -2255,6 +2273,7 @@
                 // Hide all main content sections
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.add('hidden');
+                document.getElementById('spidey-marquee-band')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 ordersSection.classList.add('hidden');
                 customerSupportSection.classList.add('hidden');
@@ -2288,6 +2307,7 @@
                 header.classList.remove('hidden'); // Show the header
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.add('hidden');
+                document.getElementById('spidey-marquee-band')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 productListingSection.classList.add('hidden'); // Hide all product categories
                 customerSupportSection.classList.add('hidden'); // Hide customer support
@@ -2309,6 +2329,7 @@
                 header.classList.remove('hidden'); // Show the header
                 authSection.classList.add('hidden'); // Hide auth section
                 heroSection.classList.add('hidden');
+                document.getElementById('spidey-marquee-band')?.classList.add('hidden');
                 categoriesSection.classList.add('hidden');
                 productListingSection.classList.add('hidden'); // Hide all product categories
                 ordersSection.classList.add('hidden');

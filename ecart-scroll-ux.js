@@ -78,3 +78,67 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSlideOverBag);
     else initSlideOverBag();
 })();
+
+(function initScrollWidgets() {
+    function mount() {
+        // 1. Back-to-Top Progress Ring Orb
+        if (!document.getElementById('scroll-top-orb')) {
+            const orb = document.createElement('button');
+            orb.type = 'button';
+            orb.id = 'scroll-top-orb';
+            orb.title = 'Back to Top';
+            orb.setAttribute('aria-label', 'Scroll back to top');
+            orb.innerHTML = `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3"/><circle id="scroll-top-ring" cx="24" cy="24" r="20" fill="none" stroke="#00e1ff" stroke-width="3" stroke-linecap="round"/></svg><i class="fas fa-arrow-up text-sm relative z-10"></i>`;
+            document.body.appendChild(orb);
+            orb.addEventListener('click', () => window.FluidMotion?.scrollToTop?.());
+
+            const ring = orb.querySelector('#scroll-top-ring');
+            const C = 125.66;
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                    const ratio = Math.min(1, window.scrollY / max);
+                    if (ring) ring.style.strokeDashoffset = String(C * (1 - ratio));
+                    orb.classList.toggle('is-visible', window.scrollY > 420 && !document.body.classList.contains('is-auth-mode'));
+                    ticking = false;
+                });
+            }, { passive: true });
+        }
+
+        // 2. Desktop Section Jump Rail
+        if (!document.getElementById('section-jump-rail')) {
+            const rail = document.createElement('nav');
+            rail.id = 'section-jump-rail';
+            rail.setAttribute('aria-label', 'Quick section navigation');
+            const sections = [
+                { id: 'hero-section', label: 'Hero' },
+                { id: 'categories-section', label: 'Drops & Categories' },
+                { id: 'product-listing-section', label: 'Catalog' },
+                { id: 'editorial-bento', label: 'Why E-Cart' }
+            ];
+            rail.innerHTML = sections.map((s, i) => `<button type="button" class="rail-dot ${i === 0 ? 'is-active' : ''}" data-target="${s.id}" title="${s.label}" aria-label="${s.label}"></button>`).join('');
+            document.body.appendChild(rail);
+            rail.addEventListener('click', (e) => {
+                const d = e.target.closest('.rail-dot');
+                if (!d) return;
+                const el = document.getElementById(d.dataset.target);
+                if (el && !el.classList.contains('hidden')) window.FluidMotion?.scrollToEl?.(el);
+            });
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(en => {
+                    if (en.isIntersecting) {
+                        rail.querySelectorAll('.rail-dot').forEach(dot => {
+                            dot.classList.toggle('is-active', dot.dataset.target === en.target.id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-35% 0px -45% 0px' });
+            sections.forEach(s => { const el = document.getElementById(s.id); if (el) io.observe(el); });
+        }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+    else mount();
+})();
