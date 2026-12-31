@@ -20,9 +20,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=18">
-    <script src="modern-store.js?v=18" defer></script>
-    <script src="live-support.js?v=18" defer></script>
+    <link rel="stylesheet" href="modern-store.css?v=19">
+    <script src="modern-store.js?v=19" defer></script>
+    <script src="live-support.js?v=19" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec-toast-stack" aria-live="polite" aria-atomic="true"></div>
@@ -70,83 +70,82 @@
     </header>
     <main class="max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-6 flex-grow">
         <section id="auth-section">
-            <div class="campaign-split">
-                <aside class="campaign-visual" aria-label="Featured seasonal collections">
-                    <div class="campaign-slides">
-                        <img src="metro .jpg" alt="Cognac leather Oxford dress shoes on natural wood" class="campaign-slide is-active" data-slide="0">
-                        <img src="st 4.jpg" alt="Intricate gold and obsidian jacquard stole detail" class="campaign-slide" data-slide="1" loading="lazy">
-                        <img src="clutch .jpg" alt="Hand-beaded artisanal clutch on driftwood" class="campaign-slide" data-slide="2" loading="lazy">
+            <div class="auth-stage">
+                <div class="auth-topbar">
+                    <div class="flex items-center gap-2.5">
+                        <span class="ec-brand-mark"><i class="fas fa-bag-shopping"></i></span>
+                        <span class="text-base font-extrabold tracking-tight text-[#12261e]">E-Cart</span>
                     </div>
-                    <div class="campaign-scrim" aria-hidden="true"></div>
-                    <div class="campaign-top">
-                        <span class="campaign-wordmark"><span class="campaign-dot"></span>E-CART</span>
-                        <span class="campaign-issue">EDITORIAL EDIT &bull; 2026</span>
-                    </div>
-                    <div class="campaign-bottom">
-                        <span class="campaign-eyebrow" id="campaign-eyebrow">01 / Leather Footwear</span>
-                        <h1 class="campaign-headline" id="campaign-headline">Crafted essentials,<br><em>refined</em> for everyday.</h1>
-                        <p class="campaign-caption" id="campaign-caption">Full-grain leather footwear, heritage textiles, artisan carry &amp; flagship electronics — shipped free across India.</p>
-                        <div class="campaign-controls" role="tablist" aria-label="Switch featured look">
-                            <button type="button" class="campaign-tab is-active" role="tab" aria-selected="true" data-story="0">
-                                <span class="campaign-bar"><i></i></span>
-                                <span class="campaign-tab-label">01 Footwear</span>
-                            </button>
-                            <button type="button" class="campaign-tab" role="tab" aria-selected="false" data-story="1">
-                                <span class="campaign-bar"><i></i></span>
-                                <span class="campaign-tab-label">02 Textiles</span>
-                            </button>
-                            <button type="button" class="campaign-tab" role="tab" aria-selected="false" data-story="2">
-                                <span class="campaign-bar"><i></i></span>
-                                <span class="campaign-tab-label">03 Artisanal</span>
-                            </button>
-                        </div>
-                    </div>
-                </aside>
-                <div class="auth-form-panel">
-                    <div class="auth-form-inner">
-                        <div class="flex items-center gap-3 mb-7">
-                            <span class="ec-brand-mark"><i class="fas fa-bag-shopping"></i></span>
-                            <div>
-                                <p class="text-sm font-bold text-[#12261e] leading-none">E-Cart</p>
-                                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#c94b35] mt-1">Member Access</p>
+                    <button type="button" class="auth-topbar-cta" onclick="document.getElementById('demo-login-btn')?.click();">
+                        <span>Browse Demo Store</span>
+                        <i class="fas fa-arrow-right text-[11px]"></i>
+                    </button>
+                </div>
+
+                <div class="auth-bezel">
+                    <div class="auth-core">
+                        <div class="text-center mb-5">
+                            <div class="auth-core-emblem" aria-hidden="true">
+                                <i class="fas fa-bag-shopping"></i>
                             </div>
+                            <h1 id="auth-title" class="auth-core-title">Welcome back.</h1>
+                            <p id="auth-subtitle-mini" class="text-[13px] text-[#5c7065] mt-1">Sign in to access your bag, wishlist &amp; orders.</p>
                         </div>
-                        <h2 id="auth-title" class="auth-form-title">Welcome back.</h2>
-                        <p id="auth-subtitle-mini" class="text-sm text-[#4f6358] mt-1.5 leading-relaxed">Sign in to view your bag, wishlist, and live order tracking.</p>
-                        <div class="auth-underline-tabs" role="tablist" aria-label="Account mode">
+
+                        <div class="auth-seg-tabs" role="tablist" aria-label="Account mode">
                             <button type="button" class="auth-tab-btn is-active" data-auth-tab="login">Sign In</button>
                             <button type="button" class="auth-tab-btn" data-auth-tab="register">Register</button>
                             <button type="button" class="auth-tab-btn" data-auth-tab="forgot">Reset</button>
                         </div>
-                        <form id="login-form" class="space-y-4">
-                            <div><label for="login-username" class="ec-label">Username</label><div class="ec-input-wrap"><i class="fas fa-user ec-input-icon"></i><input type="text" id="login-username" placeholder="e.g. AlexRivera" autocomplete="username" required></div></div>
-                            <div><label for="login-password" class="ec-label">Password</label><div class="ec-input-wrap"><i class="fas fa-lock ec-input-icon"></i><input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="ec-eye-btn" data-target="login-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div></div>
-                            <button type="submit" class="auth-submit-btn"><span id="login-button-text">Sign In</span><span class="btn-arrow"><i class="fas fa-arrow-right text-[11px]"></i></span><div id="login-spinner" class="spinner hidden"></div></button>
+
+                        <form id="login-form" class="space-y-3.5">
+                            <div>
+                                <label for="login-username" class="ec-label">Username</label>
+                                <div class="ec-input-wrap">
+                                    <i class="fas fa-user ec-input-icon"></i>
+                                    <input type="text" id="login-username" placeholder="e.g. AlexRivera" autocomplete="username" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="login-password" class="ec-label">Password</label>
+                                <div class="ec-input-wrap">
+                                    <i class="fas fa-lock ec-input-icon"></i>
+                                    <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required>
+                                    <button type="button" class="ec-eye-btn" data-target="login-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <button type="submit" class="auth-submit-btn mt-1"><span id="login-button-text">Sign In</span><span class="btn-arrow"><i class="fas fa-arrow-right text-[11px]"></i></span><div id="login-spinner" class="spinner hidden"></div></button>
                             <p id="login-status" class="text-center text-sm font-medium"></p>
                         </form>
+
                         <form id="register-form" class="space-y-3 hidden">
                             <div><label for="register-username" class="ec-label">Username</label><div class="ec-input-wrap"><i class="fas fa-user-plus ec-input-icon"></i><input type="text" id="register-username" placeholder="Choose a username" autocomplete="username" required></div></div>
                             <div><label for="register-email" class="ec-label">Email</label><div class="ec-input-wrap"><i class="fas fa-envelope ec-input-icon"></i><input type="email" id="register-email" placeholder="you@example.com" autocomplete="email" required></div></div>
-                            <div><label for="register-password" class="ec-label">Password</label><div class="ec-input-wrap"><i class="fas fa-lock ec-input-icon"></i><input type="password" id="register-password" placeholder="Create a strong password" autocomplete="new-password" required><button type="button" class="ec-eye-btn" data-target="register-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div><div class="pw-strength-track"><div id="pw-strength-fill" class="pw-strength-fill"></div></div><p id="pw-strength-label" class="text-[11px] mt-1 font-medium text-[#4f6358]"></p></div>
+                            <div><label for="register-password" class="ec-label">Password</label><div class="ec-input-wrap"><i class="fas fa-lock ec-input-icon"></i><input type="password" id="register-password" placeholder="Create a strong password" autocomplete="new-password" required><button type="button" class="ec-eye-btn" data-target="register-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div><div class="pw-strength-track"><div id="pw-strength-fill" class="pw-strength-fill"></div></div><p id="pw-strength-label" class="text-[11px] mt-1 font-medium text-[#5c7065]"></p></div>
                             <div><label for="register-confirm-password" class="ec-label">Confirm Password</label><div class="ec-input-wrap"><i class="fas fa-shield-halved ec-input-icon"></i><input type="password" id="register-confirm-password" placeholder="Confirm password" autocomplete="new-password" required><button type="button" class="ec-eye-btn" data-target="register-confirm-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div></div>
                             <button type="submit" class="auth-submit-btn"><span id="register-button-text">Create Account</span><span class="btn-arrow"><i class="fas fa-arrow-right text-[11px]"></i></span><div id="register-spinner" class="spinner hidden"></div></button>
                             <p id="register-status" class="text-center text-sm font-medium"></p>
                         </form>
-                        <form id="forgot-password-form" class="space-y-4 hidden">
+
+                        <form id="forgot-password-form" class="space-y-3.5 hidden">
                             <div><label for="forgot-email" class="ec-label">Registered Email</label><div class="ec-input-wrap"><i class="fas fa-paper-plane ec-input-icon"></i><input type="email" id="forgot-email" placeholder="you@example.com" autocomplete="email" required></div></div>
                             <button type="submit" class="auth-submit-btn"><span id="forgot-button-text">Send Reset Link</span><span class="btn-arrow"><i class="fas fa-arrow-right text-[11px]"></i></span><div id="forgot-spinner" class="spinner hidden"></div></button>
                             <p id="forgot-status" class="text-center text-sm font-medium"></p>
                         </form>
+
                         <div class="auth-divider"><span>OR</span></div>
-                        <button type="button" id="demo-login-btn" class="auth-demo-pill"><i class="fas fa-arrow-up-right-from-square text-xs"></i><span>Explore Demo Store (AlexRivera)</span></button>
-                        <div class="auth-foot-note">
-                            <span><i class="fas fa-truck-fast text-[#1b7a50]"></i> Free Delivery</span>
-                            <span><i class="fas fa-rotate-left text-[#c94b35]"></i> 30-Day Returns</span>
-                            <span><i class="fas fa-headset text-[#143628]"></i> 24/7 Support</span>
+                        <button type="button" id="demo-login-btn" class="auth-demo-pill"><i class="fas fa-bolt text-xs"></i><span>Continue as Demo (AlexRivera)</span></button>
+
+                        <div class="auth-trust-inline">
+                            <span><i class="fas fa-truck-fast"></i> Free Delivery</span>
+                            <span><i class="fas fa-rotate-left"></i> 30-Day Returns</span>
+                            <span><i class="fas fa-headset"></i> 24/7 Help</span>
                         </div>
                         <div class="hidden"><button type="button" id="toggle-register">Register</button><button type="button" id="toggle-forgot-password">Forgot</button><button type="button" id="back-to-login">Back</button></div>
                     </div>
                 </div>
+
+                <p class="auth-bottom-meta">&copy; 2026 E-Cart &bull; Instant local session &bull; Use code <strong>SAVE20</strong> inside checkout</p>
             </div>
         </section>
         <section id="hero-section" class="ec-hero hidden">

@@ -1438,3 +1438,173 @@ body.is-auth-mode .auth-moodboard { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .campaign-slide.is-active { animation: none !important; transform: none !important; }
 }
+
+/* =========================================================
+   CENTERED DOUBLE-BEZEL ARCHITECTURAL LOGIN (NO PHOTOS)
+   Stripe / Linear / Aesop clarity — Forest + Cream + Coral
+   ========================================================= */
+.auth-stage {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem 1.5rem;
+  background-color: #f6f0e4;
+  background-image:
+    radial-gradient(ellipse 62% 52% at 12% 10%, rgba(20, 54, 40, 0.2), transparent 62%),
+    radial-gradient(ellipse 56% 48% at 92% 12%, rgba(232, 100, 76, 0.26), transparent 58%),
+    radial-gradient(ellipse 66% 52% at 86% 96%, rgba(20, 54, 40, 0.18), transparent 62%),
+    radial-gradient(ellipse 48% 40% at 8% 90%, rgba(232, 100, 76, 0.14), transparent 58%),
+    linear-gradient(to right, rgba(20, 54, 40, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 54, 40, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, 56px 56px, 56px 56px;
+}
+
+.auth-topbar {
+  width: 100%;
+  max-width: 1180px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.25rem 0;
+}
+.auth-topbar-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 54, 40, 0.18);
+  background: rgba(255, 253, 248, 0.78);
+  color: #143628;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.auth-topbar-cta:hover {
+  background: #143628;
+  border-color: #143628;
+  color: #fffaf0;
+}
+
+/* Machined Double-Bezel Centered Card */
+.auth-bezel {
+  width: 100%;
+  max-width: 452px;
+  margin: auto 0;
+  padding: 8px;
+  border-radius: 28px;
+  background: rgba(255, 253, 248, 0.58);
+  border: 1px solid rgba(20, 54, 40, 0.12);
+  box-shadow: 0 30px 70px rgba(16, 44, 32, 0.14), 0 4px 14px rgba(16, 44, 32, 0.05);
+}
+.auth-core {
+  background: #fffdf8;
+  border-radius: 20px;
+  border: 1px solid #e5d8c2;
+  padding: 2rem 2rem 1.75rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+@media (max-width: 480px) {
+  .auth-core { padding: 1.5rem 1.25rem 1.35rem; }
+}
+
+.auth-core-emblem {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.9rem;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #143628, #21543f);
+  color: #fffaf0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  box-shadow: 0 10px 22px rgba(20, 54, 40, 0.24);
+}
+.auth-core-emblem::after {
+  content: '';
+  position: absolute;
+  top: 7px; right: 7px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.auth-core-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #12261e;
+  margin: 0;
+}
+
+/* Crisp Segmented Mode Tabs */
+.auth-seg-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 1.25rem;
+  border-radius: 12px;
+  background: #efe6d5;
+  border: 1px solid #e2d5be;
+}
+.auth-seg-tabs .auth-tab-btn {
+  padding: 0.48rem 0.5rem;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #5c7065;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.auth-seg-tabs .auth-tab-btn.is-active {
+  background: #fffdf8;
+  color: #12261e;
+  box-shadow: 0 1px 4px rgba(20, 54, 40, 0.1);
+}
+
+/* Inputs & CTAs inside Centered Card */
+.auth-core .ec-input-wrap input {
+  height: 46px !important;
+  background: #faf6ee;
+  border: 1px solid #dbcdb4;
+  border-radius: 12px;
+}
+.auth-core .ec-input-wrap input:focus {
+  background: #fffdf8;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232, 100, 76, 0.16);
+}
+.auth-core .auth-submit-btn { height: 46px !important; }
+.auth-core .auth-demo-pill { height: 44px !important; }
+.auth-trust-inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ece2cf;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #5c7065;
+}
+.auth-trust-inline span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.auth-trust-inline i { color: var(--accent); font-size: 0.72rem; }
+.auth-bottom-meta {
+  font-size: 0.75rem;
+  color: #5c7065;
+  text-align: center;
+  margin-top: 1rem;
+}
+.auth-bottom-meta strong { color: #143628; }
