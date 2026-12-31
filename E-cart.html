@@ -201,6 +201,20 @@
         </section>
         <section id="orders-section" class="hidden spidey-panel p-6 sm:p-8 mt-8">
             <h2 class="spidey-section-title text-3xl font-bold mb-6 text-center">My Orders</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="spidey-subcard p-4 text-center"><p class="text-xs uppercase tracking-wider text-slate-400">Total Orders</p><p id="orders-stat-count" class="font-hero text-2xl text-white mt-1">0</p></div>
+                <div class="spidey-subcard p-4 text-center"><p class="text-xs uppercase tracking-wider text-slate-400">Total Spent</p><p id="orders-stat-spent" class="font-hero text-2xl text-cyan-400 mt-1">₹0.00</p></div>
+                <div class="spidey-subcard p-4 text-center"><p class="text-xs uppercase tracking-wider text-slate-400">Delivered</p><p id="orders-stat-delivered" class="font-hero text-2xl text-emerald-400 mt-1">0</p></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+                <input type="text" id="orders-search-input" class="spidey-input flex-grow min-w-[200px] text-sm" placeholder="Search by Order ID or tracking number...">
+                <select id="orders-status-filter" class="spidey-input text-sm" style="width:auto;">
+                    <option value="all">All Statuses</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                </select>
+            </div>
             <p id="no-orders-yet-message" class="text-lg text-slate-300 mb-6 text-center hidden">You haven't placed any orders yet. Start shopping now! <i class="fas fa-spider text-red-400 text-xl ml-2"></i></p>
             <div id="orders-list" class="space-y-6"></div>
         </section>
@@ -780,6 +794,8 @@
             const ordersSection = document.getElementById('orders-section');
             const noOrdersYetMessage = document.getElementById('no-orders-yet-message');
             const ordersListContainer = document.getElementById('orders-list');
+            document.getElementById('orders-search-input')?.addEventListener('input', () => displayOrders());
+            document.getElementById('orders-status-filter')?.addEventListener('change', () => displayOrders());
 
             // Product Detail Modal elements
             const productDetailModal = document.getElementById('product-detail-modal');
@@ -1315,12 +1331,30 @@
             // Function to render all orders
             function displayOrders() {
                 ordersListContainer.innerHTML = ''; // Clear current order list
+                const statCount = document.getElementById('orders-stat-count');
+                const statSpent = document.getElementById('orders-stat-spent');
+                const statDel = document.getElementById('orders-stat-delivered');
+                if (statCount) statCount.textContent = userOrders.length;
+                if (statSpent) statSpent.textContent = `₹${userOrders.reduce((s, o) => s + Number(o.total || 0), 0).toFixed(2)}`;
+                if (statDel) statDel.textContent = userOrders.filter(o => o.status === 'Delivered').length;
+
+                const oq = (document.getElementById('orders-search-input')?.value || '').trim().toLowerCase();
+                const ost = document.getElementById('orders-status-filter')?.value || 'all';
+                const visibleOrders = userOrders.filter(o => {
+                    const matchStatus = ost === 'all' || o.status === ost;
+                    const matchQuery = !oq || o.id.toLowerCase().includes(oq) || o.trackingNumber.toLowerCase().includes(oq);
+                    return matchStatus && matchQuery;
+                });
 
                 if (userOrders.length === 0) {
                     noOrdersYetMessage.classList.remove('hidden');
                 } else {
                     noOrdersYetMessage.classList.add('hidden');
-                    userOrders.forEach(order => {
+                    if (visibleOrders.length === 0) {
+                        ordersListContainer.innerHTML = '<div class="spidey-subcard p-8 text-center text-slate-400">No orders match your filter.</div>';
+                        return;
+                    }
+                    visibleOrders.forEach(order => {
                         const orderCard = document.createElement('div');
                         orderCard.classList.add('spidey-subcard', 'p-6');
                         orderCard.innerHTML = `
