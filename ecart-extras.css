@@ -105,7 +105,7 @@ body[data-suit="iron"] .spidey-btn-blue {
 .reviews-panel {
     margin-top: 1.25rem; padding-top: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-    max-height: 220px; overflow-y: auto;
+    max-height: 165px; overflow-y: auto;
 }
 .star-picker button {
     font-size: 1.15rem; color: #475569; cursor: pointer;

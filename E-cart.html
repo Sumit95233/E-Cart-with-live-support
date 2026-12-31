@@ -415,7 +415,7 @@
     </div>
 
     <div id="product-detail-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-content spidey-modal-content p-6 sm:p-8 max-w-2xl w-full relative transform scale-95 opacity-0">
+        <div class="modal-content spidey-modal-content p-5 sm:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative transform scale-95 opacity-0">
             <button id="close-product-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-red-400 text-2xl transition-colors"><i class="fas fa-times-circle"></i></button>
             <div class="flex flex-col md:flex-row gap-6 items-start">
                 <div class="md:w-1/2 flex flex-col items-center">
@@ -426,7 +426,7 @@
                     <h2 id="product-modal-name" class="font-display text-2xl sm:text-3xl font-bold text-white mb-2"></h2>
                     <div class="flex items-center justify-center md:justify-start mb-3"><div id="product-modal-stars" class="text-amber-400 text-lg mr-2"></div><span id="product-modal-reviews-count" class="text-slate-400 text-sm"></span></div>
                     <p id="product-modal-description" class="text-slate-300 mb-4 text-sm sm:text-base"></p>
-                    <div class="flex items-baseline justify-center md:justify-start mb-4 gap-2"><span id="product-modal-price" class="text-3xl font-bold text-cyan-400"></span><span id="product-modal-original-price" class="text-slate-400 line-through text-lg"></span><span id="product-modal-discount" class="text-red-400 font-bold text-sm"></span></div>
+                    <div class="flex items-baseline justify-center md:justify-start mb-4 gap-2"><span id="product-modal-price" class="text-3xl font-bold text-cyan-400"></span><span id="product-modal-original-price" class="text-slate-400 line-through text-lg"></span><span id="product-modal-discount" class="text-red-400 font-bold text-sm whitespace-nowrap"></span></div>
                     <div class="flex items-center justify-center md:justify-start space-x-3 mb-6">
                         <label for="product-modal-qty-select" class="text-slate-200 text-base font-medium">Quantity:</label>
                         <select id="product-modal-qty-select" class="spidey-input w-20 p-2 text-sm"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
@@ -439,7 +439,7 @@
                     <div class="trust-strip">
                         <div class="trust-item"><i class="fas fa-truck-fast"></i>Free Delivery</div>
                         <div class="trust-item"><i class="fas fa-rotate-left"></i>30-Day Return</div>
-                        <div class="trust-item"><i class="fas fa-shield-check"></i>Secure Pay</div>
+                        <div class="trust-item"><i class="fas fa-shield-halved"></i>Secure Pay</div>
                     </div>
                 </div>
             </div>

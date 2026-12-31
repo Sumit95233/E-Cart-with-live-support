@@ -364,7 +364,7 @@ body.fx-reduced .aurora-orb { animation: none !important; opacity: 0.12; }
 .modal-image-stage {
     width: 100%;
     aspect-ratio: 1 / 1;
-    max-height: 320px;
+    max-height: 245px;
     border-radius: 18px;
     padding: 0.9rem;
     display: flex;
