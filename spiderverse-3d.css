@@ -1048,3 +1048,48 @@ main.is-auth-active { min-height: 100vh; padding: 0.75rem 1.25rem !important; }
     from { opacity: 0; transform: translateX(48px) scale(0.92); }
     to { opacity: 1; transform: translateX(0) scale(1); }
 }
+
+/* CATALOG TOOLBAR & WISHLIST */
+.spidey-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem;
+    padding: 1rem 1.25rem; margin-bottom: 1.75rem;
+    border-radius: 18px;
+    background: rgba(9, 14, 34, 0.82);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(155, 185, 255, 0.22);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+}
+.spidey-chip {
+    padding: 0.42rem 0.9rem; border-radius: 999px;
+    font-size: 0.8rem; font-weight: 600;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(155, 185, 255, 0.2);
+    color: #c8d7f5; cursor: pointer; transition: all 0.25s ease;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+}
+.spidey-chip:hover { border-color: var(--spidey-cyan); color: #fff; background: rgba(0, 225, 255, 0.14); }
+.spidey-chip.is-active {
+    background: linear-gradient(120deg, var(--spidey-red), var(--spidey-blue));
+    border-color: rgba(255, 255, 255, 0.32); color: #fff;
+    box-shadow: 0 0 16px rgba(255, 30, 56, 0.4);
+}
+.wishlist-toggle-btn {
+    position: absolute; top: 14px; right: 14px; z-index: 5;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(6, 10, 24, 0.78); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22); color: #cbd5e1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.25s ease; transform: translateZ(30px);
+}
+.wishlist-toggle-btn:hover { transform: translateZ(30px) scale(1.12); border-color: var(--spidey-red); color: #ff5c72; }
+.wishlist-toggle-btn.is-liked {
+    background: rgba(255, 30, 56, 0.92); border-color: #ff8c9b; color: #fff;
+    box-shadow: 0 0 16px rgba(255, 30, 56, 0.65);
+}
+.rating-pill {
+    position: absolute; top: 14px; left: 14px; z-index: 5;
+    padding: 0.2rem 0.55rem; border-radius: 999px;
+    background: rgba(6, 10, 24, 0.8); backdrop-filter: blur(8px);
+    border: 1px solid rgba(251, 191, 36, 0.42); color: #fbbf24;
+    font-size: 0.72rem; font-weight: 700; transform: translateZ(30px);
+}

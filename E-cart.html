@@ -168,6 +168,30 @@
             </div>
         </section>
         <section id="product-listing-section" class="hidden">
+            <div class="spidey-toolbar mt-6">
+                <div class="spidey-input-wrap flex-grow min-w-[220px]">
+                    <i class="fas fa-magnifying-glass spidey-input-icon"></i>
+                    <input type="text" id="catalog-search-input" class="spidey-input" style="padding-left:2.55rem;padding-right:2.4rem;" placeholder="Search products, brands, gadgets... (press /)">
+                    <button type="button" id="catalog-search-clear" class="spidey-eye-btn hidden" aria-label="Clear search"><i class="fas fa-xmark"></i></button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2" id="catalog-filter-chips">
+                    <button type="button" class="spidey-chip is-active" data-filter="all">All</button>
+                    <button type="button" class="spidey-chip" data-filter="clothes">Clothes</button>
+                    <button type="button" class="spidey-chip" data-filter="shoes">Shoes</button>
+                    <button type="button" class="spidey-chip" data-filter="accessories">Accessories</button>
+                    <button type="button" class="spidey-chip" data-filter="electronics">Electronics</button>
+                    <button type="button" class="spidey-chip" data-filter="wishlist"><i class="fas fa-heart text-red-400"></i> Saved <span id="wishlist-count" class="text-xs opacity-80">0</span></button>
+                </div>
+                <div class="flex items-center gap-2 ml-auto">
+                    <select id="catalog-sort-select" class="spidey-input text-xs sm:text-sm" style="width:auto;padding:0.5rem 0.85rem;">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating-desc">Top Rated</option>
+                    </select>
+                    <span id="catalog-result-count" class="text-xs text-slate-400 font-semibold whitespace-nowrap"></span>
+                </div>
+            </div>
             <div id="mixed-products-section" class="mb-12 pt-8 product-category-section"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Featured Products</h2><div id="mixed-products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
             <div id="clothes-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Clothes Collection</h2><div id="clothes-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
             <div id="shoes-section" class="mb-12 pt-8 product-category-section hidden"><h2 class="spidey-section-title text-3xl sm:text-4xl font-bold mb-8 text-center">Shoes Collection</h2><div id="shoes-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div></div>
@@ -847,6 +871,24 @@
             // Add to cart functionality (handles both product cards and product detail modal)
             document.addEventListener('click', (event) => {
                 // Check if the clicked element or its ancestor is an 'add-to-cart-btn'
+                const wishBtn = event.target.closest('.wishlist-toggle-btn');
+                if (wishBtn) {
+                    event.stopPropagation();
+                    const pid = wishBtn.dataset.id, pname = wishBtn.dataset.name;
+                    const idx = wishlist.indexOf(pid), icon = wishBtn.querySelector('i');
+                    if (idx === -1) {
+                        wishlist.push(pid); wishBtn.classList.add('is-liked');
+                        if (icon) { icon.classList.remove('far'); icon.classList.add('fas'); }
+                        showToast('Saved to Wishlist', pname, 'success');
+                    } else {
+                        wishlist.splice(idx, 1); wishBtn.classList.remove('is-liked');
+                        if (icon) { icon.classList.remove('fas'); icon.classList.add('far'); }
+                        showToast('Removed from Wishlist', pname, 'info');
+                    }
+                    updateWishlistCount();
+                    if (catalogFilter === 'wishlist') applyCatalogView();
+                    return;
+                }
                 const addToCartButton = event.target.closest('.add-to-cart-btn');
 
                 if (addToCartButton) {
@@ -1409,7 +1451,68 @@
             }
             shuffleArray(homeProductsList);
             // Ensure featuredProductsForHome always has exactly 18 items
-            const featuredProductsForHome = homeProductsList.slice(0, 18);
+            const featuredProductsForHome = homeProductsList;
+            let wishlist = JSON.parse(localStorage.getItem('ecartWishlist') || '[]');
+            let catalogSearch = '';
+            let catalogFilter = 'all';
+            let catalogSort = 'featured';
+            const catalogWithGroup = [];
+            for (const grp in allProducts) {
+                allProducts[grp].forEach(p => {
+                    p.mainGroup = grp;
+                    p.stableId = `${p.category}-${p.name.replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase()}`;
+                    catalogWithGroup.push(p);
+                });
+            }
+            const catalogSearchInput = document.getElementById('catalog-search-input');
+            const catalogSearchClear = document.getElementById('catalog-search-clear');
+            const catalogSortSelect = document.getElementById('catalog-sort-select');
+            const catalogResultCount = document.getElementById('catalog-result-count');
+            const wishlistCountEl = document.getElementById('wishlist-count');
+            function updateWishlistCount() {
+                if (wishlistCountEl) wishlistCountEl.textContent = wishlist.length;
+                localStorage.setItem('ecartWishlist', JSON.stringify(wishlist));
+            }
+            updateWishlistCount();
+            function syncCatalogChips() {
+                document.querySelectorAll('#catalog-filter-chips .spidey-chip').forEach(btn => {
+                    btn.classList.toggle('is-active', btn.dataset.filter === catalogFilter);
+                });
+            }
+            function getFilteredCatalog(baseList) {
+                let list = [...baseList];
+                if (catalogFilter === 'wishlist') list = list.filter(p => wishlist.includes(p.stableId));
+                else if (catalogFilter !== 'all') list = list.filter(p => p.mainGroup === catalogFilter);
+                const q = catalogSearch.trim().toLowerCase();
+                if (q) list = list.filter(p => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.mainGroup || '').toLowerCase().includes(q));
+                if (catalogSort === 'price-asc') list.sort((a, b) => a.price - b.price);
+                else if (catalogSort === 'price-desc') list.sort((a, b) => b.price - a.price);
+                else if (catalogSort === 'rating-desc') list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+                return list;
+            }
+            function applyCatalogView() {
+                productCategorySections.forEach(s => s.classList.add('hidden'));
+                const mixedSec = document.getElementById('mixed-products-section');
+                mixedSec.classList.remove('hidden');
+                const heading = mixedSec.querySelector('h2');
+                const labels = { all: 'All Collections', clothes: 'Clothes Collection', shoes: 'Shoes Collection', accessories: 'Accessories Collection', electronics: 'Electronics Gadgets', wishlist: 'Saved Wishlist' };
+                if (heading) heading.textContent = labels[catalogFilter] || 'Featured Products';
+                const filtered = getFilteredCatalog(catalogWithGroup);
+                if (catalogResultCount) catalogResultCount.textContent = `${filtered.length} item${filtered.length === 1 ? '' : 's'}`;
+                if (catalogSearchClear) catalogSearchClear.classList.toggle('hidden', !catalogSearch.trim());
+                renderProducts(filtered, mixedProductsContainer);
+            }
+            catalogSearchInput?.addEventListener('input', (e) => { catalogSearch = e.target.value; applyCatalogView(); });
+            catalogSearchClear?.addEventListener('click', () => { catalogSearch = ''; catalogSearchInput.value = ''; catalogSearchInput.focus(); applyCatalogView(); });
+            catalogSortSelect?.addEventListener('change', (e) => { catalogSort = e.target.value; applyCatalogView(); });
+            document.querySelectorAll('#catalog-filter-chips .spidey-chip').forEach(btn => {
+                btn.addEventListener('click', () => { catalogFilter = btn.dataset.filter; syncCatalogChips(); applyCatalogView(); });
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && currentUser && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) && !productListingSection.classList.contains('hidden')) {
+                    e.preventDefault(); catalogSearchInput?.focus();
+                }
+            });
 
             // --- MODIFICATION: Removed the 'getRandomPrice' function as it's no longer needed ---
 
@@ -1451,12 +1554,22 @@
             // Function to render products for a given category into its container
             function renderProducts(products, containerElement) {
                 containerElement.innerHTML = ''; // Clear existing products
+                if (!products.length) {
+                    containerElement.innerHTML = `<div class="col-span-full spidey-subcard p-10 text-center"><i class="fas fa-spider text-4xl text-red-500 mb-3"></i><p class="font-hero text-xl text-white">No matching gear found</p><p class="text-slate-400 text-sm mt-1">Try a different keyword or clear your filters.</p><button type="button" id="reset-catalog-filters" class="spidey-btn-blue px-5 py-2 rounded-full text-sm font-semibold mt-4">Reset Filters</button></div>`;
+                    document.getElementById('reset-catalog-filters')?.addEventListener('click', () => {
+                        catalogSearch = ''; catalogFilter = 'all'; catalogSort = 'featured';
+                        if (catalogSearchInput) catalogSearchInput.value = '';
+                        if (catalogSortSelect) catalogSortSelect.value = 'featured';
+                        syncCatalogChips(); applyCatalogView();
+                    });
+                    return;
+                }
                 products.forEach((item, index) => {
                     // Use the first image from the 'images' array or a placeholder if the array is empty/undefined
                     const imageUrl = (item.images && item.images.length > 0) ? item.images[0] : getPlaceholderImage(item.name, item.category);
 
                     // Ensure unique productId if rendering multiple times or from different arrays
-                    const productId = `${item.category}-${item.name.replace(/\s/g, '-')}-${index}`;
+                    const productId = `${item.category}-${item.name.replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase()}`;
                     
                     // --- MODIFICATION: Use the fixed 'item.price' instead of a random price ---
                     const dealPrice = item.price; // This is the final selling price
@@ -1498,7 +1611,9 @@
 
                     const productCard = `
                         <div class="product-card p-5 flex flex-col items-center justify-between cursor-pointer group"
-                             data-product='${productDataAttr}'>
+                             data-product='${productDataAttr.replace(/'/g, "&#39;")}'>
+                            <span class="rating-pill"><i class="fas fa-star mr-1"></i>${(item.rating || 4.5).toFixed(1)}</span>
+                            <button type="button" class="wishlist-toggle-btn ${wishlist.includes(productId) ? 'is-liked' : ''}" data-id="${productId}" data-name="${escapeHtml(item.name)}" aria-label="Save to wishlist"><i class="${wishlist.includes(productId) ? 'fas' : 'far'} fa-heart"></i></button>
                             <img src="${imageUrl}" onerror="this.onerror=null;this.src='https://placehold.co/300x200/b80f24/ffffff?text=E-Cart';" alt="${item.name}"
                                  class="w-full h-48 object-cover rounded-md mb-4 transform group-hover:scale-110 transition-transform duration-300">
                             <h3 class="text-xl font-semibold text-gray-900 mb-2 text-center">${item.name}</h3>
@@ -1589,7 +1704,7 @@
                 // Show and render the mixed products section
                 const mixedProductsSection = document.getElementById('mixed-products-section');
                 mixedProductsSection.classList.remove('hidden');
-                renderProducts(featuredProductsForHome, mixedProductsContainer);
+                catalogFilter = 'all'; syncCatalogChips(); applyCatalogView();
                 window.SpiderVerseFX?.setView('dashboard');
                 window.SpiderVerseFX?.animateSectionIn(heroSection);
                 window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top for a fresh view
@@ -1626,12 +1741,7 @@
                 else if (category === 'accessories') targetContainer = accessoriesProductsContainer;
                 else if (category === 'electronics') targetContainer = electronicsProductsContainer;
 
-                if (targetSection && targetContainer) {
-                    targetSection.classList.remove('hidden');
-                    renderProducts(allProducts[category], targetContainer); // Use allProducts for specific categories
-                    window.SpiderVerseFX?.setView('category');
-                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
+                catalogFilter = category; syncCatalogChips(); applyCatalogView(); window.SpiderVerseFX?.setView('category'); productListingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
 
             // Function to show the Orders section
