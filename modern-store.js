@@ -98,7 +98,7 @@
       if (v.length >= 10) score++;
       if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
       if (/[^A-Za-z0-9]/.test(v)) score++;
-      const colors = ['#cbd5e1', '#dc2626', '#d97706', '#2563eb', '#059669'];
+      const colors = ['#cbbba0', '#c93a2b', '#c97f1d', '#e8644c', '#1b7a50'];
       const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
       if (fill) { fill.style.width = `${score * 25}%`; fill.style.background = colors[score]; }
       if (lbl) lbl.textContent = labels[score] ? `Password strength: ${labels[score]}` : '';
@@ -395,7 +395,7 @@
         </tr></thead>
         <tbody>
           <tr class="border-b border-slate-100"><td class="p-3 font-medium text-slate-500">Price</td>${compareList.map((p) => `<td class="p-3 text-center font-bold">${INR.format(Math.round(p.price))}${Number(p.price) === minPrice ? ' <span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">LOWEST</span>' : ''}</td>`).join('')}</tr>
-          <tr class="border-b border-slate-100"><td class="p-3 font-medium text-slate-500">Rating</td>${compareList.map((p) => `<td class="p-3 text-center">${(Number(p.rating) || 4.5).toFixed(1)} ★${Number(p.rating || 0) === maxRating ? ' <span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">TOP</span>' : ''}</td>`).join('')}</tr>
+          <tr class="border-b border-slate-100"><td class="p-3 font-medium text-slate-500">Rating</td>${compareList.map((p) => `<td class="p-3 text-center">${(Number(p.rating) || 4.5).toFixed(1)} ★${Number(p.rating || 0) === maxRating ? ' <span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-[#fceae5] text-[#b83d28]">TOP</span>' : ''}</td>`).join('')}</tr>
           <tr><td class="p-3 font-medium text-slate-500">Action</td>${compareList.map((p) => `<td class="p-3 text-center"><button type="button" class="add-to-cart-btn ec-btn-primary !py-1.5 !px-3 !text-xs" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-price="${Number(p.price).toFixed(2)}" data-image="${esc(p.image)}">Add to Bag</button></td>`).join('')}</tr>
         </tbody>
       </table></div>`;
