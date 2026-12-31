@@ -305,15 +305,25 @@
         </section>
         <section id="customer-support-section" class="hidden spidey-panel p-6 sm:p-8 mt-8">
             <h2 class="spidey-section-title text-3xl font-bold mb-8 text-center">Customer Support</h2>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <div class="space-y-6">
                 <div class="spidey-subcard p-6">
                     <h3 class="font-hero text-xl text-white mb-5 flex items-center gap-2"><i class="fas fa-circle-question text-cyan-400"></i> Frequently Asked Questions</h3>
                     <div class="space-y-4">
                         <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq1"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> What are your delivery options?</h4><p id="faq1" class="text-slate-300 text-sm hidden pl-6 mt-1">We offer standard delivery (3-7 business days) and express delivery (1-2 business days) for most locations.</p></div>
                         <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq2"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> How can I track my order?</h4><p id="faq2" class="text-slate-300 text-sm hidden pl-6 mt-1">You can track your order by visiting the "My Orders" section and checking the live progress tracker on your purchase.</p></div>
                         <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq3"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> What is your return policy?</h4><p id="faq3" class="text-slate-300 text-sm hidden pl-6 mt-1">We offer a 30-day return policy for most items, provided they are unused and in their original packaging.</p></div>
-                        <div class="faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq4"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> How do I contact customer service?</h4><p id="faq4" class="text-slate-300 text-sm hidden pl-6 mt-1">You can reach us via the contact form on this page, or launch our Live AI Chat for instant assistance.</p></div>
+                        <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq4"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> How do I contact customer service?</h4><p id="faq4" class="text-slate-300 text-sm hidden pl-6 mt-1">Use the floating Spider-Sense Live Support drawer, call +91 7992316671, or submit a ticket in the Contact Form.</p></div>
+                        <div class="faq-item spidey-faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq5"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> Which promo codes are active?</h4><p id="faq5" class="text-slate-300 text-sm hidden pl-6 mt-1">Use <strong>SPIDEY20</strong> (20% off), <strong>WEB10</strong> (10% off), or <strong>FIRST500</strong> (₹500 off on ₹1,500+) right inside Checkout.</p></div>
+                        <div class="faq-item"><h4 class="font-semibold text-base text-slate-100 mb-1 cursor-pointer hover:text-cyan-300 transition-colors" data-faq-target="faq6"><i class="fas fa-plus-circle mr-2 text-red-500 transition-transform duration-300"></i> Which payment methods are accepted?</h4><p id="faq6" class="text-slate-300 text-sm hidden pl-6 mt-1">Cash on Delivery (COD), UPI (ID or QR scan), and Credit/Debit Cards with instant simulated verification.</p></div>
                     </div>
+                </div>
+                <div class="spidey-subcard p-6">
+                    <h3 class="font-hero text-lg text-white mb-3 flex items-center gap-2"><i class="fas fa-ticket text-red-400"></i> My Support Tickets</h3>
+                    <div id="support-tickets-list" class="space-y-2.5 text-xs text-slate-400">
+                        <p>No tickets submitted yet. Use the form on the right to raise a ticket.</p>
+                    </div>
+                </div>
                 </div>
                 <div class="space-y-6">
                     <div class="spidey-subcard p-6">
@@ -2161,7 +2171,7 @@
                 floatingChatButton.classList.remove('hidden');
                 window.SpiderVerseFX?.setView('home');
                 window.FluidMotion?.fluidBlurIn ? window.FluidMotion.fluidBlurIn(heroSection) : window.SpiderVerseFX?.animateSectionIn(heroSection);
-                window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top
+                window.FluidMotion?.scrollToTop ? window.FluidMotion.scrollToTop() : window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top
             }
 
             // Function to show the dashboard-like home view (Hero + Categories + Mixed Products)
@@ -2191,7 +2201,7 @@
                 catalogFilter = 'all'; syncCatalogChips(); applyCatalogView();
                 window.SpiderVerseFX?.setView('dashboard');
                 window.SpiderVerseFX?.animateSectionIn(heroSection);
-                window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top for a fresh view
+                window.FluidMotion?.scrollToTop ? window.FluidMotion.scrollToTop() : window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top for a fresh view
             }
 
             // Function to show products for a specific category
@@ -2266,7 +2276,7 @@
                 floatingChatButton.classList.remove('hidden');
                 window.SpiderVerseFX?.setView('support');
                 window.FluidMotion?.fluidBlurIn ? window.FluidMotion.fluidBlurIn(customerSupportSection) : window.SpiderVerseFX?.animateSectionIn(customerSupportSection);
-                window.scrollTo({ top: 0, behavior: 'smooth', block: 'start' });
+                window.FluidMotion?.scrollToTop ? window.FluidMotion.scrollToTop() : window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
             // Function to render star rating
@@ -2484,7 +2494,7 @@
                         answer.classList.remove('hidden');
                         icon.classList.remove('fa-plus-circle');
                         icon.classList.add('fa-minus-circle');
-                        icon.style.transform = 'rotate(90deg)'; /* Add rotation for smooth transition */
+                        icon.style.transform = 'rotate(180deg)'; /* Keep minus sign horizontal */
                     } else {
                         answer.classList.add('hidden');
                         icon.classList.remove('fa-minus-circle');
@@ -2672,6 +2682,20 @@
 
             // Contact Form Submission
             // The contactForm element is now guaranteed to be available due to DOMContentLoaded
+            const TKT_KEY = 'ecartSupportTickets';
+            function renderSupportTickets() {
+                const box = document.getElementById('support-tickets-list');
+                if (!box) return;
+                let tickets = [];
+                try { tickets = JSON.parse(localStorage.getItem(TKT_KEY) || '[]'); } catch {}
+                if (!tickets.length) {
+                    box.innerHTML = '<p class="text-slate-400">No tickets submitted yet. Use the form on the right to raise a ticket.</p>';
+                    return;
+                }
+                box.innerHTML = tickets.map(t => `<div class="p-3 rounded-xl bg-white/5 border border-white/10"><div class="flex items-center justify-between gap-2"><strong class="text-cyan-300">#${escapeHtml(t.id)}</strong><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">OPEN</span></div><p class="text-slate-200 mt-1">${escapeHtml(t.message)}</p><p class="text-[10px] text-slate-500 mt-1">${escapeHtml(t.name)} &bull; ${escapeHtml(t.date)}</p></div>`).join('');
+            }
+            renderSupportTickets();
+
             const contactForm = document.getElementById('contact-form');
             const contactFormStatus = document.getElementById('contact-form-status');
 
@@ -2701,6 +2725,13 @@
                         contactFormStatus.textContent = `Thank you for your message! Your query has been sent to ${targetEmail} and we'll get back to you shortly.`;
                         contactFormStatus.classList.remove('text-gray-700');
                         contactFormStatus.classList.add('text-green-600');
+                        let tickets = [];
+                        try { tickets = JSON.parse(localStorage.getItem(TKT_KEY) || '[]'); } catch {}
+                        const tid = 'TKT-' + Math.floor(1000 + Math.random() * 9000);
+                        tickets.unshift({ id: tid, name, email, message, date: new Date().toLocaleString() });
+                        localStorage.setItem(TKT_KEY, JSON.stringify(tickets.slice(0, 10)));
+                        renderSupportTickets();
+                        showToast('Ticket Created', `#${tid} logged in My Support Tickets.`, 'success');
                         contactForm.reset(); // Clear form
                         showCustomMessage("Message Sent!", "Your message has been sent successfully. We'll get back to you shortly.");
                     } else {
