@@ -10,7 +10,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Russo+One&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
     <link rel="stylesheet" href="spiderverse-3d.css">
+    <link rel="stylesheet" href="fluid-motion.css">
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script type="module" src="fluid-motion.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
@@ -24,7 +28,22 @@
     <div class="spidey-scanlines" aria-hidden="true"></div>
     <canvas id="spidey-fx-canvas" aria-hidden="true"></canvas>
     <div id="spidey-warp-flash" class="spidey-warp-flash" aria-hidden="true"></div>
+    <div id="spidey-scroll-progress" aria-hidden="true"></div>
+    <div class="fluid-aurora-layer" aria-hidden="true">
+        <div class="aurora-orb orb-red"></div>
+        <div class="aurora-orb orb-blue"></div>
+        <div class="aurora-orb orb-cyan"></div>
+    </div>
     <div id="spidey-toast-stack" aria-live="polite" aria-atomic="true"></div>
+    <div id="spidey-cinema-overlay" role="status" aria-live="polite">
+        <div class="cinema-card">
+            <div class="cinema-ring"><div class="cinema-ring-inner" id="cinema-icon"><i class="fas fa-spider text-red-400"></i></div></div>
+            <p id="cinema-badge" class="text-[11px] font-bold tracking-[0.2em] uppercase text-cyan-300 mb-2">ACCESS GRANTED // EARTH-616</p>
+            <h3 id="cinema-title" class="font-hero text-2xl sm:text-3xl text-white">Welcome back!</h3>
+            <p id="cinema-sub" class="text-slate-300 text-sm mt-2">Syncing your store...</p>
+            <div class="cinema-progress-track"><div id="cinema-progress-bar" class="cinema-progress-bar"></div></div>
+        </div>
+    </div>
 
     <div id="spidey-hud-top" class="spidey-hud-top">
         <div class="spidey-hud-pill"><span class="spidey-live-dot"></span><span>EARTH-616 // E-CART 3D</span></div>
@@ -66,8 +85,32 @@
                         </div>
                     </div>
                 </div>
-                <button id="user-profile-button" class="relative text-slate-200 hover:text-cyan-300 transition-colors duration-300 p-2 rounded-full"><i class="fas fa-user-circle text-2xl"></i></button>
-                <button id="logout-button" class="spidey-logout-btn text-white text-sm transition-all duration-300 hidden"><i class="fas fa-right-from-bracket mr-1"></i> Logout</button>
+                <div class="relative">
+                    <button id="user-profile-button" class="relative text-slate-200 hover:text-cyan-300 transition-colors duration-300 p-2 rounded-full"><i class="fas fa-user-circle text-2xl"></i></button>
+                    <button type="button" id="account-chip-btn" class="account-chip hidden" aria-haspopup="true" aria-expanded="false">
+                        <span id="account-avatar-initials" class="account-avatar">PP</span>
+                        <span id="account-chip-name" class="hidden sm:inline max-w-[110px] truncate">Account</span>
+                        <i class="fas fa-chevron-down text-[10px] text-slate-300"></i>
+                    </button>
+                    <div id="account-popover" class="account-popover hidden">
+                        <div class="flex items-center gap-3 pb-3 border-b border-white/10">
+                            <span id="popover-avatar-initials" class="account-avatar w-10 h-10 text-sm">PP</span>
+                            <div class="min-w-0">
+                                <p id="popover-username" class="font-bold text-white text-sm truncate">User</p>
+                                <p id="popover-email" class="text-xs text-slate-400 truncate">user@example.com</p>
+                            </div>
+                        </div>
+                        <div class="py-2 space-y-1 text-sm">
+                            <button type="button" id="popover-orders-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-box text-cyan-400 w-4"></i> My Orders</button>
+                            <button type="button" id="popover-wishlist-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-heart text-red-400 w-4"></i> Saved Wishlist</button>
+                            <button type="button" id="popover-support-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-headset text-emerald-400 w-4"></i> Live Support</button>
+                        </div>
+                        <div class="pt-2 border-t border-white/10">
+                            <button type="button" id="popover-exit-btn" class="w-full px-3 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/40 border border-red-500/40 text-red-300 font-semibold text-sm flex items-center justify-center gap-2 transition-colors"><i class="fas fa-right-from-bracket"></i> Exit / Sign Out</button>
+                        </div>
+                    </div>
+                </div>
+                <button id="logout-button" class="spidey-logout-btn text-white text-sm transition-all duration-300 hidden"><i class="fas fa-right-from-bracket mr-1"></i> Exit</button>
             </nav>
         </div>
     </header>
@@ -121,7 +164,7 @@
                                 <form id="register-form" class="space-y-3.5 hidden">
                                     <div><label for="register-username" class="spidey-field-label">Username</label><div class="spidey-input-wrap"><i class="fas fa-user-plus spidey-input-icon"></i><input type="text" id="register-username" placeholder="Choose a hero handle" autocomplete="username" required></div></div>
                                     <div><label for="register-email" class="spidey-field-label">Email</label><div class="spidey-input-wrap"><i class="fas fa-envelope spidey-input-icon"></i><input type="email" id="register-email" placeholder="hero@spiderverse.com" autocomplete="email" required></div></div>
-                                    <div><label for="register-password" class="spidey-field-label">Password</label><div class="spidey-input-wrap"><i class="fas fa-lock spidey-input-icon"></i><input type="password" id="register-password" placeholder="Create strong password" autocomplete="new-password" required><button type="button" class="spidey-eye-btn" data-target="register-password" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button></div></div>
+                                    <div><label for="register-password" class="spidey-field-label">Password</label><div class="spidey-input-wrap"><i class="fas fa-lock spidey-input-icon"></i><input type="password" id="register-password" placeholder="Create strong password" autocomplete="new-password" required><button type="button" class="spidey-eye-btn" data-target="register-password" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button></div><div class="pw-strength-wrap"><div class="pw-strength-track"><div id="pw-strength-fill" class="pw-strength-fill"></div></div><p id="pw-strength-label" class="text-[11px] mt-1 font-medium text-slate-400"></p></div></div>
                                     <div><label for="register-confirm-password" class="spidey-field-label">Confirm Password</label><div class="spidey-input-wrap"><i class="fas fa-shield-halved spidey-input-icon"></i><input type="password" id="register-confirm-password" placeholder="Confirm password" autocomplete="new-password" required><button type="button" class="spidey-eye-btn" data-target="register-confirm-password" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button></div></div>
                                     <button type="submit" class="spidey-btn-primary w-full py-3.5 flex items-center justify-center gap-2"><span id="register-button-text">Join The Verse <i class="fas fa-bolt ml-1"></i></span><div id="register-spinner" class="spinner ml-2 hidden"></div></button>
                                     <p id="register-status" class="text-center mt-2 text-sm font-medium"></p>
@@ -353,6 +396,26 @@
         </div>
     </div>
 
+    <div id="exit-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-content spidey-modal-content p-7 max-w-md w-full relative transform scale-95 opacity-0 text-center">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-red-600 to-blue-600 flex items-center justify-center shadow-lg">
+                <span id="exit-avatar-initials" class="font-hero text-2xl text-white">PP</span>
+            </div>
+            <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-cyan-300 mb-1">Confirm Sign Out</p>
+            <h3 class="font-hero text-2xl text-white">Leaving E-Cart?</h3>
+            <p id="exit-user-label" class="text-slate-300 text-sm mt-1">Your shopping session stays safely saved in this browser.</p>
+            <div class="exit-stat-grid">
+                <div class="exit-stat-box"><strong id="exit-stat-cart">0</strong><span>In Cart</span></div>
+                <div class="exit-stat-box"><strong id="exit-stat-wish">0</strong><span>Saved</span></div>
+                <div class="exit-stat-box"><strong id="exit-stat-orders">0</strong><span>Orders</span></div>
+            </div>
+            <div class="flex gap-3">
+                <button type="button" id="exit-cancel-btn" class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm transition-colors">Stay &amp; Shop</button>
+                <button type="button" id="exit-confirm-btn" class="spidey-btn-primary flex-1 py-3 text-sm flex items-center justify-center gap-2">Exit E-Cart <i class="fas fa-right-from-bracket"></i></button>
+            </div>
+        </div>
+    </div>
+
     <button id="floating-chat-button" class="floating-chat-btn text-white p-4 rounded-full shadow-lg hidden" title="Spider-Sense Live Support"><i class="fas fa-comments text-2xl"></i></button>
 
     <script>
@@ -514,13 +577,76 @@
                 }
             });
 
-            logoutButton.addEventListener('click', () => {
-                currentUser = null;
-                localStorage.removeItem('ecartCurrentUser');
-                updateAuthUI();
-                showAuthPage(); // Redirect to login page after logout
-                showCustomMessage("Logged Out", "You have been successfully logged out.");
+            const exitModal = document.getElementById('exit-modal');
+            const accountChipBtn = document.getElementById('account-chip-btn');
+            const accountPopover = document.getElementById('account-popover');
+            function getInitials(name) {
+                return String(name || 'EC').trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
+            }
+            function openExitModal() {
+                accountPopover?.classList.add('hidden');
+                cartDropdown?.classList.add('hidden');
+                document.getElementById('spidey-support-drawer')?.classList.add('hidden');
+                if (!exitModal) return;
+                document.getElementById('exit-avatar-initials').textContent = getInitials(currentUser?.username);
+                document.getElementById('exit-user-label').textContent = `${currentUser?.username || 'Hero'} (${currentUser?.email || ''}) — your items stay saved!`;
+                document.getElementById('exit-stat-cart').textContent = cart.reduce((s, i) => s + i.quantity, 0);
+                document.getElementById('exit-stat-wish').textContent = wishlist.length;
+                document.getElementById('exit-stat-orders').textContent = userOrders.length;
+                exitModal.classList.remove('hidden');
+                document.documentElement.classList.add('no-scroll');
+                document.body.classList.add('no-scroll');
+                setTimeout(() => {
+                    const mc = exitModal.querySelector('.modal-content');
+                    mc?.classList.remove('scale-95', 'opacity-0');
+                    mc?.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            }
+            function closeExitModal() {
+                if (!exitModal) return;
+                const mc = exitModal.querySelector('.modal-content');
+                mc?.classList.add('scale-95', 'opacity-0');
+                mc?.classList.remove('scale-100', 'opacity-100');
+                setTimeout(() => {
+                    exitModal.classList.add('hidden');
+                    document.documentElement.classList.remove('no-scroll');
+                    document.body.classList.remove('no-scroll');
+                }, 260);
+            }
+            logoutButton.addEventListener('click', openExitModal);
+            document.getElementById('exit-cancel-btn')?.addEventListener('click', closeExitModal);
+            exitModal?.addEventListener('click', (e) => { if (e.target === exitModal) closeExitModal(); });
+            document.getElementById('exit-confirm-btn')?.addEventListener('click', () => {
+                const leavingName = currentUser?.username || 'Hero';
+                closeExitModal();
+                const finish = () => {
+                    currentUser = null;
+                    localStorage.removeItem('ecartCurrentUser');
+                    updateAuthUI();
+                    showAuthPage();
+                };
+                if (window.FluidMotion?.playExitCinema) window.FluidMotion.playExitCinema(leavingName, finish);
+                else finish();
             });
+            accountChipBtn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                cartDropdown?.classList.add('hidden');
+                accountPopover?.classList.toggle('hidden');
+            });
+            document.addEventListener('click', (e) => {
+                if (accountPopover && !accountPopover.contains(e.target) && !accountChipBtn?.contains(e.target)) {
+                    accountPopover.classList.add('hidden');
+                }
+            });
+            document.getElementById('popover-orders-btn')?.addEventListener('click', () => { accountPopover?.classList.add('hidden'); showOrdersSection(); });
+            document.getElementById('popover-wishlist-btn')?.addEventListener('click', () => {
+                accountPopover?.classList.add('hidden');
+                showDashboardHome();
+                catalogFilter = 'wishlist'; syncCatalogChips(); applyCatalogView();
+                window.FluidMotion?.scrollToEl(productListingSection);
+            });
+            document.getElementById('popover-support-btn')?.addEventListener('click', () => { accountPopover?.classList.add('hidden'); showCustomerSupportSection(); });
+            document.getElementById('popover-exit-btn')?.addEventListener('click', openExitModal);
 
 
             loginForm.addEventListener('submit', (event) => {
@@ -544,10 +670,10 @@
                         loginSpinner.classList.add('hidden');
                         loginButtonText.classList.remove('hidden');
                         setTimeout(() => {
-                            window.SpiderVerseFX?.triggerLoginWarp(() => {
-                                showDashboardHome();
-                                updateAuthUI();
-                            });
+                            const enter = () => { showDashboardHome(); updateAuthUI(); };
+                            if (window.FluidMotion?.playLoginCinema) window.FluidMotion.playLoginCinema(username, enter);
+                            else if (window.SpiderVerseFX?.triggerLoginWarp) window.SpiderVerseFX.triggerLoginWarp(enter);
+                            else enter();
                         }, 300);
                     } else {
                         loginStatus.textContent = 'Invalid username or password.';
@@ -648,14 +774,24 @@
             });
 
             function updateAuthUI() {
+                const chip = document.getElementById('account-chip-btn');
                 if (currentUser) {
-                    // When logged in, hide user profile icon and show logout
                     userProfileButton.classList.add('hidden');
                     logoutButton.classList.remove('hidden');
+                    if (chip) {
+                        chip.classList.remove('hidden');
+                        const init = getInitials(currentUser.username);
+                        document.getElementById('account-avatar-initials').textContent = init;
+                        document.getElementById('popover-avatar-initials').textContent = init;
+                        document.getElementById('account-chip-name').textContent = currentUser.username;
+                        document.getElementById('popover-username').textContent = currentUser.username;
+                        document.getElementById('popover-email').textContent = currentUser.email || 'Spider-Verse Member';
+                    }
                 } else {
-                    // When logged out, show user profile icon and hide logout
                     userProfileButton.classList.remove('hidden');
                     logoutButton.classList.add('hidden');
+                    chip?.classList.add('hidden');
+                    accountPopover?.classList.add('hidden');
                 }
             }
             // --- End User Authentication ---
