@@ -61,3 +61,11 @@ Never commit API keys into client-side HTML/JS. Use the optional in-browser gear
 - **Interactive Product Reviews & Ratings** — post 1–5★ verified-note reviews inside any Quick-View modal.
 - **Saved Address Book** — add/delete/set default shipping addresses and select them at checkout (shown in Orders & printable invoices).
 - **Automated Quality CI** — `python tests/validate_site.py` runs via GitHub Actions on every push/PR (verifies exact-case asset paths, JSON configs, JS syntax, and zero leaked API keys).
+
+## Pro Suite Upgrades (`ecart-command.js`, `ecart-compare.js`, `ecart-sound.js`, `ecart-pro-suite.css`)
+
+- **Command Palette (`Ctrl+K` / `Cmd+K`)** — instant universal search across all 68 products, quick actions (Orders, Wishlist, Address Book, Live Support, Checkout, Exit), suit themes & FX toggles with keyboard arrow navigation.
+- **Side-by-Side Product Compare (up to 3 items)** — floating Compare Dock + matrix modal highlighting the `LOWEST` price and `TOP` rating with instant Add-to-Cart.
+- **Flash Deal Bar & Featured Drop Spotlight** — live countdown timer, 1-click copyable `SPIDEY20` coupon button, and 3 curated spotlight hero cards.
+- **Quick-View 3D Zoom Loupe** — cursor-tracking `1.85×` zoom inside the product detail studio image stage.
+- **Optional Web Audio SFX Engine** — zero-MP3 synthesized UI haptic clicks/chimes (defaults OFF; toggle via navbar `SFX` button).

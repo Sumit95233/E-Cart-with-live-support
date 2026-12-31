@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 errors = []
 
 # 1. Check required files exist
-required = ["E-cart.html", "index.html", "spiderverse-3d.css", "spiderverse-3d.js", "fluid-motion.css", "fluid-motion.js", "live-support.js", "ecart-extras.css", "ecart-extras.js", "package.json", "vercel.json", "manifest.webmanifest", "README.md", "404.html", "robots.txt", "sitemap.xml"]
+required = ["E-cart.html", "index.html", "spiderverse-3d.css", "spiderverse-3d.js", "fluid-motion.css", "fluid-motion.js", "live-support.js", "ecart-extras.css", "ecart-extras.js", "ecart-pro-suite.css", "ecart-command.js", "ecart-compare.js", "ecart-sound.js", "package.json", "vercel.json", "manifest.webmanifest", "README.md", "404.html", "robots.txt", "sitemap.xml"]
 for f in required:
     if not (ROOT / f).is_file():
         errors.append(f"Missing required file: {f}")
@@ -30,7 +30,7 @@ for ref in sorted(img_refs):
         errors.append(f"Broken or case-mismatched image reference: {ref}")
 
 # 4. Syntax check JS files with Node (if available)
-for jf in ["spiderverse-3d.js", "fluid-motion.js", "live-support.js", "ecart-extras.js"]:
+for jf in ["spiderverse-3d.js", "fluid-motion.js", "live-support.js", "ecart-extras.js", "ecart-command.js", "ecart-compare.js", "ecart-sound.js"]:
     p = ROOT / jf
     try:
         r = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True)
