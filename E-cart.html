@@ -1552,11 +1552,16 @@
                                 </div>
                             </div>
 
-                            ${order.status !== 'Delivered' ? `
-                                <button class="simulate-status-update-btn spidey-btn-blue px-6 py-2.5 rounded-full mt-6 transition-colors duration-300 flex items-center justify-center">
-                                    Simulate Status Update <i class="fas fa-sync-alt ml-2"></i>
+                            <div class="flex flex-wrap gap-3 mt-6">
+                                ${order.status !== 'Delivered' ? `
+                                    <button class="simulate-status-update-btn spidey-btn-blue px-5 py-2.5 rounded-full transition-colors duration-300 flex items-center justify-center text-sm font-semibold">
+                                        Simulate Status Update <i class="fas fa-sync-alt ml-2"></i>
+                                    </button>
+                                ` : ''}
+                                <button type="button" class="download-invoice-btn px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold flex items-center gap-2 transition-colors">
+                                    <i class="fas fa-receipt text-cyan-400"></i> View Invoice
                                 </button>
-                            ` : ''}
+                            </div>
 
                             <div class="mt-6 border-t pt-4">
                                 <h4 class="text-base font-semibold text-white mb-2">Items:</h4>
@@ -1571,6 +1576,13 @@
                         if (simulateButton) {
                             simulateButton.addEventListener('click', () => simulateStatusUpdate(order.id));
                         }
+                        orderCard.querySelector('.download-invoice-btn')?.addEventListener('click', () => {
+                            const w = window.open('', '_blank', 'width=680,height=760');
+                            if (!w) { showToast('Popup blocked', 'Allow popups to open your invoice.', 'error'); return; }
+                            const rows = order.items.map(i => `<tr><td style="padding:10px;border-bottom:1px solid #e2e8f0;">${escapeHtml(i.name)}</td><td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:center;">${i.quantity}</td><td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:right;">₹${(i.price * i.quantity).toFixed(2)}</td></tr>`).join('');
+                            w.document.write(`<!DOCTYPE html><html><head><title>Invoice #${order.id}</title><style>body{font-family:system-ui,sans-serif;padding:36px;color:#0f172a;max-width:620px;margin:0 auto;}h1{color:#b80f24;margin:0;}table{width:100%;border-collapse:collapse;margin:24px 0;}th{background:#0f172a;color:#fff;padding:10px;text-align:left;}.btn{background:#b80f24;color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:700;}@media print{.btn{display:none;}}</style></head><body><h1>E-CART INVOICE</h1><p style="color:#475569;">Order <strong>#${order.id}</strong> &bull; Tracking: ${order.trackingNumber} &bull; Payment: ${String(order.paymentMethod || '').toUpperCase()}</p><p>Status: <strong>${order.status}</strong> &bull; Est. Delivery: ${order.estimatedDelivery}</p><table><thead><tr><th>Item</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Amount</th></tr></thead><tbody>${rows}</tbody></table>${order.discount ? `<p style="text-align:right;color:#059669;">Discount (${order.coupon || ''}): -₹${Number(order.discount).toFixed(2)}</p>` : ''}<h2 style="text-align:right;">Total Paid: ₹${Number(order.total).toFixed(2)}</h2><button class="btn" onclick="window.print()">Print / Save PDF</button></body></html>`);
+                            w.document.close();
+                        });
                     });
                 }
             }

@@ -117,10 +117,10 @@
             </div>
             <div id="support-ai-panel" class="hidden px-3 py-2.5 bg-black/50 border-b border-white/10 text-xs">
                 <p class="text-slate-300 mb-1.5 font-semibold">Optional: Connect your own Gemini API key (local only)</p>
-                <div class="flex gap-1.5">
-                    <input type="password" id="support-ai-key-input" class="spidey-input text-xs py-1.5" placeholder="AIza... (stored locally)">
-                    <button type="button" id="support-ai-key-save" class="spidey-btn-blue px-3 rounded-lg text-xs font-bold">Save</button>
-                </div>
+                <form id="support-ai-form" class="flex gap-1.5">
+                    <input type="password" id="support-ai-key-input" autocomplete="off" class="spidey-input text-xs py-1.5" placeholder="Optional API key (local only)">
+                    <button type="submit" id="support-ai-key-save" class="spidey-btn-blue px-3 rounded-lg text-xs font-bold">Save</button>
+                </form>
                 <p id="support-ai-status" class="text-[11px] text-cyan-300 mt-1"></p>
             </div>
             <div id="support-messages" class="support-messages"></div>
@@ -197,7 +197,7 @@
             aiKeyInput.value = existing;
             aiStatus.textContent = existing ? 'Gemini AI mode active (local key saved).' : 'Using built-in instant support mode.';
         });
-        drawer.querySelector('#support-ai-key-save').addEventListener('click', () => {
+        drawer.querySelector('#support-ai-form').addEventListener('submit', (e) => { e.preventDefault();
             const val = aiKeyInput.value.trim();
             if (val) {
                 localStorage.setItem(KEY_STORAGE, val);
