@@ -1082,15 +1082,15 @@
                 const subEl = document.getElementById('checkout-subtotal');
                 const discRow = document.getElementById('checkout-discount-row');
                 const discEl = document.getElementById('checkout-discount');
-                if (subEl) subEl.textContent = `₹${subtotal.toFixed(2)}`;
+                if (subEl) subEl.textContent = formatINR(subtotal);
                 if (discRow && discEl) {
                     discRow.classList.toggle('hidden', discount <= 0);
-                    discEl.textContent = `-₹${discount.toFixed(2)} (${appliedCoupon || ''})`;
+                    discEl.textContent = `-${formatINR(discount)} (${appliedCoupon || ''})`;
                 }
-                finalTotalDisplay.textContent = `₹${final.toFixed(2)}`;
-                codTotalDisplay.textContent = `₹${final.toFixed(2)}`;
-                upiTotalDisplay.textContent = `₹${final.toFixed(2)}`;
-                cardTotalDisplay.textContent = `₹${final.toFixed(2)}`;
+                finalTotalDisplay.textContent = formatINR(final);
+                codTotalDisplay.textContent = formatINR(final);
+                upiTotalDisplay.textContent = formatINR(final);
+                cardTotalDisplay.textContent = formatINR(final);
             }
             document.querySelectorAll('.quick-promo-pill').forEach(pill => {
                 pill.addEventListener('click', () => {
@@ -1144,6 +1144,8 @@
             // Orders List elements
             const ordersSection = document.getElementById('orders-section');
             const noOrdersYetMessage = document.getElementById('no-orders-yet-message');
+            const inrFmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+            function formatINR(n) { return inrFmt.format(Math.round(Number(n) || 0)); }
             const ordersListContainer = document.getElementById('orders-list');
             document.getElementById('orders-search-input')?.addEventListener('input', () => displayOrders());
             document.getElementById('orders-status-filter')?.addEventListener('change', () => displayOrders());
@@ -1280,7 +1282,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center space-x-2">
-                                <span class="font-semibold text-cyan-400 text-sm">₹${(item.price * item.quantity).toFixed(2)}</span>
+                                <span class="font-semibold text-cyan-400 text-sm">${formatINR(item.price * item.quantity)}</span>
                                 <button class="remove-from-cart-btn text-red-500 hover:text-red-700 text-lg" data-id="${item.id}">
                                     <i class="fas fa-times-circle"></i>
                                 </button>
@@ -1293,12 +1295,12 @@
 
                 saveCart();
                 cartCountSpan.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
-                cartTotalSpan.textContent = `₹${total.toFixed(2)}`;
-                modalCartTotalSpan.textContent = `₹${total.toFixed(2)}`; // Update modal total as well
-                codTotalDisplay.textContent = `₹${total.toFixed(2)}`;
-                upiTotalDisplay.textContent = `₹${total.toFixed(2)}`;
-                cardTotalDisplay.textContent = `₹${total.toFixed(2)}`;
-                finalTotalDisplay.textContent = `₹${total.toFixed(2)}`;
+                cartTotalSpan.textContent = formatINR(total);
+                modalCartTotalSpan.textContent = formatINR(total); // Update modal total as well
+                codTotalDisplay.textContent = formatINR(total);
+                upiTotalDisplay.textContent = formatINR(total);
+                cardTotalDisplay.textContent = formatINR(total);
+                finalTotalDisplay.textContent = formatINR(total);
             }
 
             // Add to cart functionality (handles both product cards and product detail modal)
@@ -1495,9 +1497,9 @@
                         <div class="flex items-center justify-between py-2 border-b border-white/10 text-sm">
                             <div class="flex items-center gap-3">
                                 <img src="${item.image}" alt="${item.name}" class="w-10 h-10 object-cover rounded-lg border border-white/15">
-                                <div><p class="text-slate-100 font-medium">${item.name}</p><p class="text-xs text-slate-400">Qty: ${item.quantity} &times; ₹${item.price.toFixed(2)}</p></div>
+                                <div><p class="text-slate-100 font-medium">${item.name}</p><p class="text-xs text-slate-400">Qty: ${item.quantity} &times; ${formatINR(item.price)}</p></div>
                             </div>
-                            <span class="font-semibold text-cyan-400">₹${(item.price * item.quantity).toFixed(2)}</span>
+                            <span class="font-semibold text-cyan-400">${formatINR(item.price * item.quantity)}</span>
                         </div>
                     `).join('');
                     
@@ -1692,7 +1694,7 @@
                 const statSpent = document.getElementById('orders-stat-spent');
                 const statDel = document.getElementById('orders-stat-delivered');
                 if (statCount) statCount.textContent = userOrders.length;
-                if (statSpent) statSpent.textContent = `₹${userOrders.reduce((s, o) => s + Number(o.total || 0), 0).toFixed(2)}`;
+                if (statSpent) statSpent.textContent = formatINR(userOrders.reduce((s, o) => s + Number(o.total || 0), 0));
                 if (statDel) statDel.textContent = userOrders.filter(o => o.status === 'Delivered').length;
 
                 const oq = (document.getElementById('orders-search-input')?.value || '').trim().toLowerCase();
@@ -1721,7 +1723,7 @@
                                     <p class="text-sm text-slate-300 mt-1">Tracking Number: <span class="font-medium">${order.trackingNumber}</span></p>
                                 </div>
                                 <div class="mt-3 md:mt-0 md:text-right">
-                                    <p class="text-lg font-semibold text-slate-200">Total: <span class="text-cyan-400">₹${order.total.toFixed(2)}</span>${order.coupon ? ` <span class="text-xs text-emerald-400">(${order.coupon})</span>` : ''}</p>
+                                    <p class="text-lg font-semibold text-slate-200">Total: <span class="text-cyan-400">${formatINR(order.total)}</span>${order.coupon ? ` <span class="text-xs text-emerald-400">(${order.coupon})</span>` : ''}</p>
                                     <p class="text-sm text-slate-300">Status: <span class="font-bold text-red-400">${order.status}</span></p>
                                 </div>
                             </div>
@@ -1769,7 +1771,7 @@
                             <div class="mt-6 border-t pt-4">
                                 <h4 class="text-base font-semibold text-white mb-2">Items:</h4>
                                 <ul class="list-disc list-inside text-slate-300 text-sm">
-                                    ${order.items.map(item => `<li>${item.name} (Qty: ${item.quantity}) - ₹${(item.price * item.quantity).toFixed(2)}</li>`).join('')}
+                                    ${order.items.map(item => `<li>${item.name} (Qty: ${item.quantity}) - ${formatINR(item.price * item.quantity)}</li>`).join('')}
                                 </ul>
                             </div>
                         `;
@@ -2067,7 +2069,7 @@
                         }
 
                         discountHtml = `
-                            <span class="text-slate-400 line-through text-sm whitespace-nowrap">₹${originalPrice.toFixed(2)}</span>
+                            <span class="text-slate-400 line-through text-sm whitespace-nowrap">${formatINR(originalPrice)}</span>
                             <span class="text-red-400 font-bold text-xs whitespace-nowrap">(${discountPercentage}% OFF)</span>
                         `;
                     }
@@ -2100,7 +2102,7 @@
                             <p class="text-gray-600 text-center mb-4">${item.description}</p>
                             <div class="flex flex-col items-center justify-center w-full space-y-2">
                                 <div class="flex items-baseline flex-wrap justify-center gap-x-1.5 gap-y-0.5">
-                                    <span class="product-price-tag text-2xl font-bold mr-2">₹${dealPrice.toFixed(2)}</span>
+                                    <span class="product-price-tag text-2xl font-bold mr-2">${formatINR(dealPrice)}</span>
                                     ${discountHtml}
                                 </div>
                                 <div class="flex items-center space-x-2">
@@ -2391,10 +2393,10 @@
 
                 productModalName.textContent = product.name;
                 productModalDescription.textContent = product.description;
-                productModalPrice.textContent = `₹${product.price.toFixed(2)}`;
+                productModalPrice.textContent = formatINR(product.price);
 
                 if (product.originalPrice && product.originalPrice > product.price) {
-                    productModalOriginalPrice.textContent = `₹${product.originalPrice.toFixed(2)}`;
+                    productModalOriginalPrice.textContent = formatINR(product.originalPrice);
                     productModalDiscount.textContent = product.discountHtml.match(/\((.*?)\)/)?.[1] || ''; // Extract percentage
                     productModalOriginalPrice.classList.remove('hidden');
                     productModalDiscount.classList.remove('hidden');
