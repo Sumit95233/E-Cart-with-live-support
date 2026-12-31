@@ -429,6 +429,29 @@
                     </div>
                 </div>
             </div>
+            <div class="reviews-panel">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-hero text-base text-white"><i class="fas fa-comments text-cyan-400 mr-1.5"></i> Customer Reviews</h4>
+                    <span id="modal-user-reviews-count" class="text-xs text-slate-400"></span>
+                </div>
+                <form id="product-review-form" class="mb-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs text-slate-300 font-semibold">Your Rating:</span>
+                        <div class="star-picker" id="review-star-picker">
+                            <button type="button" data-star="1">★</button>
+                            <button type="button" data-star="2">★</button>
+                            <button type="button" data-star="3">★</button>
+                            <button type="button" data-star="4">★</button>
+                            <button type="button" data-star="5" class="is-lit">★</button>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="review-comment-input" class="spidey-input text-xs py-2" placeholder="Share a quick review..." required>
+                        <button type="submit" class="spidey-btn-blue px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap">Post</button>
+                    </div>
+                </form>
+                <div id="product-reviews-list" class="space-y-2"></div>
+            </div>
         </div>
     </div>
 
@@ -2148,8 +2171,54 @@
             });
             renderRecentlyViewed();
 
+            
+            // Product Reviews (localStorage persisted per product)
+            const REVIEWS_KEY = 'ecartReviews';
+            let activeReviewProductId = null;
+            let selectedReviewStar = 5;
+            function loadProductReviews(pid) {
+                try { const all = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '{}'); return all[pid] || []; } catch { return []; }
+            }
+            function renderProductReviews(pid) {
+                const listEl = document.getElementById('product-reviews-list');
+                const cntEl = document.getElementById('modal-user-reviews-count');
+                if (!listEl) return;
+                const revs = loadProductReviews(pid);
+                if (cntEl) cntEl.textContent = revs.length ? `${revs.length} verified note${revs.length > 1 ? 's' : ''}` : 'Be the first to review!';
+                listEl.innerHTML = revs.map(r => `<div class="review-item"><div class="flex items-center justify-between text-xs"><strong class="text-white">${escapeHtml(r.user)}</strong><span class="text-amber-400">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span></div><p class="text-slate-300 text-xs mt-1">${escapeHtml(r.text)}</p><p class="text-[10px] text-slate-500 mt-1">${escapeHtml(r.date)}</p></div>`).join('');
+            }
+            function paintStarPicker() {
+                document.querySelectorAll('#review-star-picker button').forEach(b => {
+                    b.classList.toggle('is-lit', Number(b.dataset.star) <= selectedReviewStar);
+                });
+            }
+            document.querySelectorAll('#review-star-picker button').forEach(b => {
+                b.addEventListener('click', () => { selectedReviewStar = Number(b.dataset.star); paintStarPicker(); });
+            });
+            document.getElementById('product-review-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!activeReviewProductId) return;
+                const input = document.getElementById('review-comment-input');
+                const txt = (input?.value || '').trim();
+                if (!txt) return;
+                const all = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '{}');
+                all[activeReviewProductId] = all[activeReviewProductId] || [];
+                all[activeReviewProductId].unshift({
+                    user: currentUser?.username || 'Guest',
+                    stars: selectedReviewStar,
+                    text: txt,
+                    date: new Date().toLocaleDateString()
+                });
+                localStorage.setItem(REVIEWS_KEY, JSON.stringify(all));
+                if (input) input.value = '';
+                renderProductReviews(activeReviewProductId);
+                showToast('Review Posted!', 'Thanks for your feedback.', 'success');
+            });
+
             function openProductDetailModal(product) {
                 recordRecentlyViewed(product);
+                activeReviewProductId = product.id;
+                selectedReviewStar = 5; paintStarPicker(); renderProductReviews(product.id);
                 // Set main image
                 productModalImage.src = product.images[0]; // Display the first image by default
                 productModalImage.alt = product.name;

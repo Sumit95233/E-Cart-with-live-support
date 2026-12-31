@@ -100,3 +100,21 @@ body[data-suit="iron"] .spidey-btn-blue {
     width: 48px; height: 48px; border-radius: 10px;
     background: #fff; object-fit: contain; padding: 2px; flex-shrink: 0;
 }
+
+/* PRODUCT REVIEWS */
+.reviews-panel {
+    margin-top: 1.25rem; padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    max-height: 220px; overflow-y: auto;
+}
+.star-picker button {
+    font-size: 1.15rem; color: #475569; cursor: pointer;
+    transition: transform 0.18s ease, color 0.18s ease;
+    background: transparent; border: none; padding: 0 2px;
+}
+.star-picker button.is-lit, .star-picker button:hover { color: #fbbf24; transform: scale(1.18); }
+.review-item {
+    padding: 0.65rem 0.75rem; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
