@@ -1,5 +1,5 @@
 // E-Cart — Lightweight Offline-Ready Service Worker
-const CACHE = 'ecart-v10';
+const CACHE = 'ecart-v11';
 const SHELL = [
   './',
   './E-cart.html',
