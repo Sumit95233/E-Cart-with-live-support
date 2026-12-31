@@ -342,7 +342,7 @@
     </footer>
 
     <div id="checkout-modal" class="modal spidey-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
-        <div class="modal-content spidey-modal-content p-6 sm:p-8 max-w-lg w-full relative transform scale-95 opacity-0">
+        <div id="checkout-modal-box" class="modal-content spidey-modal-content p-5 sm:p-7 max-w-lg w-full max-h-[92dvh] overflow-y-auto relative transform scale-95 opacity-0 transition-all duration-300">
             <button id="close-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-red-400 text-2xl transition-colors"><i class="fas fa-times-circle"></i></button>
             <h2 class="spidey-section-title text-2xl sm:text-3xl font-bold mb-6 text-center">Complete Your Order</h2>
             <div class="mb-6">
@@ -364,30 +364,39 @@
                 <button id="next-step-button" class="w-full bg-gray-500 text-white py-3 rounded-xl mt-6 hover:bg-gray-600 transition-colors duration-300 font-semibold" disabled>Next Step</button>
             </div>
             <div id="step-2-content" class="hidden">
-                <h3 class="text-xl font-semibold text-white mb-4 text-center">Review Your Order</h3>
-                <div class="p-3 rounded-xl bg-white/5 border border-white/10 mb-3">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-xs font-bold uppercase tracking-wider text-cyan-300"><i class="fas fa-location-dot mr-1"></i> Deliver To</span>
-                        <button type="button" id="checkout-manage-addr-btn" class="text-[11px] text-blue-300 hover:text-cyan-300 font-semibold">Manage</button>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+                    <div class="space-y-3">
+                        <h3 class="font-hero text-base text-white flex items-center gap-2"><i class="fas fa-bag-shopping text-cyan-400"></i> Order Summary</h3>
+                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300"><i class="fas fa-location-dot mr-1"></i> Deliver To</span>
+                                <button type="button" id="checkout-manage-addr-btn" class="text-[11px] text-blue-300 hover:text-cyan-300 font-semibold">Manage</button>
+                            </div>
+                            <select id="checkout-address-select" class="spidey-input text-xs py-2"></select>
+                        </div>
+                        <div id="review-order-summary" class="max-h-36 overflow-y-auto pr-1 space-y-2"></div>
+                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                            <div class="flex gap-2">
+                                <input type="text" id="promo-code-input" class="spidey-input text-xs uppercase py-2" placeholder="Enter promo code">
+                                <button type="button" id="apply-promo-btn" class="spidey-btn-blue px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap">Apply</button>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                <button type="button" class="quick-promo-pill text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/30" data-code="SPIDEY20">SPIDEY20</button>
+                                <button type="button" class="quick-promo-pill text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/30" data-code="WEB10">WEB10</button>
+                                <button type="button" class="quick-promo-pill text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/30" data-code="FIRST500">FIRST500</button>
+                            </div>
+                            <p id="promo-status" class="text-xs mt-1.5 hidden"></p>
+                        </div>
+                        <div class="border-t border-white/15 pt-2.5 space-y-1 text-xs sm:text-sm">
+                            <div class="flex justify-between text-slate-300"><span>Subtotal</span><span id="checkout-subtotal">₹0</span></div>
+                            <div class="flex justify-between text-emerald-400 hidden" id="checkout-discount-row"><span>Promo Discount</span><span id="checkout-discount">-₹0</span></div>
+                            <div class="flex justify-between text-slate-300"><span>Delivery</span><span class="text-emerald-400 font-semibold">FREE</span></div>
+                            <div class="flex justify-between items-center pt-2 border-t border-white/15"><span class="font-bold text-base text-white">Final Total</span><span id="final-total" class="font-hero text-xl text-cyan-400">₹0</span></div>
+                        </div>
                     </div>
-                    <select id="checkout-address-select" class="spidey-input text-xs py-2"></select>
-                </div>
-                <div id="review-order-summary" class="max-h-40 overflow-y-auto pr-2 space-y-3 mb-4"></div>
-                <div class="p-3 rounded-xl bg-white/5 border border-white/10 mb-4">
-                    <div class="flex gap-2">
-                        <input type="text" id="promo-code-input" class="spidey-input text-xs sm:text-sm uppercase" placeholder="Promo: SPIDEY20, WEB10, FIRST500">
-                        <button type="button" id="apply-promo-btn" class="spidey-btn-blue px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap">Apply</button>
-                    </div>
-                    <p id="promo-status" class="text-xs mt-1.5 hidden"></p>
-                </div>
-                <div class="border-t border-white/15 pt-3 space-y-1.5 text-sm">
-                    <div class="flex justify-between text-slate-300"><span>Subtotal</span><span id="checkout-subtotal">₹0.00</span></div>
-                    <div class="flex justify-between text-emerald-400 hidden" id="checkout-discount-row"><span>Promo Discount</span><span id="checkout-discount">-₹0.00</span></div>
-                    <div class="flex justify-between text-slate-300"><span>Delivery</span><span class="text-emerald-400 font-semibold">FREE</span></div>
-                </div>
-                <div class="border-t border-white/15 pt-3 mt-2 flex justify-between items-center"><span class="font-bold text-xl text-slate-200">Final Total:</span><span id="final-total" class="font-bold text-xl text-cyan-400">₹0.00</span></div>
-                <p id="selected-payment-method-display" class="mt-2 text-sm text-slate-300 text-center"></p>
-                <div id="payment-forms-container" class="mt-5 border-t border-white/15 pt-5 max-h-60 overflow-y-auto pr-2">
+                    <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                        <p id="selected-payment-method-display" class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3"></p>
+                        <div id="payment-forms-container" class="space-y-2">
                     <div id="cod-form" class="payment-form hidden">
                         <p class="text-slate-300 mb-4 text-center">You will pay <span class="font-bold text-cyan-400" id="cod-total-display">₹0.00</span> upon delivery.</p>
                         <button class="confirm-payment-btn spidey-btn-primary w-full py-3 flex items-center justify-center" data-method="cod"><span id="cod-button-text">Confirm COD Order</span><div id="cod-spinner" class="spinner ml-2 hidden"></div></button>
@@ -408,7 +417,9 @@
                         <button class="confirm-payment-btn spidey-btn-primary w-full py-3 flex items-center justify-center" data-method="card"><span id="card-button-text">Pay <span id="card-total-display">₹0.00</span> with Card</span><div id="card-spinner" class="spinner ml-2 hidden"></div></button>
                     </div>
                 </div>
-                <p id="payment-error-message" class="text-center text-red-500 mt-4 hidden text-sm"></p>
+                    </div>
+                </div>
+                <p id="payment-error-message" class="text-center text-red-500 mt-3 hidden text-sm"></p>
                 <div class="flex justify-between mt-5"><button id="back-to-step-1" class="bg-white/10 hover:bg-white/20 text-white py-2 px-4 rounded-xl transition-colors duration-300 border border-white/15"><i class="fas fa-arrow-left mr-2"></i> Back</button></div>
             </div>
         </div>
@@ -1081,6 +1092,13 @@
                 upiTotalDisplay.textContent = `₹${final.toFixed(2)}`;
                 cardTotalDisplay.textContent = `₹${final.toFixed(2)}`;
             }
+            document.querySelectorAll('.quick-promo-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const inp = document.getElementById('promo-code-input');
+                    if (inp) inp.value = pill.dataset.code;
+                    document.getElementById('apply-promo-btn')?.click();
+                });
+            });
             document.getElementById('apply-promo-btn')?.addEventListener('click', () => {
                 const input = document.getElementById('promo-code-input');
                 const status = document.getElementById('promo-status');
@@ -1406,6 +1424,7 @@
                     // Reset to step 1
                     step1Content.classList.remove('hidden');
                     step2Content.classList.add('hidden');
+                    document.getElementById('checkout-modal-box')?.classList.replace('max-w-3xl', 'max-w-lg');
                     step1Dot.classList.add('active');
                     step2Dot.classList.remove('active');
                     nextStepButton.disabled = true;
@@ -1467,6 +1486,7 @@
                 if (selectedPaymentMethod) {
                     step1Content.classList.add('hidden');
                     step2Content.classList.remove('hidden');
+                    document.getElementById('checkout-modal-box')?.classList.replace('max-w-lg', 'max-w-3xl');
                     step1Dot.classList.remove('active');
                     step2Dot.classList.add('active');
                     
@@ -1511,6 +1531,7 @@
             backToStep1Button.addEventListener('click', () => {
                 step1Content.classList.remove('hidden');
                 step2Content.classList.add('hidden');
+                document.getElementById('checkout-modal-box')?.classList.replace('max-w-3xl', 'max-w-lg');
                 step1Dot.classList.add('active');
                 step2Dot.classList.remove('active');
                 
