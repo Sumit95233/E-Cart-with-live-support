@@ -117,6 +117,7 @@
             const sections = [
                 { id: 'hero-section', label: 'Hero' },
                 { id: 'categories-section', label: 'Drops & Categories' },
+                { id: 'lookbook-runway', label: 'Lookbook Runway' },
                 { id: 'product-listing-section', label: 'Catalog' },
                 { id: 'editorial-bento', label: 'Why E-Cart' }
             ];

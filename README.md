@@ -86,3 +86,5 @@ Never commit API keys into client-side HTML/JS. Use the optional in-browser gear
 - **Back-to-Top Circular Progress Ring Orb** — SVG ring fills as you scroll and glides cleanly to top via Lenis.
 - **Desktop Section Jump Rail** — subtle right-edge dots tracking the active section (`Hero`, `Drops & Categories`, `Catalog`, `Why E-Cart`).
 - **Editorial Bento Showcase** — asymmetrical 4-tile highlight grid with GSAP ScrollTrigger reveals.
+
+- **Flagship Scroll & Storefront UX** — Single-row Floating Glass Island Navbar, Double-Bezel **Lookbook Runway** with drag/arrow scroll & progress bar, parallax category watermarks, sticky frosted Filter Dock with **4-Col / 3-Col / List** density toggle, velocity-reactive marquee, **Fly-to-Bag** thumbnail arc + badge pulse, copyable promo pills, and smart mobile **Quick-Bag** bar.

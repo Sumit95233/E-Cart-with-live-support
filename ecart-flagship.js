@@ -231,3 +231,77 @@
         mountDensityToggle(); initVelocityMarquee();
     }
 })();
+
+(function initFlyToBagAndQuickBar() {
+    const fmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+
+    function spawnFlyArc(btn) {
+        if (document.body.classList.contains('fx-reduced') || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+        const imgSrc = btn.dataset.image;
+        const target = document.getElementById('cart-button');
+        if (!imgSrc || !target) return;
+
+        const srcRect = (btn.closest('.product-card, .lookbook-core, .modal-content')?.querySelector('img') || btn).getBoundingClientRect();
+        const dstRect = target.getBoundingClientRect();
+        if (!srcRect.width || !dstRect.width) return;
+
+        const ghost = document.createElement('img');
+        ghost.src = imgSrc;
+        ghost.className = 'fly-bag-ghost';
+        ghost.style.left = `${srcRect.left + srcRect.width / 2 - 29}px`;
+        ghost.style.top = `${srcRect.top + srcRect.height / 2 - 29}px`;
+        document.body.appendChild(ghost);
+
+        const dx = (dstRect.left + dstRect.width / 2) - (srcRect.left + srcRect.width / 2);
+        const dy = (dstRect.top + dstRect.height / 2) - (srcRect.top + srcRect.height / 2);
+        const anim = ghost.animate([
+            { transform: 'translate3d(0, 0, 0) scale(1) rotate(0deg)', opacity: 1 },
+            { transform: `translate3d(${dx * 0.45}px, ${Math.min(dy * 0.35, -70)}px, 0) scale(0.78) rotate(-14deg)`, opacity: 0.96, offset: 0.48 },
+            { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.22) rotate(12deg)`, opacity: 0.25 }
+        ], { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+
+        anim.onfinish = () => {
+            ghost.remove();
+            const badge = document.getElementById('cart-count');
+            if (badge) {
+                badge.classList.remove('bag-pulse');
+                void badge.offsetWidth;
+                badge.classList.add('bag-pulse');
+            }
+        };
+    }
+
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.add-to-cart-btn');
+        if (!btn || !btn.dataset.id || !btn.dataset.image) return;
+        spawnFlyArc(btn);
+    }, true);
+
+    function mountMobileQuickBag() {
+        if (document.getElementById('mobile-quick-bag')) return;
+        const bar = document.createElement('div');
+        bar.id = 'mobile-quick-bag';
+        bar.innerHTML = `<span class="text-xs font-bold text-cyan-300" id="mqb-meta">0 items</span><span class="text-sm font-hero text-white font-bold" id="mqb-total">₹0</span><button type="button" id="mqb-open-btn" class="spidey-btn-primary px-3.5 py-1.5 rounded-full text-[11px] font-bold">View Bag <i class="fas fa-arrow-right ml-1"></i></button>`;
+        document.body.appendChild(bar);
+        bar.querySelector('#mqb-open-btn').addEventListener('click', () => document.getElementById('cart-button')?.click());
+
+        const sync = () => {
+            let cart = [];
+            try { cart = JSON.parse(localStorage.getItem('ecartCart') || '[]'); } catch {}
+            const count = cart.reduce((s, i) => s + Number(i.quantity || 1), 0);
+            const total = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.quantity || 1), 0);
+            bar.querySelector('#mqb-meta').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+            bar.querySelector('#mqb-total').textContent = fmt.format(Math.round(total));
+            const visible = count > 0 && window.scrollY > 280 && !document.body.classList.contains('is-auth-mode') && !document.body.classList.contains('bag-drawer-open');
+            bar.classList.toggle('is-visible', visible);
+        };
+        window.addEventListener('scroll', sync, { passive: true });
+        document.addEventListener('click', () => setTimeout(sync, 80));
+        const itemsEl = document.getElementById('cart-items');
+        if (itemsEl) new MutationObserver(sync).observe(itemsEl, { childList: true, subtree: true });
+        sync();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountMobileQuickBag);
+    else mountMobileQuickBag();
+})();
