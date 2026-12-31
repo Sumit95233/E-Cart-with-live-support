@@ -23,6 +23,7 @@
     <div class="spidey-scanlines" aria-hidden="true"></div>
     <canvas id="spidey-fx-canvas" aria-hidden="true"></canvas>
     <div id="spidey-warp-flash" class="spidey-warp-flash" aria-hidden="true"></div>
+    <div id="spidey-toast-stack" aria-live="polite" aria-atomic="true"></div>
 
     <div id="spidey-hud-top" class="spidey-hud-top">
         <div class="spidey-hud-pill"><span class="spidey-live-dot"></span><span>EARTH-616 // E-CART 3D</span></div>
@@ -352,6 +353,26 @@
             const messageModalTitle = document.getElementById('message-modal-title');
             const messageModalContent = document.getElementById('message-modal-content');
             const messageModalCloseBtn = document.getElementById('message-modal-close-btn');
+
+            function showToast(title, message, type = 'success') {
+                const stack = document.getElementById('spidey-toast-stack');
+                if (!stack) { showCustomMessage(title, message); return; }
+                const icon = type === 'error' ? 'fa-circle-exclamation text-red-400'
+                    : (type === 'info' ? 'fa-circle-info text-cyan-400' : 'fa-circle-check text-emerald-400');
+                const el = document.createElement('div');
+                el.className = `spidey-toast toast-${type}`;
+                el.innerHTML = `<i class="fas ${icon} mt-0.5 text-lg"></i><div class="text-sm flex-grow"><p class="font-bold text-white leading-tight">${escapeHtml(title)}</p><p class="text-slate-300 text-xs mt-0.5">${escapeHtml(message)}</p></div><button type="button" class="text-slate-400 hover:text-white text-xs" aria-label="Dismiss">&times;</button>`;
+                el.querySelector('button').addEventListener('click', () => {
+                    el.classList.add('toast-out');
+                    setTimeout(() => el.remove(), 250);
+                });
+                stack.appendChild(el);
+                setTimeout(() => {
+                    el.classList.add('toast-out');
+                    setTimeout(() => el.remove(), 250);
+                }, 3200);
+            }
+            window.showToast = showToast;
 
             function showCustomMessage(title, message) {
                 messageModalTitle.textContent = title;
@@ -866,7 +887,7 @@
                         });
                     }
                     updateCartDisplay();
-                    showCustomMessage("Item Added!", `${selectedQuantity} x ${productName} added to your cart.`);
+                    showToast("Added to Cart", `${selectedQuantity} × ${productName}`, "success");
                     
                     // Add bounce effect to cart icon
                     window.SpiderVerseFX?.burstConfetti('cart');
@@ -908,7 +929,7 @@
 
                     cart = cart.filter(item => item.id !== productId);
                     updateCartDisplay();
-                    showCustomMessage("Item Removed", `Item removed from your cart.`);
+                    showToast("Item Removed", "Item removed from your cart.", "info");
                 }
             });
 
@@ -1180,7 +1201,7 @@
 
                 localStorage.setItem('ecartUserOrders', JSON.stringify(userOrders));
                 displayOrders(); // Re-render all orders to reflect the change
-                showCustomMessage("Status Updated", `Order #${orderId} is now ${order.status}.`);
+                showToast("Order Updated", `Order #${orderId} is now ${order.status}.`, "success");
             }
 
             // Function to render all orders
