@@ -69,3 +69,12 @@ Never commit API keys into client-side HTML/JS. Use the optional in-browser gear
 - **Flash Deal Bar & Featured Drop Spotlight** — live countdown timer, 1-click copyable `SPIDEY20` coupon button, and 3 curated spotlight hero cards.
 - **Quick-View 3D Zoom Loupe** — cursor-tracking `1.85×` zoom inside the product detail studio image stage.
 - **Optional Web Audio SFX Engine** — zero-MP3 synthesized UI haptic clicks/chimes (defaults OFF; toggle via navbar `SFX` button).
+
+## Beast Mode Upgrades (`spiderverse-3d.js`, `ecart-beast.js`, `ecart-beast.css`, `sw.js`)
+
+- **Custom GLSL Multiverse Portal Shader** — real WebGL `ShaderMaterial` swirling plasma halo behind the 3D Spider emblem, dynamically synced with **Classic / Miles / Iron Spider** suit themes + mouse-tracking dynamic spotlight + scroll-depth camera zoom.
+- **GSAP + ScrollTrigger Motion** — magnetic cursor-tracking CTAs (`quickTo`), scrubbed hero portal parallax, and animated hero stat counters.
+- **Smart Cart Cross-Sell** — genuine `Complete Your Look` recommendations right inside the Cart Dropdown.
+- **Global Keyboard Shortcuts (`?` cheat-sheet)** — `Ctrl+K` Command Palette, `/` Search, `T` Cycle Suit, `C` Compare, `L` Live Support, `F` 3D FX, `S` Sound FX, `Esc` Close.
+- **Promo Confetti Side Cannons** — dual celebratory web-spark bursts when applying a valid promo code.
+- **Offline-Ready PWA Service Worker** — network-first HTML + cache-first static shell caching (`sw.js`).
