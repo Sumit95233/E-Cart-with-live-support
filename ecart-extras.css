@@ -63,3 +63,40 @@ body[data-suit="iron"] .spidey-btn-blue {
 .suit-swatch[data-suit="classic"] { background: conic-gradient(#ff1e38 0 180deg, #1a6dff 180deg 360deg); }
 .suit-swatch[data-suit="miles"] { background: conic-gradient(#ff1744 0 180deg, #1e1b4b 180deg 360deg); }
 .suit-swatch[data-suit="iron"] { background: conic-gradient(#e11d48 0 180deg, #f5b800 180deg 360deg); }
+
+/* PRICE SLIDER & RECENTLY VIEWED */
+.spidey-range-wrap {
+    display: flex; align-items: center; gap: 0.65rem;
+    padding: 0.45rem 0.85rem; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(155, 185, 255, 0.2);
+    font-size: 0.78rem; color: #dbe8ff;
+}
+.spidey-range {
+    -webkit-appearance: none; appearance: none;
+    width: 118px; height: 5px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--spidey-red), var(--spidey-cyan));
+    outline: none; cursor: pointer;
+}
+.spidey-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 15px; height: 15px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--spidey-cyan);
+    box-shadow: 0 0 10px var(--spidey-cyan);
+}
+.recently-viewed-strip {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 0.9rem;
+}
+.recent-mini-card {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.6rem; border-radius: 14px; cursor: pointer;
+    background: rgba(10, 16, 38, 0.78);
+    border: 1px solid rgba(155, 185, 255, 0.18);
+    transition: transform 0.22s ease, border-color 0.22s ease;
+}
+.recent-mini-card:hover { transform: translateY(-2px); border-color: var(--spidey-cyan); }
+.recent-mini-card img {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: #fff; object-fit: contain; padding: 2px; flex-shrink: 0;
+}
