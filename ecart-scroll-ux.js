@@ -65,6 +65,7 @@
         const mo = new MutationObserver(() => {
             const open = !drawer.classList.contains('hidden');
             backdrop.classList.toggle('hidden', !open);
+            document.body.classList.toggle('bag-drawer-open', open);
             document.body.classList.toggle('no-scroll', open || !document.getElementById('checkout-modal')?.classList.contains('hidden'));
             if (open) refreshMeter();
         });
@@ -137,6 +138,37 @@
                 });
             }, { rootMargin: '-35% 0px -45% 0px' });
             sections.forEach(s => { const el = document.getElementById(s.id); if (el) io.observe(el); });
+            let railTick = false;
+            const syncRailByScroll = () => {
+                railTick = false;
+                const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                const bento = document.getElementById('editorial-bento');
+                let activeId = null;
+                if (bento && !bento.classList.contains('hidden')) {
+                    const r = bento.getBoundingClientRect();
+                    if (window.scrollY >= max - 160 || r.top <= window.innerHeight * 0.62) {
+                        activeId = 'editorial-bento';
+                    }
+                }
+                if (!activeId) {
+                    const probe = window.innerHeight * 0.38;
+                    for (let i = sections.length - 1; i >= 0; i--) {
+                        const el = document.getElementById(sections[i].id);
+                        if (!el || el.classList.contains('hidden')) continue;
+                        if (el.getBoundingClientRect().top <= probe) { activeId = sections[i].id; break; }
+                    }
+                }
+                if (activeId) {
+                    rail.querySelectorAll('.rail-dot').forEach(dot => {
+                        dot.classList.toggle('is-active', dot.dataset.target === activeId);
+                    });
+                }
+            };
+            window.addEventListener('scroll', () => {
+                if (railTick) return;
+                railTick = true;
+                requestAnimationFrame(syncRailByScroll);
+            }, { passive: true });
         }
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
@@ -145,15 +177,56 @@
 
 (function initBentoReveal() {
     function run() {
-        if (!window.gsap || !window.ScrollTrigger || document.body.classList.contains('fx-reduced')) return;
-        const tiles = document.querySelectorAll('#editorial-bento .bento-tile');
+        const bento = document.getElementById('editorial-bento');
+        if (!bento) return;
+        const tiles = Array.from(bento.querySelectorAll('.bento-tile'));
         if (!tiles.length) return;
-        window.gsap.from(tiles, {
-            y: 36, opacity: 0, scale: 0.96, duration: 0.65, stagger: 0.1,
-            ease: 'power3.out', clearProps: 'transform,opacity',
-            scrollTrigger: { trigger: '#editorial-bento', start: 'top 84%', once: true }
-        });
+        const reduced = document.body.classList.contains('fx-reduced') || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+            tiles.forEach(t => { t.classList.remove('bento-pending'); t.classList.add('bento-revealed'); });
+            return;
+        }
+        const revealAll = () => {
+            tiles.forEach((t, i) => {
+                if (t.classList.contains('bento-revealed')) return;
+                setTimeout(() => {
+                    t.classList.remove('bento-pending');
+                    t.classList.add('bento-revealed');
+                }, i * 85);
+            });
+        };
+        const armIfBelowFold = () => {
+            if (bento.classList.contains('hidden')) return;
+            const rect = bento.getBoundingClientRect();
+            if (rect.top > window.innerHeight * 0.96) {
+                tiles.forEach(t => {
+                    if (!t.classList.contains('bento-revealed')) t.classList.add('bento-pending');
+                });
+            } else {
+                revealAll();
+            }
+        };
+        const io = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) {
+                revealAll();
+                io.disconnect();
+            }
+        }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+        io.observe(bento);
+        // Also reveal reliably on direct scroll jumps (e.g. jump rail or programmatic scroll)
+        let pendingCheck = false;
+        window.addEventListener('scroll', () => {
+            if (pendingCheck || bento.classList.contains('hidden')) return;
+            pendingCheck = true;
+            requestAnimationFrame(() => {
+                pendingCheck = false;
+                if (bento.getBoundingClientRect().top <= window.innerHeight * 0.92) revealAll();
+            });
+        }, { passive: true });
+        // Re-evaluate when section switches from hidden to visible (e.g. post-login)
+        new MutationObserver(armIfBelowFold).observe(bento, { attributes: true, attributeFilter: ['class'] });
+        armIfBelowFold();
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(run, 300));
-    else setTimeout(run, 300);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else run();
 })();

@@ -1013,7 +1013,7 @@ main.is-auth-active { min-height: 100dvh; padding: 0.75rem 1.25rem !important; }
 /* TOAST NOTIFICATIONS */
 #spidey-toast-stack {
     position: fixed;
-    bottom: 24px;
+    bottom: 84px;
     left: 24px;
     z-index: 9500;
     display: flex;

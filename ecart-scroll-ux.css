@@ -153,7 +153,7 @@ body.fx-reduced .marquee-track { animation: none !important; }
 /* DESKTOP SECTION JUMP RAIL */
 #section-jump-rail {
     position: fixed;
-    right: 14px;
+    right: 8px;
     top: 50%;
     transform: translateY(-50%);
     z-index: 40;
@@ -166,7 +166,7 @@ body.fx-reduced .marquee-track { animation: none !important; }
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.14);
 }
-@media (min-width: 1320px) {
+@media (min-width: 1440px) {
     body:not(.is-auth-mode) #section-jump-rail { display: flex; }
 }
 .rail-dot {
@@ -214,4 +214,39 @@ body.fx-reduced .marquee-track { animation: none !important; }
     border: 1px solid rgba(255, 255, 255, 0.18);
     display: inline-flex; align-items: center; justify-content: center;
     font-size: 1.25rem; color: var(--spidey-cyan); margin-bottom: 1rem;
+}
+
+/* Keep floating bottom controls clear while Slide-Over Bag Drawer is open */
+body.bag-drawer-open #compare-dock,
+body.bag-drawer-open #scroll-top-orb {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Desktop breathing room so #section-jump-rail sits cleanly in the right gutter */
+@media (min-width: 1440px) {
+    main.container { max-width: 1360px !important; }
+}
+
+/* Bullet-proof Bento reveal states (visible by default; never stuck at opacity 0) */
+.bento-tile.bento-pending {
+    opacity: 0.01;
+    transform: translateY(28px) scale(0.975);
+}
+.bento-tile.bento-revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+.bento-code {
+    display: inline-block;
+    padding: 0.1rem 0.42rem;
+    border-radius: 6px;
+    background: rgba(0, 225, 255, 0.12);
+    border: 1px solid rgba(0, 225, 255, 0.28);
+    color: #7eeeff;
+    font-family: 'Space Grotesk', ui-monospace, monospace;
+    font-size: 0.78em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
 }

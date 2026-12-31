@@ -435,5 +435,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .spidey-toolbar { padding: 0.85rem; gap: 0.65rem; }
     .spidey-range-wrap { width: 100%; justify-content: space-between; }
     .spidey-range { flex: 1; }
-    #spidey-toast-stack { left: 12px; right: 12px; bottom: 16px; width: auto; max-width: none; }
+    #spidey-toast-stack { left: 12px; right: 12px; bottom: 84px; width: auto; max-width: none; }
 }
