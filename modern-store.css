@@ -915,3 +915,97 @@ body.is-auth-mode {
 .rating-pill i { color: var(--accent) !important; }
 .spotlight-tag { color: var(--accent-hover) !important; }
 .ec-popover-item:hover { background: var(--surface-alt) !important; }
+
+/* =========================================================
+   EDITORIAL PRODUCT MOODBOARD BACKDROP (AUTH) &
+   TONAL E-COMMERCE BACKGROUND MOTIFS (STOREFRONT)
+   ========================================================= */
+body:not(.is-auth-mode) {
+  background-image:
+    radial-gradient(ellipse 68% 48% at 10% 0%, rgba(20, 54, 40, 0.085), transparent 62%),
+    radial-gradient(ellipse 56% 44% at 94% 4%, rgba(232, 100, 76, 0.14), transparent 58%),
+    radial-gradient(ellipse 60% 50% at 80% 100%, rgba(20, 54, 40, 0.07), transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23143628' stroke-opacity='0.075' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M36 42h24l-2.5 22h-19L36 42z'/%3E%3Cpath d='M42 42v-4a6 6 0 0 1 12 0v4'/%3E%3Cpath d='M178 44h18l14 14-14 14-14-14V44z'/%3E%3Ccircle cx='187' cy='53' r='2' fill='%23e8644c' fill-opacity='0.22' stroke='none'/%3E%3Cpath d='M78 186v-14a16 16 0 0 1 32 0v14'/%3E%3Crect x='74' y='182' width='8' height='14' rx='3'/%3E%3Crect x='106' y='182' width='8' height='14' rx='3'/%3E%3Cpath d='M196 172l14 10-5 16h-18l-5-16z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23e8644c' stroke-opacity='0.14' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='130' cy='124' r='22'/%3E%3Cpath d='M124 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3Ccircle cx='226' cy='122' r='3' fill='%23e8644c' fill-opacity='0.2' stroke='none'/%3E%3Ccircle cx='24' cy='132' r='2.5' fill='%23143628' fill-opacity='0.12' stroke='none'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: auto, auto, auto, 260px 260px !important;
+}
+
+#auth-section { position: relative; width: 100%; }
+.auth-grid { position: relative; z-index: 2; }
+.auth-moodboard { display: none; }
+body.is-auth-mode .auth-moodboard {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mb-card {
+  position: fixed;
+  margin: 0;
+  background: #fffaf0;
+  border: 1px solid rgba(224, 212, 190, 0.85);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 22px 48px rgba(12, 34, 24, 0.28);
+  opacity: 0.92;
+}
+.mb-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 11px;
+  background: #fffdf8;
+  filter: sepia(0.14) saturate(0.95) contrast(0.98);
+}
+.mb-tl { width: 146px; height: 164px; top: 34px; left: 26px; transform: rotate(-11deg); opacity: 0.78; }
+.mb-bl { width: 168px; height: 146px; bottom: 28px; left: 32px; transform: rotate(8deg); opacity: 0.88; }
+.mb-tc { width: 122px; height: 126px; top: 24px; left: 43%; transform: rotate(-7deg); opacity: 0.86; }
+.mb-tr { width: 142px; height: 158px; top: 30px; right: 26px; transform: rotate(10deg); opacity: 0.72; }
+.mb-br { width: 136px; height: 142px; bottom: 26px; right: 32px; transform: rotate(-9deg); opacity: 0.78; }
+@media (max-width: 1240px) {
+  .mb-tc { display: none; }
+  .mb-tl { left: -24px; opacity: 0.55; }
+  .mb-tr { right: -24px; opacity: 0.5; }
+  .mb-bl { left: -18px; opacity: 0.62; }
+  .mb-br { right: -18px; opacity: 0.55; }
+}
+@media (max-width: 960px) {
+  body.is-auth-mode .auth-moodboard { display: none; }
+}
+
+/* Mini Curated Preview Strip inside Left Forest Card */
+.auth-curated-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 1.35rem;
+}
+.auth-curated-item {
+  background: #fffaf0;
+  border: 1px solid rgba(246, 240, 228, 0.4);
+  border-radius: 13px;
+  padding: 0.45rem;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+.auth-curated-item img {
+  width: 100%;
+  height: 54px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 0.25rem;
+  filter: sepia(0.08) saturate(0.95);
+}
+.auth-curated-item span {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #143628;
+}
+@media (max-width: 860px) {
+  .auth-curated-row { grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+  .auth-curated-item img { height: 42px; }
+}
