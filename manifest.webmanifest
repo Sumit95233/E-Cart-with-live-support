@@ -1,0 +1,9 @@
+{
+  "name": "E-Cart \u2014 Spider-Verse 3D Edition",
+  "short_name": "E-Cart 3D",
+  "start_url": "./E-cart.html",
+  "display": "standalone",
+  "background_color": "#04060f",
+  "theme_color": "#ff1e38",
+  "description": "3D Spider-Verse e-commerce storefront with live support, persistent cart, promo codes, reviews and address book."
+}
