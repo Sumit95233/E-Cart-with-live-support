@@ -30,3 +30,147 @@
         pill.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.92)' }, { transform: 'scale(1)' }], { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
     });
 })();
+
+(function initLookbookAndParallax() {
+    const fmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function collectTopPicks() {
+        const seen = new Set();
+        const items = [];
+        document.querySelectorAll('#mixed-products-container .product-card, .product-card').forEach(card => {
+            try {
+                const p = JSON.parse(card.dataset.product);
+                if (!p || !p.id || seen.has(p.id)) return;
+                seen.add(p.id);
+                const cat = String(p.id).split('-')[0] || 'drop';
+                items.push({ ...p, cat, card });
+            } catch {}
+        });
+        // Pick top-rated balanced mix across categories (2 per category, max 8)
+        const buckets = {};
+        items.sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.price || 0) - (a.price || 0));
+        const chosen = [];
+        for (const it of items) {
+            buckets[it.cat] = buckets[it.cat] || 0;
+            if (buckets[it.cat] < 2) {
+                buckets[it.cat]++;
+                chosen.push(it);
+            }
+            if (chosen.length >= 8) break;
+        }
+        return chosen;
+    }
+
+    function mountRunway() {
+        const cats = document.getElementById('categories-section');
+        if (!cats || document.getElementById('lookbook-runway')) return;
+        const sec = document.createElement('section');
+        sec.id = 'lookbook-runway';
+        sec.className = 'hidden';
+        sec.innerHTML = `
+            <div class="runway-header">
+                <div>
+                    <span class="runway-eyebrow"><i class="fas fa-fire text-amber-300"></i> Curated Drops // 2026</span>
+                    <h2 class="spidey-section-title text-2xl sm:text-4xl font-bold">Scroll The Lookbook</h2>
+                </div>
+                <div class="runway-controls">
+                    <button type="button" class="runway-arrow-btn" data-dir="-1" aria-label="Scroll lookbook left"><i class="fas fa-arrow-left text-xs"></i></button>
+                    <button type="button" class="runway-arrow-btn" data-dir="1" aria-label="Scroll lookbook right"><i class="fas fa-arrow-right text-xs"></i></button>
+                </div>
+            </div>
+            <div id="runway-track" class="runway-track" role="region" aria-label="Trending lookbook products"></div>
+            <div class="runway-progress-track"><div id="runway-progress-fill" class="runway-progress-fill"></div></div>`;
+        cats.insertAdjacentElement('afterend', sec);
+
+        const track = sec.querySelector('#runway-track');
+        const fill = sec.querySelector('#runway-progress-fill');
+
+        function populate() {
+            const picks = collectTopPicks();
+            if (picks.length < 4) return false;
+            track.innerHTML = picks.map((p, i) => `
+                <article class="lookbook-bezel">
+                    <div class="lookbook-core">
+                        <span class="lookbook-index">0${i + 1}</span>
+                        <div class="lookbook-stage" data-inspect-id="${esc(p.id)}" role="button" tabindex="0" aria-label="Inspect ${esc(p.name)}">
+                            <img src="${esc(p.image)}" loading="lazy" alt="${esc(p.name)}">
+                        </div>
+                        <span class="lookbook-cat">${esc(p.cat)} &bull; <i class="fas fa-star text-amber-400"></i> ${(Number(p.rating) || 4.6).toFixed(1)}</span>
+                        <h3 class="lookbook-name">${esc(p.name)}</h3>
+                        <p class="font-hero text-xl text-cyan-300 font-bold mb-3">${fmt.format(Math.round(p.price))}</p>
+                        <div class="lookbook-actions">
+                            <button type="button" class="add-to-cart-btn spidey-btn-primary flex-grow py-2 px-3 text-xs rounded-full flex items-center justify-center gap-1.5" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-price="${Number(p.price).toFixed(2)}" data-image="${esc(p.image)}">
+                                <i class="fas fa-plus text-[10px]"></i> Bag
+                            </button>
+                            <button type="button" class="lookbook-inspect-btn" data-inspect-id="${esc(p.id)}">
+                                <span>View</span><span class="btn-orb"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                            </button>
+                        </div>
+                    </div>
+                </article>`).join('');
+            return true;
+        }
+
+        function syncVisibility() {
+            const show = !cats.classList.contains('hidden');
+            sec.classList.toggle('hidden', !show);
+            if (show && !track.children.length) populate();
+            if (show) updateProgress();
+        }
+
+        function updateProgress() {
+            const max = Math.max(1, track.scrollWidth - track.clientWidth);
+            const pct = Math.min(100, Math.max(18, (track.scrollLeft / max) * 82 + 18));
+            if (fill) fill.style.width = `${pct}%`;
+        }
+
+        track.addEventListener('scroll', updateProgress, { passive: true });
+        sec.querySelectorAll('.runway-arrow-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                track.scrollBy({ left: Number(btn.dataset.dir) * 340, behavior: 'smooth' });
+            });
+        });
+        sec.addEventListener('click', (e) => {
+            const trig = e.target.closest('[data-inspect-id]');
+            if (!trig) return;
+            const id = trig.dataset.inspectId;
+            const match = Array.from(document.querySelectorAll('.product-card')).find(c => {
+                try { return JSON.parse(c.dataset.product).id === id; } catch { return false; }
+            });
+            match?.querySelector('.product-stage')?.click();
+        });
+
+        // Mouse drag-to-scroll convenience on desktop
+        let down = false, startX = 0, startL = 0;
+        track.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            down = true; startX = e.clientX; startL = track.scrollLeft;
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (!down) return;
+            track.scrollLeft = startL - (e.clientX - startX);
+        }, { passive: true });
+        window.addEventListener('pointerup', () => { down = false; });
+
+        new MutationObserver(syncVisibility).observe(cats, { attributes: true, attributeFilter: ['class'] });
+        const mixed = document.getElementById('mixed-products-container');
+        if (mixed) new MutationObserver(() => { if (!track.children.length) populate(); }).observe(mixed, { childList: true });
+        syncVisibility();
+
+        // Scroll-linked subtle parallax on category watermark icons
+        if (window.gsap && window.ScrollTrigger && !document.body.classList.contains('fx-reduced')) {
+            document.querySelectorAll('.spidey-category-icon').forEach((ic, idx) => {
+                window.gsap.to(ic, {
+                    y: idx % 2 === 0 ? -24 : 24,
+                    rotate: idx % 2 === 0 ? -12 : 12,
+                    ease: 'none',
+                    scrollTrigger: { trigger: cats, start: 'top bottom', end: 'bottom top', scrub: 0.7 }
+                });
+            });
+        }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mountRunway, 120));
+    else setTimeout(mountRunway, 120);
+})();

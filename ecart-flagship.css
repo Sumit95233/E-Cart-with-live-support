@@ -123,3 +123,194 @@
     border-color: rgba(0, 225, 255, 0.72);
     color: #fff;
 }
+
+/* 3. Scroll-Driven Editorial Lookbook Runway (Double-Bezel Cards) */
+#lookbook-runway {
+    position: relative;
+    margin: 2.5rem 0 3rem;
+    padding: 2rem 0 1.5rem;
+    scroll-margin-top: 90px;
+}
+#lookbook-runway.hidden { display: none; }
+.runway-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+}
+.runway-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    background: rgba(255, 30, 56, 0.14);
+    border: 1px solid rgba(255, 30, 56, 0.35);
+    color: #ff9eaa;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+.runway-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.runway-arrow-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(155, 185, 255, 0.28);
+    background: rgba(12, 18, 40, 0.78);
+    color: #e6efff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease;
+}
+.runway-arrow-btn:hover {
+    background: rgba(0, 225, 255, 0.2);
+    border-color: rgba(0, 225, 255, 0.65);
+    transform: translateY(-2px);
+}
+.runway-track {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding: 0.35rem 0.25rem 1.25rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.runway-track::-webkit-scrollbar { display: none; }
+/* Double-Bezel Nested Shell */
+.lookbook-bezel {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+    padding: 7px;
+    border-radius: 28px;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(170, 200, 255, 0.18);
+    transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.35s ease;
+}
+.lookbook-bezel:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 225, 255, 0.5);
+}
+.lookbook-core {
+    position: relative;
+    height: 100%;
+    border-radius: 21px;
+    background: linear-gradient(165deg, rgba(11, 17, 38, 0.96), rgba(5, 9, 22, 0.98));
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14);
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.lookbook-index {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.9rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.08);
+    letter-spacing: -0.04em;
+    pointer-events: none;
+}
+.lookbook-stage {
+    height: 190px;
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef2fa 78%, #dce4f5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem;
+    margin-bottom: 0.95rem;
+    cursor: pointer;
+    overflow: hidden;
+}
+.lookbook-stage img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.lookbook-bezel:hover .lookbook-stage img { transform: scale(1.07); }
+.lookbook-cat {
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--spidey-cyan);
+    margin-bottom: 0.25rem;
+}
+.lookbook-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 0.6rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.lookbook-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.lookbook-inspect-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.35rem 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e6efff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+.lookbook-inspect-btn .btn-orb {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), background 0.25s ease;
+}
+.lookbook-inspect-btn:hover { background: rgba(0, 225, 255, 0.18); border-color: rgba(0, 225, 255, 0.55); }
+.lookbook-inspect-btn:hover .btn-orb { transform: translate(2px, -1px) scale(1.08); background: var(--spidey-cyan); color: #051020; }
+.runway-progress-track {
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    margin-top: 0.25rem;
+}
+.runway-progress-fill {
+    height: 100%;
+    width: 24%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--spidey-red), var(--spidey-cyan));
+    transition: width 0.18s ease-out;
+}
+@media (max-width: 640px) {
+    .lookbook-bezel { flex: 0 0 262px; }
+}
