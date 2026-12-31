@@ -78,3 +78,11 @@ Never commit API keys into client-side HTML/JS. Use the optional in-browser gear
 - **Global Keyboard Shortcuts (`?` cheat-sheet)** — `Ctrl+K` Command Palette, `/` Search, `T` Cycle Suit, `C` Compare, `L` Live Support, `F` 3D FX, `S` Sound FX, `Esc` Close.
 - **Promo Confetti Side Cannons** — dual celebratory web-spark bursts when applying a valid promo code.
 - **Offline-Ready PWA Service Worker** — network-first HTML + cache-first static shell caching (`sw.js`).
+
+## Flagship Scroll & Bag UX (`ecart-scroll-ux.css`, `ecart-scroll-ux.js`)
+
+- **Full-Height Slide-Over Shopping Bag Drawer** — smooth frosted glass drawer from the right edge with backdrop blur and live **`FIRST500` unlock progress meter**.
+- **Kinetic Infinite Marquee Band** — smooth GPU-accelerated marquee ticker (pauses on hover).
+- **Back-to-Top Circular Progress Ring Orb** — SVG ring fills as you scroll and glides cleanly to top via Lenis.
+- **Desktop Section Jump Rail** — subtle right-edge dots tracking the active section (`Hero`, `Drops & Categories`, `Catalog`, `Why E-Cart`).
+- **Editorial Bento Showcase** — asymmetrical 4-tile highlight grid with GSAP ScrollTrigger reveals.
