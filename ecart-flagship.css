@@ -314,3 +314,112 @@
 @media (max-width: 640px) {
     .lookbook-bezel { flex: 0 0 262px; }
 }
+
+/* 4. Sticky Docked Catalog Filter Bar + View Density Toggle */
+@media (min-width: 1024px) {
+    #product-listing-section .spidey-toolbar {
+        position: sticky;
+        top: 82px;
+        z-index: 35;
+        background: rgba(7, 11, 26, 0.88) !important;
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+        border-color: rgba(155, 185, 255, 0.24) !important;
+    }
+}
+.view-density-group {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    gap: 2px;
+}
+.density-btn {
+    width: 30px;
+    height: 28px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: rgba(219, 232, 255, 0.65);
+    font-size: 0.72rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.density-btn.is-active {
+    background: linear-gradient(135deg, rgba(255, 30, 56, 0.85), rgba(26, 109, 255, 0.85));
+    color: #fff;
+}
+.density-btn:hover:not(.is-active) { color: #fff; background: rgba(255, 255, 255, 0.1); }
+
+/* Density modes applied to #product-listing-section */
+#product-listing-section[data-view-mode="3"] .product-category-section > div[class*="grid"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1.85rem !important;
+}
+@media (max-width: 1024px) {
+    #product-listing-section[data-view-mode="3"] .product-category-section > div[class*="grid"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 640px) {
+    #product-listing-section[data-view-mode="3"] .product-category-section > div[class*="grid"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+#product-listing-section[data-view-mode="list"] .product-category-section > div[class*="grid"] {
+    grid-template-columns: 1fr !important;
+    gap: 0.9rem !important;
+}
+#product-listing-section[data-view-mode="list"] .product-card {
+    display: grid !important;
+    grid-template-columns: 140px minmax(0, 1fr) 230px;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.95rem 1.25rem !important;
+    text-align: left !important;
+}
+#product-listing-section[data-view-mode="list"] .product-card .product-stage {
+    height: 112px !important;
+    margin-bottom: 0 !important;
+    grid-row: 1 / span 2;
+}
+#product-listing-section[data-view-mode="list"] .product-card h3 {
+    grid-column: 2;
+    text-align: left !important;
+    margin: 0 !important;
+    align-self: end;
+}
+#product-listing-section[data-view-mode="list"] .product-card > p {
+    grid-column: 2;
+    text-align: left !important;
+    margin: 0 !important;
+    align-self: start;
+}
+#product-listing-section[data-view-mode="list"] .product-card > div:last-child {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+}
+#product-listing-section[data-view-mode="list"] .rating-pill { left: 18px; top: 18px; }
+#product-listing-section[data-view-mode="list"] .wishlist-toggle-btn { right: 16px; top: 14px; }
+#product-listing-section[data-view-mode="list"] .compare-toggle-btn { right: 54px; top: 14px; }
+@media (max-width: 780px) {
+    #product-listing-section[data-view-mode="list"] .product-card {
+        grid-template-columns: 100px minmax(0, 1fr);
+    }
+    #product-listing-section[data-view-mode="list"] .product-card > div:last-child {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+}
+
+/* Marquee velocity-reactive tilt */
+#spidey-marquee-band {
+    transform: skewX(var(--marquee-skew, 0deg));
+    transition: transform 0.22s ease-out;
+}

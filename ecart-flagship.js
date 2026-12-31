@@ -174,3 +174,60 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mountRunway, 120));
     else setTimeout(mountRunway, 120);
 })();
+
+(function initViewDensityAndVelocity() {
+    function mountDensityToggle() {
+        const listing = document.getElementById('product-listing-section');
+        const countEl = document.getElementById('catalog-result-count');
+        if (!listing || !countEl || document.getElementById('view-density-group')) return;
+
+        const saved = localStorage.getItem('ecartViewMode') || '4';
+        listing.dataset.viewMode = saved;
+
+        const grp = document.createElement('div');
+        grp.id = 'view-density-group';
+        grp.className = 'view-density-group';
+        grp.setAttribute('role', 'group');
+        grp.setAttribute('aria-label', 'Product grid layout');
+        grp.innerHTML = `
+            <button type="button" class="density-btn ${saved === '4' ? 'is-active' : ''}" data-mode="4" title="4-column grid" aria-label="4-column grid"><i class="fas fa-grip"></i></button>
+            <button type="button" class="density-btn ${saved === '3' ? 'is-active' : ''}" data-mode="3" title="3-column showcase" aria-label="3-column showcase"><i class="fas fa-table-cells-large"></i></button>
+            <button type="button" class="density-btn ${saved === 'list' ? 'is-active' : ''}" data-mode="list" title="Editorial list view" aria-label="Editorial list view"><i class="fas fa-list"></i></button>`;
+        countEl.insertAdjacentElement('beforebegin', grp);
+
+        grp.addEventListener('click', (e) => {
+            const btn = e.target.closest('.density-btn');
+            if (!btn) return;
+            const mode = btn.dataset.mode;
+            listing.dataset.viewMode = mode;
+            localStorage.setItem('ecartViewMode', mode);
+            grp.querySelectorAll('.density-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+            window.showToast?.(`Switched to ${mode === 'list' ? 'Editorial List' : mode + '-Column Grid'} view`, 'info');
+        });
+    }
+
+    function initVelocityMarquee() {
+        const band = document.getElementById('spidey-marquee-band');
+        if (!band) return;
+        let lastY = window.scrollY, timer = null, ticking = false;
+        window.addEventListener('scroll', () => {
+            if (ticking || document.body.classList.contains('fx-reduced')) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                const dy = window.scrollY - lastY;
+                lastY = window.scrollY;
+                const skew = Math.max(-5, Math.min(5, dy * -0.08));
+                band.style.setProperty('--marquee-skew', `${skew.toFixed(2)}deg`);
+                clearTimeout(timer);
+                timer = setTimeout(() => band.style.setProperty('--marquee-skew', '0deg'), 130);
+                ticking = false;
+            });
+        }, { passive: true });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => { mountDensityToggle(); initVelocityMarquee(); });
+    } else {
+        mountDensityToggle(); initVelocityMarquee();
+    }
+})();
