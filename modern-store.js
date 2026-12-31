@@ -542,19 +542,19 @@
 
     const stories = [
       {
-        eye: '01 / Streetwear Capsule',
-        title: 'Curated style,<br><em>effortlessly</em> delivered.',
-        copy: 'Oversized tees, street sneakers, artisan accessories & flagship tech — backed by 24/7 live support.'
+        eye: '01 / Leather Footwear',
+        title: 'Crafted essentials,<br><em>refined</em> for everyday.',
+        copy: 'Full-grain leather footwear, heritage textiles, artisan carry & flagship electronics — shipped free across India.'
       },
       {
-        eye: '02 / Artisanal Craft',
+        eye: '02 / Heritage Textiles',
+        title: 'Woven richness,<br><em>timeless</em> texture.',
+        copy: 'Intricate paisley weaves, embroidered kurtas & tailored silhouettes built for effortless poise.'
+      },
+      {
+        eye: '03 / Artisanal Carry',
         title: 'Details made to<br><em>stand apart.</em>',
-        copy: 'Hand-beaded clutches, minimal watches & elevated everyday carry crafted for lasting presence.'
-      },
-      {
-        eye: '03 / Ethnic Edit',
-        title: 'Heritage silhouettes,<br><em>modern</em> poise.',
-        copy: 'Embroidered kurtas, tailored jackets & festive staples delivered straight to your doorstep.'
+        copy: 'Hand-beaded clutches, minimal timepieces & elevated accessories crafted for lasting presence.'
       }
     ];
 

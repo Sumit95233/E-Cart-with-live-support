@@ -1412,3 +1412,29 @@ body.is-auth-mode .auth-moodboard { display: none !important; }
   .campaign-tab-label { font-size: 0.66rem; }
   .auth-form-panel { padding: 2.25rem 1.35rem 2.75rem; }
 }
+
+/* Crisp editorial framing + vibrant un-muddied photography + subtle Ken Burns */
+.campaign-slide {
+  object-position: center center !important;
+  filter: saturate(1.04) contrast(1.04) !important;
+}
+.campaign-slide[data-slide="0"] { object-position: center 42% !important; }
+.campaign-slide[data-slide="1"] { object-position: center center !important; }
+.campaign-slide[data-slide="2"] { object-position: center 48% !important; }
+@keyframes campaignDrift {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+.campaign-slide.is-active {
+  animation: campaignDrift 8s ease-out forwards;
+}
+.campaign-scrim {
+  background:
+    linear-gradient(180deg, rgba(10, 28, 20, 0.36) 0%, rgba(10, 28, 20, 0.0) 24%, rgba(10, 28, 20, 0.0) 48%, rgba(10, 28, 20, 0.72) 72%, rgba(9, 24, 18, 0.94) 100%) !important;
+}
+.campaign-wordmark, .campaign-issue {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-slide.is-active { animation: none !important; transform: none !important; }
+}
