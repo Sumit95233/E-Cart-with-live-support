@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
     <link rel="stylesheet" href="spiderverse-3d.css">
     <link rel="stylesheet" href="fluid-motion.css">
+    <link rel="stylesheet" href="ecart-extras.css">
+    <script src="ecart-extras.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script type="module" src="fluid-motion.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
@@ -47,7 +49,14 @@
 
     <div id="spidey-hud-top" class="spidey-hud-top">
         <div class="spidey-hud-pill"><span class="spidey-live-dot"></span><span>EARTH-616 // E-CART 3D</span></div>
-        <button type="button" class="spidey-fx-toggle" title="Toggle 3D & Motion Effects"><i class="fas fa-bolt"></i><span>3D FX: ON</span></button>
+        <div class="flex items-center gap-2">
+            <div class="suit-switcher" role="group" aria-label="Choose Spider Suit Theme">
+                <button type="button" class="suit-swatch is-active" data-suit="classic" title="Classic Red & Blue"></button>
+                <button type="button" class="suit-swatch" data-suit="miles" title="Miles Venom Red & Violet"></button>
+                <button type="button" class="suit-swatch" data-suit="iron" title="Iron Spider Crimson & Gold"></button>
+            </div>
+            <button type="button" class="spidey-fx-toggle" title="Toggle 3D & Motion Effects"><i class="fas fa-bolt"></i><span>3D FX: ON</span></button>
+        </div>
     </div>
 
     <header class="spidey-header text-white sticky top-0 z-50 hidden">
@@ -105,6 +114,14 @@
                             <button type="button" id="popover-orders-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-box text-cyan-400 w-4"></i> My Orders</button>
                             <button type="button" id="popover-wishlist-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-heart text-red-400 w-4"></i> Saved Wishlist</button>
                             <button type="button" id="popover-support-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-slate-200 flex items-center gap-2.5 transition-colors"><i class="fas fa-headset text-emerald-400 w-4"></i> Live Support</button>
+                        </div>
+                        <div class="flex items-center justify-between px-3 py-2 mb-2 rounded-xl bg-white/5 border border-white/10">
+                            <span class="text-xs font-semibold text-slate-300">Suit Theme</span>
+                            <div class="suit-switcher">
+                                <button type="button" class="suit-swatch is-active" data-suit="classic" title="Classic"></button>
+                                <button type="button" class="suit-swatch" data-suit="miles" title="Miles"></button>
+                                <button type="button" class="suit-swatch" data-suit="iron" title="Iron Spider"></button>
+                            </div>
                         </div>
                         <div class="pt-2 border-t border-white/10">
                             <button type="button" id="popover-exit-btn" class="w-full px-3 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/40 border border-red-500/40 text-red-300 font-semibold text-sm flex items-center justify-center gap-2 transition-colors"><i class="fas fa-right-from-bracket"></i> Exit / Sign Out</button>

@@ -359,14 +359,17 @@ function initThreeScene() {
         scene.add(new THREE.AmbientLight(0x283a68, 1.4));
 
         const keyRed = new THREE.PointLight(0xff1e38, 18, 22);
+        window._spideyLights = window._spideyLights || {}; window._spideyLights.key = keyRed;
         keyRed.position.set(-5.2, 3.2, 4.5);
         scene.add(keyRed);
 
         const rimCyan = new THREE.PointLight(0x00e1ff, 16, 22);
+        window._spideyLights.rim = rimCyan;
         rimCyan.position.set(4.2, -1.8, 3.8);
         scene.add(rimCyan);
 
         const backBlue = new THREE.DirectionalLight(0x1a6dff, 2.2);
+        window._spideyLights.back = backBlue;
         backBlue.position.set(0, 5, -6);
         scene.add(backBlue);
 
@@ -821,7 +824,23 @@ window.SpiderVerseFX = {
     initTilts,
     animateProducts,
     animateSectionIn,
-    toggleFX
+    toggleFX,
+    setSuitTheme(suit) {
+        const map = {
+            classic: { key: 0xff1e38, rim: 0x00e1ff, back: 0x1a6dff, r1: 0xff1e38, r2: 0x00e1ff, r3: 0x1a6dff },
+            miles:   { key: 0xff1744, rim: 0x00f5d4, back: 0x6d28d9, r1: 0xff1744, r2: 0x00f5d4, r3: 0x7c3aed },
+            iron:    { key: 0xe11d48, rim: 0xffd859, back: 0xf5b800, r1: 0xe11d48, r2: 0xffd859, r3: 0xf59e0b }
+        };
+        const p = map[suit] || map.classic;
+        if (window._spideyLights?.key) window._spideyLights.key.color.setHex(p.key);
+        if (window._spideyLights?.rim) window._spideyLights.rim.color.setHex(p.rim);
+        if (window._spideyLights?.back) window._spideyLights.back.color.setHex(p.back);
+        if (emblemGroup?.userData) {
+            emblemGroup.userData.ring1?.material?.color?.setHex(p.r1);
+            emblemGroup.userData.ring2?.material?.color?.setHex(p.r2);
+            emblemGroup.userData.ring3?.material?.color?.setHex(p.r3);
+        }
+    }
 };
 
 function boot() {
