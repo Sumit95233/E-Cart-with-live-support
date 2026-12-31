@@ -1,9 +1,16 @@
 {
-  "name": "E-Cart \u2014 Spider-Verse 3D Edition",
-  "short_name": "E-Cart 3D",
+  "name": "E-Cart \u2014 Modern Online Store",
+  "short_name": "E-Cart",
+  "description": "Fast, modern e-commerce storefront for fashion, footwear, accessories, and electronics with live support.",
   "start_url": "./E-cart.html",
   "display": "standalone",
-  "background_color": "#04060f",
-  "theme_color": "#ff1e38",
-  "description": "3D Spider-Verse e-commerce storefront with live support, persistent cart, promo codes, reviews and address book."
+  "background_color": "#f6f7f9",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M21 26h22l-2 22H23l-2-22z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 26v-4a6 6 0 0 1 12 0v4' fill='none' stroke='%2360a5fa' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }
