@@ -47,18 +47,23 @@ export default async function handler(req, res) {
       const rawItems = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
       if (!rawItems.length) return sendJson(res, 400, { error: 'Cart is empty.' });
 
+      const requestedIds = [...new Set(rawItems.map((it) => cleanStr(it.id, 120)).filter(Boolean))];
+      if (!requestedIds.length) return sendJson(res, 400, { error: 'Invalid cart item IDs.' });
+      const dbProducts = await sql`
+        SELECT id, name, price, image FROM products WHERE active = TRUE AND id = ANY(${requestedIds})`;
+      const catalogMap = new Map(dbProducts.map((p) => [p.id, p]));
+
       const items = [];
       let subtotal = 0;
       for (const it of rawItems) {
-        const price = Math.round(Number(it.price) * 100) / 100;
-        const qty = Math.min(20, Math.max(1, Math.floor(Number(it.quantity) || 1)));
-        const name = cleanStr(it.name, 140);
-        const image = cleanStr(it.image, 200);
         const id = cleanStr(it.id, 120);
-        if (!name || !Number.isFinite(price) || price <= 0 || price > 500000) {
-          return sendJson(res, 400, { error: 'Invalid cart item.' });
+        const dbItem = catalogMap.get(id);
+        if (!dbItem) {
+          return sendJson(res, 400, { error: `Unknown or unavailable product: ${id || 'item'}` });
         }
-        items.push({ id, name, image, price, quantity: qty });
+        const price = Math.round(Number(dbItem.price) * 100) / 100;
+        const qty = Math.min(20, Math.max(1, Math.floor(Number(it.quantity) || 1)));
+        items.push({ id: dbItem.id, name: dbItem.name, image: dbItem.image, price, quantity: qty });
         subtotal += price * qty;
       }
       subtotal = Math.round(subtotal * 100) / 100;
