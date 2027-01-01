@@ -73,6 +73,7 @@
         tabs.forEach((t, i) => {
           const on = t === tab;
           t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
           if (on) {
             const thumb = document.getElementById('auth-seg-thumb');
             if (thumb) thumb.style.transform = `translateX(${i * 100}%)`;
@@ -105,7 +106,7 @@
       if (v.length >= 10) score++;
       if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
       if (/[^A-Za-z0-9]/.test(v)) score++;
-      const colors = ['#cbbba0', '#c93a2b', '#c97f1d', '#e8644c', '#1b7a50'];
+      const colors = ['#1e293b', '#f87171', '#fbbf24', '#38bdf8', '#4ade80'];
       const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
       if (fill) { fill.style.width = `${score * 25}%`; fill.style.background = colors[score]; }
       if (lbl) lbl.textContent = labels[score] ? `Password strength: ${labels[score]}` : '';
@@ -182,7 +183,7 @@
       if (fill) fill.style.width = `${Math.min(100, (subtotal / GOAL) * 100)}%`;
       if (lbl) {
         lbl.innerHTML = subtotal >= GOAL
-          ? '<i class="fas fa-circle-check text-emerald-600 mr-1"></i><strong>FLAT500</strong> (₹500 OFF) unlocked! Apply at checkout.'
+          ? '<i class="fas fa-circle-check text-[#38bdf8] mr-1"></i><strong>FLAT500</strong> (₹500 OFF) unlocked! Apply at checkout.'
           : `Add <strong>${INR.format(Math.round(GOAL - subtotal))}</strong> more to unlock <strong>FLAT500</strong> (₹500 OFF).`;
       }
       const inCart = new Set(cart.map((i) => i.id));
@@ -369,7 +370,7 @@
 
     const modal = document.createElement('div');
     modal.id = 'compare-modal';
-    modal.className = 'modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden';
+    modal.className = 'modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-[120] hidden';
     modal.innerHTML = `<div class="ec-modal-content p-6 max-w-4xl w-full max-h-[88dvh] overflow-auto relative">
       <button type="button" id="close-compare-modal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-xl"><i class="fas fa-xmark"></i></button>
       <h3 class="text-xl font-bold text-slate-900 mb-4">Compare Products</h3>
@@ -401,8 +402,8 @@
           ${compareList.map((p) => `<th class="p-3 text-center min-w-[180px]"><img src="${esc(p.image)}" class="h-24 mx-auto object-contain mb-2" alt="${esc(p.name)}"><p class="font-bold text-slate-900">${esc(p.name)}</p></th>`).join('')}
         </tr></thead>
         <tbody>
-          <tr class="border-b border-slate-100"><td class="p-3 font-medium text-slate-500">Price</td>${compareList.map((p) => `<td class="p-3 text-center font-bold">${INR.format(Math.round(p.price))}${Number(p.price) === minPrice ? ' <span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">LOWEST</span>' : ''}</td>`).join('')}</tr>
-          <tr class="border-b border-slate-100"><td class="p-3 font-medium text-slate-500">Rating</td>${compareList.map((p) => `<td class="p-3 text-center">${(Number(p.rating) || 4.5).toFixed(1)} ★${Number(p.rating || 0) === maxRating ? ' <span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-[#fceae5] text-[#b83d28]">TOP</span>' : ''}</td>`).join('')}</tr>
+          <tr class="border-b border-slate-100"><td class="p-3 font-medium text-slate-500">Price</td>${compareList.map((p) => `<td class="p-3 text-center font-bold">${INR.format(Math.round(p.price))}${Number(p.price) === minPrice ? ' <span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-[#0f2e24] text-[#4ade80] border border-[#166534]">LOWEST</span>' : ''}</td>`).join('')}</tr>
+          <tr class="border-b border-slate-100"><td class="p-3 font-medium text-slate-500">Rating</td>${compareList.map((p) => `<td class="p-3 text-center">${(Number(p.rating) || 4.5).toFixed(1)} ★${Number(p.rating || 0) === maxRating ? ' <span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-[#102542] text-[#38bdf8] border border-[#1d4ed8]">TOP</span>' : ''}</td>`).join('')}</tr>
           <tr><td class="p-3 font-medium text-slate-500">Action</td>${compareList.map((p) => `<td class="p-3 text-center"><button type="button" class="add-to-cart-btn ec-btn-primary !py-1.5 !px-3 !text-xs" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-price="${Number(p.price).toFixed(2)}" data-image="${esc(p.image)}">Add to Bag</button></td>`).join('')}</tr>
         </tbody>
       </table></div>`;
@@ -503,6 +504,12 @@
         document.getElementById('cart-dropdown')?.classList.add('hidden');
         document.getElementById('ec-support-drawer')?.classList.add('hidden');
         document.getElementById('account-popover')?.classList.add('hidden');
+        document.getElementById('close-modal-button')?.click();
+        document.getElementById('close-product-modal-button')?.click();
+        document.getElementById('close-address-modal-btn')?.click();
+        document.getElementById('close-compare-modal')?.click();
+        document.getElementById('exit-cancel-btn')?.click();
+        document.getElementById('message-modal-close-btn')?.click();
         return;
       }
       if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
@@ -573,6 +580,7 @@
       tabs.forEach((t, i) => {
         const on = i === idx;
         t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
         t.setAttribute('aria-selected', String(on));
       });
       if (eyebrow) eyebrow.textContent = stories[idx].eye;

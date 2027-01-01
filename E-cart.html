@@ -20,13 +20,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=50">
+    <link rel="stylesheet" href="modern-store.css?v=51">
     <link rel="preload" as="image" href="cobalt_phone_3d.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="store-3d.css?v=50">
+    <link rel="stylesheet" href="store-3d.css?v=51">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="modern-store.js?v=50" defer></script>
-    <script src="store-3d.js?v=50" defer></script>
-    <script src="live-support.js?v=50" defer></script>
+    <script src="modern-store.js?v=51" defer></script>
+    <script src="store-3d.js?v=51" defer></script>
+    <script src="live-support.js?v=51" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec3d-progress" aria-hidden="true"><div id="ec3d-progress-fill"></div></div>
@@ -292,25 +292,25 @@
                         <div class="c-world-bloom" aria-hidden="true"></div>
                         <div><span class="c-world-count">18 DROPS</span><h3 class="c-world-title">Electronics</h3></div>
                         <span class="c-world-link">Explore &rarr;</span>
-                        <img src="cobalt_phone_3d.jpg" alt="Electronics" class="c-world-img blend-cobalt" loading="lazy">
+                        <img src="cobalt_phone_3d.jpg" alt="Electronics" class="c-world-img blend-cobalt" decoding="async">
                     </a>
                     <a href="#" class="c-world-card" data-world-cat="shoes">
                         <div class="c-world-bloom" aria-hidden="true"></div>
                         <div><span class="c-world-count">15 DROPS</span><h3 class="c-world-title">Shoes</h3></div>
                         <span class="c-world-link">Explore &rarr;</span>
-                        <img src="cobalt_sneaker_3d.jpg" alt="Shoes" class="c-world-img blend-cobalt" loading="lazy">
+                        <img src="cobalt_sneaker_3d.jpg" alt="Shoes" class="c-world-img blend-cobalt" decoding="async">
                     </a>
                     <a href="#" class="c-world-card" data-world-cat="clothes">
                         <div class="c-world-bloom" aria-hidden="true"></div>
                         <div><span class="c-world-count">17 DROPS</span><h3 class="c-world-title">Clothes</h3></div>
                         <span class="c-world-link">Explore &rarr;</span>
-                        <img src="cobalt_jacket_3d.jpg" alt="Clothes" class="c-world-img blend-cobalt" loading="lazy">
+                        <img src="cobalt_jacket_3d.jpg" alt="Clothes" class="c-world-img blend-cobalt" decoding="async">
                     </a>
                     <a href="#" class="c-world-card" data-world-cat="accessories">
                         <div class="c-world-bloom" aria-hidden="true"></div>
                         <div><span class="c-world-count">18 DROPS</span><h3 class="c-world-title">Accessories</h3></div>
                         <span class="c-world-link">Explore &rarr;</span>
-                        <img src="cobalt_watch_3d.jpg" alt="Accessories" class="c-world-img blend-cobalt" loading="lazy">
+                        <img src="cobalt_watch_3d.jpg" alt="Accessories" class="c-world-img blend-cobalt" decoding="async">
                     </a>
                 </div>
             </div>
@@ -362,15 +362,17 @@
                     <button type="button" class="ec-chip" data-filter="electronics">Electronics</button>
                     <button type="button" class="ec-chip" data-filter="wishlist"><i class="fas fa-heart text-red-500 mr-1"></i>Saved <span id="wishlist-count">0</span></button>
                 </div>
-                <div class="flex items-center flex-wrap gap-2 ml-auto">
-                    <select id="catalog-sort-select" class="ec-input !w-auto !py-2 !px-3 !text-xs font-semibold"><option value="featured">Sort: Featured</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="rating-desc">Top Rated</option></select>
-                    <div class="ec-range-wrap" title="Maximum price"><span class="whitespace-nowrap">Max: <strong id="catalog-price-label" class="text-slate-900">₹90k</strong></span><input type="range" id="catalog-price-slider" class="ec-range" min="500" max="90000" step="500" value="90000"></div>
-                    <div id="view-density-group" class="view-density-group" role="group" aria-label="Layout view">
-                        <button type="button" class="density-btn is-active" data-mode="4" title="4-column grid"><i class="fas fa-grip"></i></button>
-                        <button type="button" class="density-btn" data-mode="3" title="3-column grid"><i class="fas fa-table-cells-large"></i></button>
-                        <button type="button" class="density-btn" data-mode="list" title="List view"><i class="fas fa-list"></i></button>
+                <div class="ec-toolbar-meta flex items-center flex-wrap justify-between gap-2.5 w-full pt-2.5 mt-0.5 border-t border-[#1e293b]">
+                    <span id="catalog-result-count" class="text-xs text-[#94a3b8] font-mono-hud whitespace-nowrap"></span>
+                    <div class="flex items-center flex-wrap gap-2 ml-auto">
+                        <select id="catalog-sort-select" class="ec-input !w-auto !py-1.5 !px-3 !text-xs font-semibold"><option value="featured">Sort: Featured</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="rating-desc">Top Rated</option></select>
+                        <div class="ec-range-wrap" title="Maximum price"><span class="whitespace-nowrap">Max: <strong id="catalog-price-label" class="text-[#38bdf8]">₹90k</strong></span><input type="range" id="catalog-price-slider" class="ec-range" min="500" max="90000" step="500" value="90000"></div>
+                        <div id="view-density-group" class="view-density-group" role="group" aria-label="Layout view">
+                            <button type="button" class="density-btn is-active" data-mode="4" title="4-column grid"><i class="fas fa-grip"></i></button>
+                            <button type="button" class="density-btn" data-mode="3" title="3-column grid"><i class="fas fa-table-cells-large"></i></button>
+                            <button type="button" class="density-btn" data-mode="list" title="List view"><i class="fas fa-list"></i></button>
+                        </div>
                     </div>
-                    <span id="catalog-result-count" class="text-xs text-slate-500 font-semibold whitespace-nowrap"></span>
                 </div>
             </div>
             <div id="mixed-products-section" class="mb-12 pt-8 product-category-section"><h2 class="ec-section-title text-2xl sm:text-3xl mb-6">All Products</h2><div id="mixed-products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div></div>
@@ -426,8 +428,8 @@
                 </div>
                 <div class="space-y-5">
                     <div class="ec-subcard p-5"><h4 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2"><i class="fas fa-comments text-[#38bdf8]"></i> Live Chat</h4><p class="text-slate-600 text-sm mb-4">Get immediate answers on tracking, returns, and offers.</p><button id="start-chat-btn" class="ec-btn-primary">Start Live Chat</button><p id="chat-status" class="mt-3 text-sm text-slate-600 hidden">Connecting you with an agent...</p><div id="chat-window" class="hidden mt-4 p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col" style="height:290px;"><div class="chat-messages-container flex-grow overflow-y-auto pr-2"></div><div class="mt-2 flex border-t border-slate-200 pt-2 gap-2"><input type="text" placeholder="Type your message..." class="ec-input flex-grow !py-2 text-sm" id="chat-input"><button class="ec-btn-primary !py-2 !px-4 text-sm" id="send-chat-msg-btn">Send</button></div></div></div>
-                    <div class="ec-subcard p-5"><h4 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2"><i class="fas fa-phone text-emerald-600"></i> Call Us</h4><p class="text-slate-600 text-sm mb-3">Mon–Sat, 9:00 AM – 8:00 PM IST</p><a href="tel:+917992316671" class="ec-btn-secondary"><i class="fas fa-phone-alt"></i> +91 7992316671</a></div>
-                    <div class="ec-subcard p-5"><h4 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2"><i class="fas fa-envelope text-slate-700"></i> Submit a Ticket</h4><form id="contact-form" class="space-y-3.5"><div><label for="contact-name" class="ec-label">Your Name</label><input type="text" id="contact-name" class="ec-input" placeholder="Full name" required></div><div><label for="contact-email" class="ec-label">Your Email</label><input type="email" id="contact-email" class="ec-input" placeholder="you@example.com" required></div><div><label for="contact-message" class="ec-label">Message</label><textarea id="contact-message" rows="3" class="ec-input" placeholder="How can we help?" required></textarea></div><button type="submit" class="ec-btn-primary w-full !py-2.5"><span id="contact-button-text">Send Message</span><div id="contact-spinner" class="spinner hidden"></div></button><p id="contact-form-status" class="text-center text-sm hidden"></p></form></div>
+                    <div class="ec-subcard p-5"><h4 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2"><i class="fas fa-phone text-emerald-400"></i> Call Us</h4><p class="text-slate-600 text-sm mb-3">Mon–Sat, 9:00 AM – 8:00 PM IST</p><a href="tel:+917992316671" class="ec-btn-secondary"><i class="fas fa-phone-alt"></i> +91 7992316671</a></div>
+                    <div class="ec-subcard p-5"><h4 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2"><i class="fas fa-envelope text-[#38bdf8]"></i> Submit a Ticket</h4><form id="contact-form" class="space-y-3.5"><div><label for="contact-name" class="ec-label">Your Name</label><input type="text" id="contact-name" class="ec-input" placeholder="Full name" required></div><div><label for="contact-email" class="ec-label">Your Email</label><input type="email" id="contact-email" class="ec-input" placeholder="you@example.com" required></div><div><label for="contact-message" class="ec-label">Message</label><textarea id="contact-message" rows="3" class="ec-input" placeholder="How can we help?" required></textarea></div><button type="submit" class="ec-btn-primary w-full !py-2.5"><span id="contact-button-text">Send Message</span><div id="contact-spinner" class="spinner hidden"></div></button><p id="contact-form-status" class="text-center text-sm hidden"></p></form></div>
                 </div>
             </div>
         </section>
@@ -435,25 +437,25 @@
     <footer class="ec-footer py-10 mt-14">
         <div class="max-w-[1380px] mx-auto px-6">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-200">
-                <div class="text-center md:text-left"><p class="font-extrabold text-lg text-slate-900 flex items-center justify-center md:justify-start gap-2"><i class="fas fa-bag-shopping"></i> E-Cart</p><p class="text-xs text-slate-500 mt-1">Modern shopping for apparel, footwear, accessories &amp; electronics.</p></div>
+                <div class="text-center md:text-left"><p class="font-extrabold text-lg text-white flex items-center justify-center md:justify-start gap-2.5" style="font-family:var(--font-display);letter-spacing:0.03em"><span class="hud-dot"></span> E-CART</p><p class="text-xs text-slate-500 mt-1">Modern shopping for apparel, footwear, accessories &amp; electronics.</p></div>
                 <div class="flex flex-wrap justify-center gap-5 text-sm font-medium"><a href="#hero-section" onclick="event.preventDefault();document.getElementById('nav-home-link')?.click();">Home</a><a href="#orders-section" onclick="event.preventDefault();document.getElementById('orders-nav-link')?.click();">Orders</a><a href="#customer-support-section" onclick="event.preventDefault();document.getElementById('customer-support-nav-link')?.click();">Support</a></div>
                 <div class="flex space-x-4 text-slate-500"><a href="https://www.instagram.com/_sumit__1107/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram text-lg"></i></a><a href="https://www.linkedin.com/in/sumit-raj-29402828b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in text-lg"></i></a><a href="https://github.com/Sumit95233/E-Cart-with-live-support" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github text-lg"></i></a></div>
             </div>
-            <p class="text-center text-slate-500 text-xs mt-5">&copy; 2026 E-Cart. Built by Sumit Raj.</p>
+            <p class="text-center text-slate-500 text-xs mt-5">&copy; 2027 E-Cart. Built by Sumit Raj.</p>
             
         </div>
     </footer>
-    <div id="checkout-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
+    <div id="checkout-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-[120] hidden">
         <div id="checkout-modal-box" class="modal-content ec-modal-content p-5 sm:p-7 max-w-lg w-full max-h-[92dvh] overflow-y-auto relative transform scale-95 opacity-0">
             <button id="close-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-xl"><i class="fas fa-xmark"></i></button>
             <h2 class="ec-section-title text-2xl mb-4 text-center">Checkout</h2>
-            <div class="mb-4"><div class="flex items-center mb-1.5"><div id="step-1-dot" class="checkout-step-dot active"><i class="fas fa-wallet text-xs"></i></div><div class="flex-grow checkout-step-indicator active mx-2 rounded-full"></div><div id="step-2-dot" class="checkout-step-dot"><i class="fas fa-check text-xs"></i></div></div><div class="flex justify-between text-xs font-semibold text-slate-500"><p class="w-1/2 text-center text-slate-900">Payment Method</p><p class="w-1/2 text-center">Review &amp; Place</p></div></div>
+            <div class="mb-4"><div class="flex items-center mb-1.5"><div id="step-1-dot" class="checkout-step-dot active"><i class="fas fa-wallet text-xs"></i></div><div id="checkout-step-line" class="flex-grow checkout-step-indicator mx-2 rounded-full"></div><div id="step-2-dot" class="checkout-step-dot"><i class="fas fa-check text-xs"></i></div></div><div class="flex justify-between text-xs font-semibold text-slate-500"><p class="w-1/2 text-center text-slate-900">Payment Method</p><p class="w-1/2 text-center">Review &amp; Place</p></div></div>
             <div id="step-1-content">
                 <div class="mb-5 text-center"><p class="text-base font-medium text-slate-600">Order Total: <span id="modal-cart-total" class="text-slate-900 font-bold">₹0.00</span></p></div>
                 <div class="space-y-2.5">
-                    <button class="payment-option-btn w-full flex items-center p-3.5" data-method="cod"><i class="fas fa-money-bill-wave text-xl text-emerald-600 mr-3.5"></i><span class="font-semibold text-sm">Cash on Delivery (COD)</span></button>
+                    <button class="payment-option-btn w-full flex items-center p-3.5" data-method="cod"><i class="fas fa-money-bill-wave text-xl text-emerald-400 mr-3.5"></i><span class="font-semibold text-sm">Cash on Delivery (COD)</span></button>
                     <button class="payment-option-btn w-full flex items-center p-3.5" data-method="upi"><i class="fas fa-qrcode text-xl text-[#38bdf8] mr-3.5"></i><span class="font-semibold text-sm">UPI Payment (ID / QR)</span></button>
-                    <button class="payment-option-btn w-full flex items-center p-3.5" data-method="card"><i class="fas fa-credit-card text-xl text-slate-700 mr-3.5"></i><span class="font-semibold text-sm">Credit / Debit Card</span></button>
+                    <button class="payment-option-btn w-full flex items-center p-3.5" data-method="card"><i class="fas fa-credit-card text-xl text-[#38bdf8] mr-3.5"></i><span class="font-semibold text-sm">Credit / Debit Card</span></button>
                 </div>
                 <button id="next-step-button" class="w-full bg-slate-300 text-white py-3 rounded-full mt-5 font-semibold text-sm" disabled>Continue to Review</button>
             </div>
@@ -464,10 +466,10 @@
                         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Deliver To</span><button type="button" id="checkout-manage-addr-btn" class="text-[11px] text-[#38bdf8] hover:underline font-semibold">Manage</button></div><select id="checkout-address-select" class="ec-input !text-xs !py-2"></select></div>
                         <div id="review-order-summary" class="max-h-36 overflow-y-auto pr-1 space-y-2 text-xs"></div>
                         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex gap-2"><input type="text" id="promo-code-input" class="ec-input !text-xs uppercase !py-2" placeholder="Promo code"><button type="button" id="apply-promo-btn" class="ec-btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap">Apply</button></div><div class="flex flex-wrap gap-1.5 mt-2"><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#131a26] border border-[#324056] text-[#7dd3fc]" data-code="SAVE20">SAVE20</button><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#131a26] border border-[#324056] text-[#7dd3fc]" data-code="WELCOME10">WELCOME10</button><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#131a26] border border-[#324056] text-[#7dd3fc]" data-code="FLAT500">FLAT500</button></div><p id="promo-status" class="text-xs mt-1.5 hidden"></p></div>
-                        <div class="border-t border-slate-200 pt-2.5 space-y-1 text-xs"><div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="checkout-subtotal">₹0</span></div><div class="flex justify-between text-emerald-700 font-semibold hidden" id="checkout-discount-row"><span>Promo Discount</span><span id="checkout-discount">-₹0</span></div><div class="flex justify-between text-slate-600"><span>Delivery</span><span class="text-emerald-700 font-semibold">FREE</span></div><div class="flex justify-between items-center pt-2 border-t border-slate-200"><span class="font-bold text-sm text-slate-900">Total</span><span id="final-total" class="font-extrabold text-lg text-slate-900">₹0</span></div></div>
+                        <div class="border-t border-slate-200 pt-2.5 space-y-1 text-xs"><div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="checkout-subtotal">₹0</span></div><div class="flex justify-between text-emerald-400 font-semibold hidden" id="checkout-discount-row"><span>Promo Discount</span><span id="checkout-discount">-₹0</span></div><div class="flex justify-between text-slate-600"><span>Delivery</span><span class="text-emerald-400 font-semibold">FREE</span></div><div class="flex justify-between items-center pt-2 border-t border-slate-200"><span class="font-bold text-sm text-slate-900">Total</span><span id="final-total" class="font-extrabold text-lg text-slate-900">₹0</span></div></div>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                        <p id="selected-payment-method-display" class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3"></p>
+                        <p id="selected-payment-method-display" class="text-xs font-bold uppercase tracking-wider text-[#38bdf8] mb-3"></p>
                         <div id="payment-forms-container" class="space-y-2">
                             <div id="cod-form" class="payment-form hidden"><p class="text-slate-600 text-sm mb-4 text-center">Pay <span class="font-bold text-slate-900" id="cod-total-display">₹0.00</span> upon delivery.</p><button class="confirm-payment-btn ec-btn-primary w-full !py-2.5" data-method="cod"><span id="cod-button-text">Confirm COD Order</span><div id="cod-spinner" class="spinner hidden"></div></button></div>
                             <div id="upi-form" class="payment-form hidden"><div class="mb-3"><label for="upi-id" class="ec-label">UPI ID</label><input type="text" id="upi-id" class="ec-input !text-sm" placeholder="name@bank" required></div><div class="mb-3 text-center"><p class="text-slate-600 text-xs mb-2">Or scan QR code:</p><img src="qrcode.jpeg" alt="UPI QR Code" class="mx-auto rounded-lg bg-white border border-slate-200 p-1.5 w-32 h-32"></div><button class="confirm-payment-btn ec-btn-primary w-full !py-2.5" data-method="upi"><span id="upi-button-text">Pay <span id="upi-total-display">₹0.00</span></span><div id="upi-spinner" class="spinner hidden"></div></button></div>
@@ -475,12 +477,12 @@
                         </div>
                     </div>
                 </div>
-                <p id="payment-error-message" class="text-center text-red-600 mt-3 hidden text-sm"></p>
+                <p id="payment-error-message" class="text-center text-red-400 mt-3 hidden text-sm"></p>
                 <div class="mt-4"><button id="back-to-step-1" class="ec-btn-secondary !py-2 !px-4 !text-xs"><i class="fas fa-arrow-left"></i> Back</button></div>
             </div>
         </div>
     </div>
-    <div id="product-detail-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden">
+    <div id="product-detail-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-[120] hidden">
         <div class="modal-content ec-modal-content p-5 sm:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative transform scale-95 opacity-0">
             <button id="close-product-modal-button" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-xl"><i class="fas fa-xmark"></i></button>
             <div class="flex flex-col md:flex-row gap-6 items-start">
@@ -489,7 +491,7 @@
                     <h2 id="product-modal-name" class="text-2xl font-extrabold text-slate-900 mb-1.5 pr-8"></h2>
                     <div class="flex items-center justify-center md:justify-start mb-3"><div id="product-modal-stars" class="text-amber-500 text-sm mr-2"></div><span id="product-modal-reviews-count" class="text-slate-500 text-xs"></span></div>
                     <p id="product-modal-description" class="text-slate-600 mb-4 text-sm leading-relaxed"></p>
-                    <div class="flex items-baseline justify-center md:justify-start mb-4 gap-2"><span id="product-modal-price" class="text-2xl font-extrabold text-slate-900"></span><span id="product-modal-original-price" class="text-slate-400 line-through text-base"></span><span id="product-modal-discount" class="text-red-600 font-bold text-xs whitespace-nowrap"></span></div>
+                    <div class="flex items-baseline justify-center md:justify-start mb-4 gap-2"><span id="product-modal-price" class="text-2xl font-extrabold text-slate-900"></span><span id="product-modal-original-price" class="text-slate-400 line-through text-base"></span><span id="product-modal-discount" class="ec-discount-pill hidden"></span></div>
                     <div class="flex items-center justify-center md:justify-start gap-2.5 mb-4"><label for="product-modal-qty-select" class="text-slate-700 text-sm font-semibold">Qty:</label><select id="product-modal-qty-select" class="ec-input !w-20 !py-1.5 !text-sm"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold mb-4"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> In Stock &bull; Ships within 24 hrs</div>
                     <div class="flex gap-2"><button id="product-modal-add-to-cart-btn" class="add-to-cart-btn ec-btn-primary flex-1 !py-2.5"><i class="fas fa-bag-shopping"></i> Add to Bag</button><button type="button" id="product-modal-buy-now-btn" class="ec-btn-accent !px-4 !py-2.5 whitespace-nowrap">Buy Now</button></div>
@@ -503,9 +505,9 @@
             </div>
         </div>
     </div>
-    <div id="custom-message-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden"><div class="modal-content ec-modal-content p-6 max-w-sm w-full relative transform scale-95 opacity-0 text-center"><h3 id="message-modal-title" class="text-xl font-bold text-slate-900 mb-2"></h3><p id="message-modal-content" class="text-slate-600 mb-5 text-sm"></p><button id="message-modal-close-btn" class="ec-btn-primary px-8">OK</button></div></div>
-    <div id="address-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden"><div class="modal-content ec-modal-content p-6 max-w-lg w-full relative transform scale-95 opacity-0 max-h-[88vh] overflow-y-auto"><button type="button" id="close-address-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-xl"><i class="fas fa-xmark"></i></button><h3 class="text-xl font-bold text-slate-900 mb-4">Address Book</h3><div id="saved-addresses-list" class="space-y-2.5 mb-5"></div><form id="add-address-form" class="space-y-3 border-t border-slate-200 pt-4"><p class="text-xs font-bold uppercase tracking-wider text-slate-600">Add New Address</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><input type="text" id="addr-name" class="ec-input !text-sm !py-2" placeholder="Full Name" required><input type="tel" id="addr-phone" class="ec-input !text-sm !py-2" placeholder="Phone Number" required></div><input type="text" id="addr-line" class="ec-input !text-sm !py-2" placeholder="House / Street / Landmark" required><div class="grid grid-cols-2 gap-2.5"><input type="text" id="addr-city" class="ec-input !text-sm !py-2" placeholder="City" required><input type="text" id="addr-pin" class="ec-input !text-sm !py-2" placeholder="Pincode" maxlength="6" required></div><button type="submit" class="ec-btn-primary w-full !py-2.5">Save Address</button></form></div></div>
-    <div id="exit-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-50 hidden"><div class="modal-content ec-modal-content p-6 max-w-md w-full relative transform scale-95 opacity-0 text-center"><div class="w-14 h-14 mx-auto mb-3 rounded-full bg-slate-900 text-white flex items-center justify-center"><span id="exit-avatar-initials" class="text-lg font-bold">AR</span></div><h3 class="text-xl font-bold text-slate-900">Sign out of E-Cart?</h3><p id="exit-user-label" class="text-slate-500 text-sm mt-1">Your bag, wishlist, and orders remain saved in this browser.</p><div class="exit-stat-grid"><div class="exit-stat-box"><strong id="exit-stat-cart">0</strong><span>In Bag</span></div><div class="exit-stat-box"><strong id="exit-stat-wish">0</strong><span>Saved</span></div><div class="exit-stat-box"><strong id="exit-stat-orders">0</strong><span>Orders</span></div></div><div class="flex gap-2.5"><button type="button" id="exit-cancel-btn" class="ec-btn-secondary flex-1">Cancel</button><button type="button" id="exit-confirm-btn" class="ec-btn-primary flex-1">Sign Out</button></div></div></div>
+    <div id="custom-message-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-[120] hidden"><div class="modal-content ec-modal-content p-6 max-w-sm w-full relative transform scale-95 opacity-0 text-center"><h3 id="message-modal-title" class="text-xl font-bold text-slate-900 mb-2"></h3><p id="message-modal-content" class="text-slate-600 mb-5 text-sm"></p><button id="message-modal-close-btn" class="ec-btn-primary px-8">OK</button></div></div>
+    <div id="address-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-[120] hidden"><div class="modal-content ec-modal-content p-6 max-w-lg w-full relative transform scale-95 opacity-0 max-h-[88vh] overflow-y-auto"><button type="button" id="close-address-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 text-xl"><i class="fas fa-xmark"></i></button><h3 class="text-xl font-bold text-slate-900 mb-4">Address Book</h3><div id="saved-addresses-list" class="space-y-2.5 mb-5"></div><form id="add-address-form" class="space-y-3 border-t border-slate-200 pt-4"><p class="text-xs font-bold uppercase tracking-wider text-slate-600">Add New Address</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><input type="text" id="addr-name" class="ec-input !text-sm !py-2" placeholder="Full Name" required><input type="tel" id="addr-phone" class="ec-input !text-sm !py-2" placeholder="Phone Number" required></div><input type="text" id="addr-line" class="ec-input !text-sm !py-2" placeholder="House / Street / Landmark" required><div class="grid grid-cols-2 gap-2.5"><input type="text" id="addr-city" class="ec-input !text-sm !py-2" placeholder="City" required><input type="text" id="addr-pin" class="ec-input !text-sm !py-2" placeholder="Pincode" maxlength="6" required></div><button type="submit" class="ec-btn-primary w-full !py-2.5">Save Address</button></form></div></div>
+    <div id="exit-modal" class="modal ec-modal-backdrop fixed inset-0 flex items-center justify-center p-4 z-[120] hidden"><div class="modal-content ec-modal-content p-6 max-w-md w-full relative transform scale-95 opacity-0 text-center"><div class="w-14 h-14 mx-auto mb-3 rounded-full bg-slate-900 text-white flex items-center justify-center"><span id="exit-avatar-initials" class="text-lg font-bold">AR</span></div><h3 class="text-xl font-bold text-slate-900">Sign out of E-Cart?</h3><p id="exit-user-label" class="text-slate-500 text-sm mt-1">Your bag, wishlist, and orders remain saved in this browser.</p><div class="exit-stat-grid"><div class="exit-stat-box"><strong id="exit-stat-cart">0</strong><span>In Bag</span></div><div class="exit-stat-box"><strong id="exit-stat-wish">0</strong><span>Saved</span></div><div class="exit-stat-box"><strong id="exit-stat-orders">0</strong><span>Orders</span></div></div><div class="flex gap-2.5"><button type="button" id="exit-cancel-btn" class="ec-btn-secondary flex-1">Cancel</button><button type="button" id="exit-confirm-btn" class="ec-btn-primary flex-1">Sign Out</button></div></div></div>
     <button id="floating-chat-button" class="floating-chat-btn hidden" title="Live Support" aria-label="Open live support"><i class="fas fa-comments text-xl"></i></button>
 
     <script>
@@ -1456,6 +1458,7 @@
                     document.getElementById('checkout-modal-box')?.classList.replace('max-w-3xl', 'max-w-lg');
                     step1Dot.classList.add('active');
                     step2Dot.classList.remove('active');
+                    document.getElementById('checkout-step-line')?.classList.remove('active');
                     nextStepButton.disabled = true;
                     nextStepButton.classList.add('bg-gray-500', 'hover:bg-gray-600');
                     nextStepButton.classList.remove('ec-btn-primary');
@@ -1518,13 +1521,14 @@
                     document.getElementById('checkout-modal-box')?.classList.replace('max-w-lg', 'max-w-3xl');
                     step1Dot.classList.remove('active');
                     step2Dot.classList.add('active');
+                    document.getElementById('checkout-step-line')?.classList.add('active');
                     
                     // Populate review summary
                     reviewOrderSummary.innerHTML = cart.map(item => `
                         <div class="flex items-center justify-between py-2 border-b border-slate-200 text-sm">
                             <div class="flex items-center gap-3">
-                                <img src="${item.image}" alt="${item.name}" class="w-10 h-10 object-cover rounded-lg border border-slate-200">
-                                <div><p class="text-slate-800 font-medium">${item.name}</p><p class="text-xs text-slate-500">Qty: ${item.quantity} &times; ${formatINR(item.price)}</p></div>
+                                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="w-10 h-10 object-cover rounded-lg border border-[#293548] bg-white">
+                                <div><p class="text-[#f8fafc] font-semibold">${escapeHtml(item.name)}</p><p class="text-xs text-[#94a3b8]">Qty: ${Number(item.quantity) || 1} &times; ${formatINR(item.price)}</p></div>
                             </div>
                             <span class="font-semibold text-slate-900">${formatINR(item.price * item.quantity)}</span>
                         </div>
@@ -1563,6 +1567,7 @@
                 document.getElementById('checkout-modal-box')?.classList.replace('max-w-3xl', 'max-w-lg');
                 step1Dot.classList.add('active');
                 step2Dot.classList.remove('active');
+                document.getElementById('checkout-step-line')?.classList.remove('active');
                 
                 // Keep the selected payment button highlighted
                 paymentOptionButtons.forEach(btn => btn.classList.remove('selected'));
@@ -2104,7 +2109,7 @@
 
                         discountHtml = `
                             <span class="text-slate-500 line-through text-sm whitespace-nowrap">${formatINR(originalPrice)}</span>
-                            <span class="text-red-600 font-bold text-xs whitespace-nowrap">(${discountPercentage}% OFF)</span>
+                            <span class="ec-discount-pill">${discountPercentage}% OFF</span>
                         `;
                     }
 
@@ -2126,7 +2131,7 @@
                     const productCard = `
                         <div class="product-card p-5 flex flex-col items-center justify-between cursor-pointer group"
                              data-product='${productDataAttr.replace(/'/g, "&#39;")}'>
-                            <span class="rating-pill"><i class="fas fa-star mr-1"></i>${(item.rating || 4.5).toFixed(1)}${(item.rating || 0) >= 4.7 ? ' <span class="text-amber-600">&bull; TOP</span>' : ''}</span>
+                            <span class="rating-pill"><i class="fas fa-star mr-1"></i>${(item.rating || 4.5).toFixed(1)}${(item.rating || 0) >= 4.7 ? ' <span class="text-[#38bdf8]">&bull; TOP</span>' : ''}</span>
                             <button type="button" class="wishlist-toggle-btn ${wishlist.includes(productId) ? 'is-liked' : ''}" data-id="${productId}" data-name="${escapeHtml(item.name)}" aria-label="Save to wishlist"><i class="${wishlist.includes(productId) ? 'fas' : 'far'} fa-heart"></i></button>
                             <button type="button" class="compare-toggle-btn" data-id="${productId}" title="Compare product" aria-label="Compare product"><i class="fas fa-scale-balanced"></i></button>
                             <div class="product-stage">
