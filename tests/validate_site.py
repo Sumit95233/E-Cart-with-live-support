@@ -98,6 +98,10 @@ for _ap in sorted((ROOT / "api").rglob("*.js")):
         if "assertSameOrigin" not in _src:
             errors.append(f"Mutating API route missing assertSameOrigin CSRF guard: {_ap.relative_to(ROOT)}")
 
+_api_fns = list((ROOT / "api").rglob("*.js"))
+if len(_api_fns) > 12:
+    errors.append(f"Too many Vercel Hobby serverless functions ({len(_api_fns)} > 12): consolidate routes!")
+
 if errors:
     print("VALIDATION FAILED:")
     for e in errors:

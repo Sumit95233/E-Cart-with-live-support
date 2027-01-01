@@ -88,5 +88,15 @@
   ],
   "regions": [
     "sin1"
+  ],
+  "rewrites": [
+    {
+      "source": "/api/auth/:action",
+      "destination": "/api/auth?action=:action"
+    },
+    {
+      "source": "/api/admin/:resource",
+      "destination": "/api/admin?resource=:resource"
+    }
   ]
 }
