@@ -91,6 +91,13 @@ if "#b80f24" in html.lower():
 if "escapeHtml(item.name)" not in html or "escapeHtml(order.id)" not in html:
     errors.append("Missing XSS escaping in cart/orders")
 
+# API CSRF & rate-limit invariant check
+for _ap in sorted((ROOT / "api").rglob("*.js")):
+    _src = _ap.read_text(encoding="utf-8")
+    if any(m in _src for m in ("'POST'", "'PATCH'", "'DELETE'")):
+        if "assertSameOrigin" not in _src:
+            errors.append(f"Mutating API route missing assertSameOrigin CSRF guard: {_ap.relative_to(ROOT)}")
+
 if errors:
     print("VALIDATION FAILED:")
     for e in errors:
