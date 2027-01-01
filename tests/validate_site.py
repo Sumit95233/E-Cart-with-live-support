@@ -33,7 +33,10 @@ for f in ["E-cart.html", "modern-store.css", "modern-store.js", "store-3d.css", 
 disk_files = {p.name for p in ROOT.iterdir() if p.is_file()}
 img_refs = set(re.findall(r'"([^"]+\.(?:jpg|jpeg|png|webp|jfg))"', html, re.I))
 for ref in sorted(img_refs):
-    if ref not in disk_files:
+    local_ref = ref.removeprefix("https://e-cart-with-live-support.vercel.app/")
+    if local_ref.startswith(("http://", "https://")):
+        continue
+    if local_ref not in disk_files:
         errors.append(f"Broken or case-mismatched image reference: {ref}")
 
 for jf in ["modern-store.js", "store-3d.js", "live-support.js", "sw.js"]:
@@ -76,6 +79,16 @@ for m in re.finditer(r'<a\b[^>]*target="_blank"[^>]*>', html, re.I):
 if "users[username] = { password, email }" in html or "password: 'Demo@2026'" in html:
     errors.append("Plaintext password storage detected in E-cart.html!")
 
+# Extended XSS, brand & caching guards (runs before exit)
+_idx = (ROOT / "index.html").read_text(encoding="utf-8").lower()
+for _bad in ("#07140f", "#e8644c", "#b80f24"):
+    if _bad in _idx:
+        errors.append(f"Legacy color {_bad} found in index.html")
+if "#b80f24" in html.lower():
+    errors.append("Legacy red placeholder found in E-cart.html")
+if "escapeHtml(item.name)" not in html or "escapeHtml(order.id)" not in html:
+    errors.append("Missing XSS escaping in cart/orders")
+
 if errors:
     print("VALIDATION FAILED:")
     for e in errors:
@@ -83,3 +96,4 @@ if errors:
     sys.exit(1)
 
 print(f"VALIDATION PASSED: {len(required)} core files, {len(img_refs)} exact-case image assets, 0 leaked keys, 0 theme leftovers, security headers & crypto auth verified.")
+

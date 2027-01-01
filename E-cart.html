@@ -9,6 +9,12 @@
     <meta property="og:title" content="E-Cart — Modern Fashion, Footwear &amp; Tech Store">
     <meta property="og:description" content="Curated apparel, shoes, accessories, and electronics with promo checkout, wishlist, reviews, and live support.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://e-cart-with-live-support.vercel.app/E-cart.html">
+    <meta property="og:image" content="https://e-cart-with-live-support.vercel.app/cobalt_phone_3d.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="E-Cart — Modern Fashion, Footwear &amp; Tech Store">
+    <meta name="twitter:description" content="Spatial 3D storefront with persistent bag, promo checkout, order tracking, and 24/7 live support.">
+    <meta name="twitter:image" content="https://e-cart-with-live-support.vercel.app/cobalt_phone_3d.jpg">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="canonical" href="https://e-cart-with-live-support.vercel.app/E-cart.html">
     <script type="application/ld+json">
@@ -20,13 +26,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=51">
+    <link rel="stylesheet" href="modern-store.css?v=52">
     <link rel="preload" as="image" href="cobalt_phone_3d.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="store-3d.css?v=51">
+    <link rel="stylesheet" href="store-3d.css?v=52">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="modern-store.js?v=51" defer></script>
-    <script src="store-3d.js?v=51" defer></script>
-    <script src="live-support.js?v=51" defer></script>
+    <script src="modern-store.js?v=52" defer></script>
+    <script src="store-3d.js?v=52" defer></script>
+    <script src="live-support.js?v=52" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec3d-progress" aria-hidden="true"><div id="ec3d-progress-fill"></div></div>
@@ -1306,19 +1312,19 @@
                         itemElement.classList.add('flex', 'items-center', 'justify-between', 'py-2', 'border-b', 'border-slate-200');
                         itemElement.innerHTML = `
                             <div class="flex items-center">
-                                <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-contain rounded-lg border border-slate-200 bg-white p-1 mr-3 flex-shrink-0">
+                                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="w-12 h-12 object-contain rounded-lg border border-[#293548] bg-white p-1 mr-3 flex-shrink-0">
                                 <div>
-                                    <p class="font-semibold text-slate-900 text-sm leading-snug">${item.name}</p>
+                                    <p class="font-semibold text-[#f8fafc] text-sm leading-snug">${escapeHtml(item.name)}</p>
                                     <div class="flex items-center gap-1.5 mt-1">
-                                        <button type="button" class="cart-qty-btn w-6 h-6 rounded-md bg-slate-100 border border-slate-200 hover:bg-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center transition-colors" data-action="dec" data-id="${item.id}" aria-label="Decrease quantity">&minus;</button>
-                                        <span class="text-xs font-semibold text-slate-700 w-5 text-center">${item.quantity}</span>
-                                        <button type="button" class="cart-qty-btn w-6 h-6 rounded-md bg-slate-100 border border-slate-200 hover:bg-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center transition-colors" data-action="inc" data-id="${item.id}" aria-label="Increase quantity">+</button>
+                                        <button type="button" class="cart-qty-btn w-6 h-6 rounded-md bg-[#05070b] border border-[#293548] hover:border-[#38bdf8] text-xs font-bold text-[#f8fafc] flex items-center justify-center transition-colors" data-action="dec" data-id="${escapeHtml(item.id)}" aria-label="Decrease quantity">&minus;</button>
+                                        <span class="text-xs font-semibold text-[#f8fafc] w-5 text-center">${Number(item.quantity) || 1}</span>
+                                        <button type="button" class="cart-qty-btn w-6 h-6 rounded-md bg-[#05070b] border border-[#293548] hover:border-[#38bdf8] text-xs font-bold text-[#f8fafc] flex items-center justify-center transition-colors" data-action="inc" data-id="${escapeHtml(item.id)}" aria-label="Increase quantity">+</button>
                                     </div>
                                 </div>
                             </div>
                             <div class="flex items-center space-x-2">
-                                <span class="font-semibold text-slate-900 text-sm">${formatINR(item.price * item.quantity)}</span>
-                                <button class="remove-from-cart-btn text-red-500 hover:text-red-700 text-lg" data-id="${item.id}">
+                                <span class="font-semibold text-[#38bdf8] text-sm font-mono-hud">${formatINR(item.price * item.quantity)}</span>
+                                <button type="button" class="remove-from-cart-btn text-red-400 hover:text-red-300 text-lg" data-id="${escapeHtml(item.id)}" aria-label="Remove item">
                                     <i class="fas fa-times-circle"></i>
                                 </button>
                             </div>
@@ -1750,17 +1756,17 @@
                         orderCard.innerHTML = `
                             <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 pb-4 border-b">
                                 <div>
-                                    <p class="text-xl font-bold text-slate-900">Order ID: <span class="text-slate-900">#${order.id}</span></p>
-                                    <p class="text-sm text-slate-600 mt-1">Tracking Number: <span class="font-medium">${order.trackingNumber}</span></p>
+                                    <p class="text-xl font-bold text-[#f8fafc]">Order ID: <span class="text-[#38bdf8] font-mono-hud">#${escapeHtml(order.id)}</span></p>
+                                    <p class="text-sm text-[#94a3b8] mt-1">Tracking Number: <span class="font-medium font-mono-hud text-[#cbd5e1]">${escapeHtml(order.trackingNumber)}</span></p>
                                 </div>
                                 <div class="mt-3 md:mt-0 md:text-right">
-                                    <p class="text-lg font-semibold text-slate-700">Total: <span class="text-slate-900">${formatINR(order.total)}</span>${order.coupon ? ` <span class="text-xs text-emerald-700">(${order.coupon})</span>` : ''}</p>
-                                    <p class="text-sm text-slate-600">Status: <span class="font-bold text-red-600">${order.status}</span></p>
+                                    <p class="text-lg font-semibold text-[#cbd5e1]">Total: <span class="text-[#f8fafc] font-mono-hud">${formatINR(order.total)}</span>${order.coupon ? ` <span class="text-xs text-[#4ade80] font-mono-hud">(${escapeHtml(order.coupon)})</span>` : ''}</p>
+                                    <p class="text-sm text-[#94a3b8]">Status: <span class="font-bold text-[#38bdf8]">${escapeHtml(order.status)}</span></p>
                                 </div>
                             </div>
 
                             <div class="mb-4">
-                                <p class="text-sm font-semibold text-slate-600">Estimated Delivery: <span class="text-[#38bdf8] font-normal">${order.estimatedDelivery}</span></p>${order.address ? `<p class="text-xs text-slate-500 mt-1"><i class="fas fa-location-dot text-red-600 mr-1"></i>${escapeHtml(order.address)}</p>` : ''}
+                                <p class="text-sm font-semibold text-[#cbd5e1]">Estimated Delivery: <span class="text-[#38bdf8] font-normal">${escapeHtml(order.estimatedDelivery)}</span></p>${order.address ? `<p class="text-xs text-[#94a3b8] mt-1"><i class="fas fa-location-dot text-[#38bdf8] mr-1"></i>${escapeHtml(order.address)}</p>` : ''}
                             </div>
 
                             <h4 class="text-lg font-semibold text-slate-900 mb-4">Order Progress:</h4>
@@ -1771,21 +1777,21 @@
                                         <i class="fas fa-box"></i>
                                     </div>
                                     <p class="font-medium">Order Placed</p>
-                                    <p class="text-sm text-slate-500">${order.dates.placed || ''}</p>
+                                    <p class="text-sm text-slate-500">${escapeHtml(order.dates.placed || '')}</p>
                                 </div>
                                 <div class="tracking-step flex flex-col items-center ${order.status === 'Shipped' ? 'active' : (order.dates.delivered ? 'completed' : '')}" data-status="Shipped">
                                     <div class="rounded-full h-12 w-12 flex items-center justify-center text-2xl mb-2">
                                         <i class="fas fa-truck"></i>
                                     </div>
                                     <p class="font-medium">Shipped</p>
-                                    <p class="text-sm text-slate-500">${order.dates.shipped || 'Pending'}</p>
+                                    <p class="text-sm text-slate-500">${escapeHtml(order.dates.shipped || 'Pending')}</p>
                                 </div>
                                 <div class="tracking-step flex flex-col items-center ${order.status === 'Delivered' ? 'active completed' : ''}" data-status="Delivered">
                                     <div class="rounded-full h-12 w-12 flex items-center justify-center text-2xl mb-2">
                                         <i class="fas fa-home"></i>
                                     </div>
                                     <p class="font-medium">Delivered</p>
-                                    <p class="text-sm text-slate-500">${order.dates.delivered || 'Pending'}</p>
+                                    <p class="text-sm text-slate-500">${escapeHtml(order.dates.delivered || 'Pending')}</p>
                                 </div>
                             </div>
 
@@ -1795,8 +1801,8 @@
                                         Simulate Status Update <i class="fas fa-sync-alt ml-2"></i>
                                     </button>
                                 ` : ''}
-                                <button type="button" class="download-invoice-btn px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-sm font-semibold flex items-center gap-2 transition-colors">
-                                    <i class="fas fa-receipt text-slate-900"></i> View Invoice
+                                <button type="button" class="download-invoice-btn ec-btn-secondary px-5 py-2.5 text-sm font-semibold flex items-center gap-2">
+                                    <i class="fas fa-receipt text-[#38bdf8]"></i> View Invoice
                                 </button>
                             </div>
 
@@ -2135,14 +2141,14 @@
                             <button type="button" class="wishlist-toggle-btn ${wishlist.includes(productId) ? 'is-liked' : ''}" data-id="${productId}" data-name="${escapeHtml(item.name)}" aria-label="Save to wishlist"><i class="${wishlist.includes(productId) ? 'fas' : 'far'} fa-heart"></i></button>
                             <button type="button" class="compare-toggle-btn" data-id="${productId}" title="Compare product" aria-label="Compare product"><i class="fas fa-scale-balanced"></i></button>
                             <div class="product-stage">
-                                <img src="${imageUrl}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x200/b80f24/ffffff?text=E-Cart';" alt="${escapeHtml(item.name)}">
+                                <img src="${escapeHtml(imageUrl)}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x200/0d121b/38bdf8?text=E-Cart';" alt="${escapeHtml(item.name)}">
                                 <span class="product-quick-badge"><i class="fas fa-eye mr-1"></i> Quick View</span>
                             </div>
-                            <h3 class="text-xl font-semibold text-slate-900 mb-2 text-center">${item.name}</h3>
-                            <p class="text-slate-500 text-center mb-4">${item.description}</p>
-                            <div class="flex flex-col items-center justify-center w-full space-y-2">
-                                <div class="flex items-baseline flex-wrap justify-center gap-x-1.5 gap-y-0.5">
-                                    <span class="product-price-tag text-2xl font-bold mr-2">${formatINR(dealPrice)}</span>
+                            <h3 class="text-xl font-semibold text-[#f8fafc] mb-1.5 text-center">${escapeHtml(item.name)}</h3>
+                            <p class="text-[#94a3b8] text-center mb-3">${escapeHtml(item.description)}</p>
+                            <div class="flex flex-col items-center justify-center w-full space-y-2 mt-auto">
+                                <div class="flex items-center flex-wrap justify-center gap-x-2 gap-y-1">
+                                    <span class="product-price-tag text-xl font-bold">${formatINR(dealPrice)}</span>
                                     ${discountHtml}
                                 </div>
                                 <div class="flex items-center space-x-2">
@@ -2156,7 +2162,7 @@
                                     </select>
                                 </div>
                                 <button class="add-to-cart-btn ec-btn-primary w-full py-2.5 px-4 flex items-center justify-center text-xs sm:text-sm"
-                                        data-id="${productId}" data-name="${item.name}" data-price="${dealPrice.toFixed(2)}" data-image="${imageUrl}">
+                                        data-id="${escapeHtml(productId)}" data-name="${escapeHtml(item.name)}" data-price="${dealPrice.toFixed(2)}" data-image="${escapeHtml(imageUrl)}">
                                     <i class="fas fa-cart-plus mr-2 text-lg"></i> Add to Cart
                                 </button>
                             </div>
@@ -2170,6 +2176,8 @@
                 
             // Function to show the login/registration page
             function showAuthPage() {
+                ['checkout-modal','cart-dropdown','product-detail-modal','ec3d-lab-modal','ec-support-drawer','compare-modal','cmdk-modal','address-modal'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+                document.documentElement.classList.remove('no-scroll'); document.body.classList.remove('no-scroll','bag-drawer-open');
                 header.classList.add('hidden'); document.body.classList.add('is-auth-mode');
                 heroSection.classList.add('hidden');
                 document.getElementById('ec-marquee-removed')?.classList.add('hidden');
