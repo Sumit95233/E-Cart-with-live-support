@@ -447,7 +447,7 @@
     if (cc) new MutationObserver(syncCount).observe(cc, { childList: true, characterData: true, subtree: true });
     syncCount();
   }
-  const boot = () => { initNav(); initWebGL(); initHero(); initCinema(); initDrops(); initLab(); initTiltAndSync(); setTimeout(initBagEnhancements, 120); };
+  const boot = () => { initNav(); initWebGL(); initHero(); initCinema(); initDrops(); initLab(); initTiltAndSync(); setTimeout(initBagEnhancements, 120); if (canHover3D()) { let sr = 0; document.addEventListener("pointermove", (e) => { const t = e.target.closest?.("#c-hero-vitrine, .c-cinema-sticky, .c-world-card, .c-drop-card"); if (!t || sr) return; sr = requestAnimationFrame(() => { const r = t.getBoundingClientRect(); t.style.setProperty("--sx", `${(((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1)}%`); t.style.setProperty("--sy", `${(((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1)}%`); sr = 0; }); }, { passive: true }); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

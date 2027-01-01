@@ -737,3 +737,30 @@ html body, body:not(.is-auth-mode), body.is-auth-mode {
 #cart-dropdown .bag-close-btn { margin-left: auto; }
 
 #cart-items span { color: var(--ink) !important; }
+
+
+/* =====================================================================
+   STITCH v44 — VOLUMETRIC CURSOR SPOTLIGHT & POLISH
+   ===================================================================== */
+#c-hero-vitrine::after,
+.c-cinema-sticky::after,
+.c-world-card::after,
+.c-drop-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: inherit;
+  background: radial-gradient(380px circle at var(--sx, 50%) var(--sy, 50%), rgba(56, 189, 248, 0.14), rgba(59, 130, 246, 0.05) 45%, transparent 72%);
+  transition: opacity 280ms ease;
+  z-index: 1;
+}
+#c-hero-vitrine:hover::after,
+.c-cinema-sticky:hover::after,
+.c-world-card:hover::after,
+.c-drop-card:hover::after { opacity: 1; }
+.c-drop-card { position: relative; overflow: hidden; }
+.c-drop-card > * { position: relative; z-index: 2; }
+.c-world-card > div, .c-world-card > .c-world-link { position: relative; z-index: 2; }
+#c-hero-vitrine > :not(.cobalt-bloom):not(.c-hero-ring) { position: relative; z-index: 3; }

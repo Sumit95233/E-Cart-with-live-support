@@ -7,7 +7,7 @@ errors = []
 
 required = [
     "E-cart.html", "index.html", "modern-store.css", "modern-store.js",
-    "live-support.js", "sw.js", "package.json", "vercel.json",
+    "live-support.js", "store-3d.css", "store-3d.js", "sw.js", "package.json", "vercel.json",
     "manifest.webmanifest", "README.md", "404.html", "robots.txt", "sitemap.xml"
 ]
 for f in required:
@@ -25,7 +25,7 @@ if re.search(r"AIza[0-9A-Za-z_\-]{20,}", html):
     errors.append("Hardcoded Google API key detected in E-cart.html!")
 
 # Ensure old superhero branding stays removed
-for f in ["E-cart.html", "modern-store.css", "modern-store.js", "live-support.js", "404.html", "manifest.webmanifest"]:
+for f in ["E-cart.html", "modern-store.css", "modern-store.js", "store-3d.css", "store-3d.js", "live-support.js", "404.html", "manifest.webmanifest"]:
     txt = (ROOT / f).read_text(encoding="utf-8")
     if re.search(r"spider-verse|spider-sense|earth-616|peterparker|spidey20", txt, re.I):
         errors.append(f"Deprecated theme reference found in {f}")
@@ -36,7 +36,7 @@ for ref in sorted(img_refs):
     if ref not in disk_files:
         errors.append(f"Broken or case-mismatched image reference: {ref}")
 
-for jf in ["modern-store.js", "live-support.js", "sw.js"]:
+for jf in ["modern-store.js", "store-3d.js", "live-support.js", "sw.js"]:
     r = subprocess.run(["node", "--check", str(ROOT / jf)], capture_output=True, text=True)
     if r.returncode != 0:
         errors.append(f"JS syntax error in {jf}: {r.stderr.strip()}")
