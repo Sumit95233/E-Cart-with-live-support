@@ -26,13 +26,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=53">
+    <link rel="stylesheet" href="modern-store.css?v=55">
     <link rel="preload" as="image" href="cobalt_phone_3d.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="store-3d.css?v=53">
+    <link rel="stylesheet" href="store-3d.css?v=55">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="modern-store.js?v=53" defer></script>
-    <script src="store-3d.js?v=53" defer></script>
-    <script src="live-support.js?v=53" defer></script>
+    <script src="modern-store.js?v=55" defer></script>
+    <script src="store-3d.js?v=55" defer></script>
+    <script src="live-support.js?v=55" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec3d-progress" aria-hidden="true"><div id="ec3d-progress-fill"></div></div>
@@ -1412,7 +1412,7 @@
                 } else {
                     // If not an "Add to Cart" button, check if it's a product card itself (but not the button inside it)
                     const productCard = event.target.closest('.product-card');
-                    if (productCard) {
+                    if (productCard && !event.target.closest('.compare-toggle-btn, .wishlist-toggle-btn, .add-to-cart-btn, select, label, button')) {
                         const productData = JSON.parse(productCard.dataset.product);
                         openProductDetailModal(productData);
                     }
