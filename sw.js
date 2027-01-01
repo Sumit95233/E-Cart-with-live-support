@@ -1,14 +1,14 @@
 // E-Cart — Offline-Ready Service Worker (network-first for code, cache-first for images)
-const CACHE = 'ecart-v57';
+const CACHE = 'ecart-v58';
 const SHELL = [
   './',
   './E-cart.html',
-  './tailwind.min.css?v=57',
-  './modern-store.css?v=57',
-  './store-3d.css?v=57',
-  './modern-store.js?v=57',
-  './store-3d.js?v=57',
-  './live-support.js?v=57',
+  './tailwind.min.css?v=58',
+  './modern-store.css?v=58',
+  './store-3d.css?v=58',
+  './modern-store.js?v=58',
+  './store-3d.js?v=58',
+  './live-support.js?v=58',
   './manifest.webmanifest'
 ];
 
@@ -31,7 +31,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
   const isCode =
     e.request.headers.get('accept')?.includes('text/html') ||
     /\.(?:html|css|js|webmanifest)$/i.test(url.pathname) ||

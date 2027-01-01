@@ -39,7 +39,7 @@ for ref in sorted(img_refs):
     if local_ref not in disk_files:
         errors.append(f"Broken or case-mismatched image reference: {ref}")
 
-for jf in ["modern-store.js", "store-3d.js", "live-support.js", "sw.js"]:
+for jf in ["modern-store.js", "store-3d.js", "live-support.js", "sw.js"] + [str(p.relative_to(ROOT)).replace("\\", "/") for p in list((ROOT / "lib").glob("*.js")) + list((ROOT / "api").rglob("*.js"))]:
     r = subprocess.run(["node", "--check", str(ROOT / jf)], capture_output=True, text=True)
     if r.returncode != 0:
         errors.append(f"JS syntax error in {jf}: {r.stderr.strip()}")

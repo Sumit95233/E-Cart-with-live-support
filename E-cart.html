@@ -21,18 +21,18 @@
     {"@context":"https://schema.org","@type":"OnlineStore","name":"E-Cart","url":"https://e-cart-with-live-support.vercel.app/","description":"Online storefront for clothing, footwear, accessories, and electronics with express checkout and live support."}
     </script>
     <title>E-Cart — Fashion, Footwear &amp; Tech Store</title>
-    <link rel="stylesheet" href="tailwind.min.css?v=57">
+    <link rel="stylesheet" href="tailwind.min.css?v=58">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=57">
+    <link rel="stylesheet" href="modern-store.css?v=58">
     <link rel="preload" as="image" href="cobalt_phone_3d.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="store-3d.css?v=57">
+    <link rel="stylesheet" href="store-3d.css?v=58">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="modern-store.js?v=57" defer></script>
-    <script src="store-3d.js?v=57" defer></script>
-    <script src="live-support.js?v=57" defer></script>
+    <script src="modern-store.js?v=58" defer></script>
+    <script src="store-3d.js?v=58" defer></script>
+    <script src="live-support.js?v=58" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec3d-progress" aria-hidden="true"><div id="ec3d-progress-fill"></div></div>
@@ -521,6 +521,17 @@
         document.addEventListener('DOMContentLoaded', () => {
 
             // --- Safe Storage & Salted SHA-256 Auth Helpers ---
+            async function apiFetch(path, options = {}) {
+                const res = await fetch(path, {
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+                    ...options
+                });
+                let data = {};
+                try { data = await res.json(); } catch {}
+                return { ok: res.ok, status: res.status, data };
+            }
+
             function safeReadJSON(key, fallback) {
                 try {
                     const raw = localStorage.getItem(key);
@@ -701,23 +712,29 @@
             document.querySelectorAll('.auth-tab-btn').forEach(btn => btn.addEventListener('click', () => showAuthForm(btn.dataset.authTab)));
             const demoLoginBtn = document.getElementById('demo-login-btn');
             if (demoLoginBtn) {
-                demoLoginBtn.addEventListener('click', () => {
-                    if (!users['AlexRivera']) {
-                        const salt = makeSaltHex();
-                        hashPassword('Demo@2026', salt).then((passwordHash) => {
-                            users['AlexRivera'] = { salt, passwordHash, email: 'alex@ecart.store' };
-                            localStorage.setItem('ecartUsers', JSON.stringify(users));
-                            showAuthForm('login');
-                            loginUsernameInput.value = 'AlexRivera';
-                            loginPasswordInput.value = 'Demo@2026';
-                            loginForm.requestSubmit();
-                        });
-                        return;
+                demoLoginBtn.addEventListener('click', async () => {
+                    demoLoginBtn.disabled = true;
+                    loginStatus.textContent = 'Signing in to demo account...';
+                    loginStatus.className = 'cl-status text-[#38bdf8]';
+                    try {
+                        const r = await apiFetch('/api/auth/demo', { method: 'POST' });
+                        if (r.ok && r.data.user) {
+                            currentUser = r.data.user;
+                            localStorage.setItem('ecartCurrentUser', JSON.stringify(currentUser));
+                            await hydrateFromServer();
+                            showDashboardHome();
+                            updateAuthUI();
+                            showToast('Signed in', `Welcome, ${currentUser.username}!`, 'success');
+                        } else {
+                            loginStatus.textContent = r.data.error || 'Demo sign in failed.';
+                            loginStatus.className = 'cl-status text-red-400';
+                        }
+                    } catch {
+                        loginStatus.textContent = 'Network error. Please retry.';
+                        loginStatus.className = 'cl-status text-red-400';
+                    } finally {
+                        demoLoginBtn.disabled = false;
                     }
-                    showAuthForm('login');
-                    loginUsernameInput.value = 'AlexRivera';
-                    loginPasswordInput.value = 'Demo@2026';
-                    loginForm.requestSubmit();
                 });
             }
             userProfileButton.addEventListener('click', (event) => {
@@ -771,10 +788,12 @@
             document.getElementById('exit-confirm-btn')?.addEventListener('click', () => {
                 const leavingName = currentUser?.username || 'Customer';
                 closeExitModal();
-                const finish = () => {
+                const finish = async () => {
+                    try { await apiFetch('/api/auth/logout', { method: 'POST' }); } catch {}
                     currentUser = null;
                     localStorage.removeItem('ecartCurrentUser');
                     updateAuthUI();
+                    await hydrateFromServer();
                     showAuthPage();
                 };
                 finish();
@@ -811,32 +830,32 @@
                 loginPasswordInput.classList.remove('border-red-500', 'focus:border-red-500');
 
 
-                setTimeout(async () => {
-                    const ok = await verifyUserPassword(users[username], password);
-                    if (ok) {
-                        localStorage.setItem('ecartUsers', JSON.stringify(users));
-                        currentUser = { username: username, email: users[username].email };
-                        localStorage.setItem('ecartCurrentUser', JSON.stringify(currentUser));
-                        loginStatus.textContent = 'Login successful!';
-                        loginStatus.className = 'text-center mt-3 text-sm text-green-600';
-                        loginSpinner.classList.add('hidden');
-                        loginButtonText.classList.remove('hidden');
-                        setTimeout(() => {
-                            const enter = () => { showDashboardHome(); updateAuthUI(); };
-                            enter();
-                        }, 300);
-                    } else {
-                        loginStatus.textContent = 'Invalid username or password.';
-                        loginStatus.className = 'text-center mt-3 text-sm text-red-600';
-                        if (!users[username]) {
-                            loginUsernameInput.classList.add('border-red-500', 'focus:border-red-500');
+                (async () => {
+                    try {
+                        const r = await apiFetch('/api/auth/login', {
+                            method: 'POST',
+                            body: JSON.stringify({ username, password })
+                        });
+                        if (r.ok && r.data.user) {
+                            currentUser = r.data.user;
+                            localStorage.setItem('ecartCurrentUser', JSON.stringify(currentUser));
+                            loginStatus.textContent = 'Signed in!';
+                            loginStatus.className = 'cl-status text-emerald-400';
+                            await hydrateFromServer();
+                            setTimeout(() => { showDashboardHome(); updateAuthUI(); }, 180);
                         } else {
+                            loginStatus.textContent = r.data.error || 'Invalid username or password.';
+                            loginStatus.className = 'cl-status text-red-400';
                             loginPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
                         }
+                    } catch {
+                        loginStatus.textContent = 'Server unreachable. Please try again.';
+                        loginStatus.className = 'cl-status text-red-400';
+                    } finally {
                         loginSpinner.classList.add('hidden');
                         loginButtonText.classList.remove('hidden');
                     }
-                }, 1000);
+                })();
             });
 
             registerForm.addEventListener('submit', (event) => {
@@ -853,52 +872,45 @@
                     input.classList.remove('border-red-500', 'focus:border-red-500');
                 });
 
-                setTimeout(async () => {
-                    if (password.length < 6) {
-                        registerStatus.textContent = 'Password must be at least 6 characters.';
-                        registerStatus.className = 'text-center mt-3 text-sm text-red-400';
-                        registerPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
+                (async () => {
+                    try {
+                        if (password.length < 6) {
+                            registerStatus.textContent = 'Password must be at least 6 characters.';
+                            registerStatus.className = 'cl-status text-red-400';
+                            registerPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
+                            return;
+                        }
+                        if (password !== confirmPassword) {
+                            registerStatus.textContent = 'Passwords do not match.';
+                            registerStatus.className = 'cl-status text-red-400';
+                            registerPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
+                            registerConfirmPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
+                            return;
+                        }
+                        const r = await apiFetch('/api/auth/register', {
+                            method: 'POST',
+                            body: JSON.stringify({ username, email, password })
+                        });
+                        if (r.ok && r.data.user) {
+                            currentUser = r.data.user;
+                            localStorage.setItem('ecartCurrentUser', JSON.stringify(currentUser));
+                            registerStatus.textContent = 'Account created!';
+                            registerStatus.className = 'cl-status text-emerald-400';
+                            registerForm.reset();
+                            await hydrateFromServer();
+                            setTimeout(() => { showDashboardHome(); updateAuthUI(); }, 220);
+                        } else {
+                            registerStatus.textContent = r.data.error || 'Registration failed.';
+                            registerStatus.className = 'cl-status text-red-400';
+                        }
+                    } catch {
+                        registerStatus.textContent = 'Server unreachable. Please try again.';
+                        registerStatus.className = 'cl-status text-red-400';
+                    } finally {
                         registerSpinner.classList.add('hidden');
                         registerButtonText.classList.remove('hidden');
-                        return;
                     }
-                    if (password !== confirmPassword) {
-                        registerStatus.textContent = 'Passwords do not match.';
-                        registerStatus.className = 'text-center mt-3 text-sm text-red-600';
-                        registerPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
-                        registerConfirmPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
-                        registerSpinner.classList.add('hidden');
-                        registerButtonText.classList.remove('hidden');
-                        return;
-                    }
-                    if (users[username]) {
-                        registerStatus.textContent = 'Username already exists.';
-                        registerStatus.className = 'text-center mt-3 text-sm text-red-600';
-                        registerUsernameInput.classList.add('border-red-500', 'focus:border-red-500');
-                        registerSpinner.classList.add('hidden');
-                        registerButtonText.classList.remove('hidden');
-                        return;
-                    }
-                    if (Object.values(users).some(user => user.email === email)) {
-                        registerStatus.textContent = 'Email already registered.';
-                        registerStatus.className = 'text-center mt-3 text-sm text-red-600';
-                        registerEmailInput.classList.add('border-red-500', 'focus:border-red-500');
-                        registerSpinner.classList.add('hidden');
-                        registerButtonText.classList.remove('hidden');
-                        return;
-                    }
-
-                    const salt = makeSaltHex();
-                    const passwordHash = await hashPassword(password, salt);
-                    users[username] = { salt, passwordHash, email };
-                    localStorage.setItem('ecartUsers', JSON.stringify(users));
-                    registerStatus.textContent = 'Registration successful! Please login.';
-                        registerStatus.className = 'text-center mt-3 text-sm text-green-600';
-                    registerForm.reset();
-                    registerSpinner.classList.add('hidden');
-                    registerButtonText.classList.remove('hidden');
-                    setTimeout(() => showAuthForm('login'), 1500);
-                }, 1000);
+                })();
             });
 
             forgotPasswordForm.addEventListener('submit', (event) => {
@@ -1658,18 +1670,35 @@
 
                     togglePaymentButtonLoading(button, currentButtonText, currentSpinner, true); // Show spinner
 
-                    // Simulate payment processing
-
-                    setTimeout(() => {
-                        togglePaymentButtonLoading(button, currentButtonText, currentSpinner, false); // Hide spinner
-                        closeModalButton.click(); // Close payment modal
-                        addOrder(paymentMethod); // Add order to userOrders
-                        cart = []; appliedCoupon = null; // Clear cart after simulated order
-                        updateCartDisplay(); // Update display to reflect empty cart
-                        displayOrders(); // Re-render orders list
-                        ordersSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); // Scroll to orders
-                        showCustomMessage("Order Placed!", "Your order has been placed successfully!");
-                    }, 1500); // Simulate network delay
+                    (async () => {
+                        try {
+                            const selAddrId = document.getElementById('checkout-address-select')?.value;
+                            const addrObj = addresses.find(x => x.id === selAddrId);
+                            const addrStr = addrObj ? `${addrObj.name} (${addrObj.phone}), ${addrObj.line}, ${addrObj.city} - ${addrObj.pin}` : 'Standard Delivery';
+                            const r = await apiFetch('/api/orders', {
+                                method: 'POST',
+                                body: JSON.stringify({ items: cart, paymentMethod, coupon: appliedCoupon, address: addrStr })
+                            });
+                            if (!r.ok || !r.data.order) {
+                                paymentErrorMessage.textContent = r.data.error || 'Could not place order. Please try again.';
+                                paymentErrorMessage.classList.remove('hidden');
+                                return;
+                            }
+                            userOrders.unshift(r.data.order);
+                            localStorage.setItem('ecartUserOrders', JSON.stringify(userOrders));
+                            closeModalButton.click();
+                            cart = []; appliedCoupon = null;
+                            updateCartDisplay();
+                            displayOrders();
+                            showOrdersSection();
+                            showCustomMessage("Order Placed!", `Order #${r.data.order.id} saved! ${r.data.paymentNote || ''}`.trim());
+                        } catch {
+                            paymentErrorMessage.textContent = 'Network error while saving order. Please retry.';
+                            paymentErrorMessage.classList.remove('hidden');
+                        } finally {
+                            togglePaymentButtonLoading(button, currentButtonText, currentSpinner, false);
+                        }
+                    })();
                 });
             });
 
@@ -1721,7 +1750,13 @@
                 }
 
                 localStorage.setItem('ecartUserOrders', JSON.stringify(userOrders));
-                displayOrders(); // Re-render all orders to reflect the change
+                displayOrders();
+                apiFetch('/api/orders', { method: 'PATCH', body: JSON.stringify({ id: orderId }) }).then(r => {
+                    if (r.ok && r.data.order) {
+                        const i = userOrders.findIndex(o => o.id === orderId);
+                        if (i >= 0) { userOrders[i] = r.data.order; localStorage.setItem('ecartUserOrders', JSON.stringify(userOrders)); displayOrders(); }
+                    }
+                }).catch(() => {});
                 showToast("Order Updated", `Order #${orderId} is now ${order.status}.`, "success");
             }
 
@@ -2724,8 +2759,34 @@
                     box.innerHTML = '<p class="text-slate-500">No tickets submitted yet. Use the form on the right to raise a ticket.</p>';
                     return;
                 }
-                box.innerHTML = tickets.map(t => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex items-center justify-between gap-2"><strong class="text-[#38bdf8]">#${escapeHtml(t.id)}</strong><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">OPEN</span></div><p class="text-slate-700 mt-1">${escapeHtml(t.message)}</p><p class="text-[10px] text-slate-500 mt-1">${escapeHtml(t.name)} &bull; ${escapeHtml(t.date)}</p></div>`).join('');
+                box.innerHTML = tickets.map(t => `<div class="p-3 rounded-xl bg-[#090d14] border border-[#222c3c]"><div class="flex items-center justify-between gap-2"><strong class="text-[#38bdf8] font-mono-hud">#${escapeHtml(t.id)}</strong><span class="px-2 py-0.5 rounded-full bg-[#0f2e24] text-[#4ade80] border border-[#166534] font-bold text-[10px]">${escapeHtml(t.status || "OPEN").toUpperCase()}</span></div><p class="text-[#cbd5e1] mt-1">${escapeHtml(t.message)}</p><p class="text-[10px] text-slate-500 mt-1">${escapeHtml(t.name)} &bull; ${escapeHtml(t.date)}</p></div>`).join('');
             }
+            async function hydrateFromServer() {
+                try {
+                    const [meRes, ordRes, tktRes] = await Promise.all([
+                        apiFetch('/api/auth/me'),
+                        apiFetch('/api/orders'),
+                        apiFetch('/api/tickets')
+                    ]);
+                    if (meRes.ok) {
+                        currentUser = meRes.data.user || null;
+                        if (currentUser) localStorage.setItem('ecartCurrentUser', JSON.stringify(currentUser));
+                        else localStorage.removeItem('ecartCurrentUser');
+                        updateAuthUI();
+                    }
+                    if (ordRes.ok && Array.isArray(ordRes.data.orders)) {
+                        userOrders = ordRes.data.orders;
+                        localStorage.setItem('ecartUserOrders', JSON.stringify(userOrders));
+                        if (!ordersSection.classList.contains('hidden')) displayOrders();
+                    }
+                    if (tktRes.ok && Array.isArray(tktRes.data.tickets)) {
+                        localStorage.setItem(TKT_KEY, JSON.stringify(tktRes.data.tickets));
+                        renderSupportTickets();
+                    }
+                } catch {}
+            }
+            hydrateFromServer();
+
             renderSupportTickets();
 
             const contactForm = document.getElementById('contact-form');
@@ -2751,34 +2812,38 @@
                     input.classList.remove('border-red-500', 'focus:border-red-500');
                 });
 
-                // Simulate API call for sending email (client-side JS cannot directly send emails)
-                setTimeout(() => {
-                    if (name && email && message) {
-                        contactFormStatus.textContent = `Thank you for your message! Your query has been sent to ${targetEmail} and we'll get back to you shortly.`;
+                (async () => {
+                    try {
+                        const r = await apiFetch('/api/tickets', {
+                            method: 'POST',
+                            body: JSON.stringify({ name, email, message })
+                        });
+                        if (r.ok && r.data.ticket) {
+                            let tickets = [];
+                            try { tickets = JSON.parse(localStorage.getItem(TKT_KEY) || '[]'); } catch {}
+                            tickets.unshift(r.data.ticket);
+                            localStorage.setItem(TKT_KEY, JSON.stringify(tickets.slice(0, 20)));
+                            renderSupportTickets();
+                            contactFormStatus.textContent = `Ticket #${r.data.ticket.id} saved! We will reply shortly.`;
+                            contactFormStatus.classList.remove('text-gray-700', 'text-red-400');
+                            contactFormStatus.classList.add('text-emerald-400');
+                            showToast('Ticket Created', `#${r.data.ticket.id} saved to database.`, 'success');
+                            contactForm.reset();
+                            showCustomMessage("Ticket Saved!", `Your support ticket #${r.data.ticket.id} has been saved.`);
+                        } else {
+                            contactFormStatus.textContent = r.data.error || 'Could not submit ticket.';
+                            contactFormStatus.classList.remove('text-gray-700');
+                            contactFormStatus.classList.add('text-red-400');
+                        }
+                    } catch {
+                        contactFormStatus.textContent = 'Network error. Please try again.';
                         contactFormStatus.classList.remove('text-gray-700');
-                        contactFormStatus.classList.add('text-green-600');
-                        let tickets = [];
-                        try { tickets = JSON.parse(localStorage.getItem(TKT_KEY) || '[]'); } catch {}
-                        const tid = 'TKT-' + Math.floor(1000 + Math.random() * 9000);
-                        tickets.unshift({ id: tid, name, email, message, date: new Date().toLocaleString() });
-                        localStorage.setItem(TKT_KEY, JSON.stringify(tickets.slice(0, 10)));
-                        renderSupportTickets();
-                        showToast('Ticket Created', `#${tid} logged in My Support Tickets.`, 'success');
-                        contactForm.reset(); // Clear form
-                        showCustomMessage("Message Sent!", "Your message has been sent successfully. We'll get back to you shortly.");
-                    } else {
-                        contactFormStatus.textContent = "Please fill in all required fields.";
-                        contactFormStatus.classList.remove('text-gray-700');
-                        contactFormStatus.classList.add('text-red-600');
-                        console.error("Contact form validation failed.");
-                        // Apply red border to empty fields
-                        if (!name) document.getElementById('contact-name').classList.add('border-red-500', 'focus:border-red-500');
-                        if (!email) document.getElementById('contact-email').classList.add('border-red-500', 'focus:border-red-500');
-                        if (!message) document.getElementById('contact-message').classList.add('border-red-500', 'focus:border-red-500');
+                        contactFormStatus.classList.add('text-red-400');
+                    } finally {
+                        contactSpinner.classList.add('hidden');
+                        contactButtonText.classList.remove('hidden');
                     }
-                    contactSpinner.classList.add('hidden');
-                    contactButtonText.classList.remove('hidden');
-                }, 1500);
+                })();
             });
 
 
