@@ -20,13 +20,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=48">
+    <link rel="stylesheet" href="modern-store.css?v=50">
     <link rel="preload" as="image" href="cobalt_phone_3d.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="store-3d.css?v=48">
+    <link rel="stylesheet" href="store-3d.css?v=50">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="modern-store.js?v=48" defer></script>
-    <script src="store-3d.js?v=48" defer></script>
-    <script src="live-support.js?v=48" defer></script>
+    <script src="modern-store.js?v=50" defer></script>
+    <script src="store-3d.js?v=50" defer></script>
+    <script src="live-support.js?v=50" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec3d-progress" aria-hidden="true"><div id="ec3d-progress-fill"></div></div>
@@ -86,106 +86,109 @@
         <a href="#orders-section" class="ec3d-mobile-link" data-mnav="orders"><span>Orders &amp; Support</span><span class="idx">07</span></a>
     </nav>
     <main class="ec3d-main flex-grow">
-        <section id="auth-section">
-            <div class="auth-stage" id="auth-stage">
-                <div class="auth-bg-watermark" aria-hidden="true">E-CART</div>
-                <div class="auth-orb orb-forest" aria-hidden="true"></div>
-                <div class="auth-orb orb-coral" aria-hidden="true"></div>
-                <div class="auth-spot" aria-hidden="true"></div>
-
-                <div class="auth-float-chip chip-order" aria-hidden="true">
-                    <span class="chip-ico is-forest"><i class="fas fa-truck-fast"></i></span>
-                    <div><p class="chip-t">Order #ECART48291</p><p class="chip-s"><span class="chip-live"></span>Out for delivery &bull; Free</p></div>
-                </div>
-                <div class="auth-float-chip chip-rating" aria-hidden="true">
-                    <span class="chip-ico is-coral"><i class="fas fa-star"></i></span>
-                    <div><p class="chip-t">4.6 / 5.0 Rating</p><p class="chip-s">68+ curated essentials</p></div>
-                </div>
-                <button type="button" class="auth-float-chip chip-promo" data-copy-code="SAVE20" title="Click to copy SAVE20">
-                    <span class="chip-ico is-coral"><i class="fas fa-tag"></i></span>
-                    <div class="text-left"><p class="chip-t">Code SAVE20</p><p class="chip-s">Tap to copy &bull; 20% OFF</p></div>
-                </button>
-                <div class="auth-float-chip chip-support" aria-hidden="true">
-                    <span class="chip-ico is-forest"><i class="fas fa-headset"></i></span>
-                    <div><p class="chip-t">24/7 Live Support</p><p class="chip-s">Instant order tracking</p></div>
-                </div>
-                <div class="auth-topbar">
-                    <div class="flex items-center gap-2.5">
-                        <span class="ec-brand-mark"><i class="fas fa-bag-shopping"></i></span>
-                        <span class="text-base font-extrabold tracking-tight text-[#12261e]">E-Cart</span>
-                        <button type="button" id="auth-back-store-btn" class="auth-back-store-btn ml-1"><i class="fas fa-arrow-left text-[11px]"></i> Back to Store</button>
-                    </div>
-                    <button type="button" class="auth-topbar-cta" onclick="document.getElementById('demo-login-btn')?.click();">
-                        <span>Browse Demo Store</span>
-                        <i class="fas fa-arrow-right text-[11px]"></i>
+        <section id="auth-section" class="hidden">
+            <div class="cl-auth-page" id="auth-stage">
+                <header class="cl-auth-top">
+                    <button type="button" id="auth-brand-home" class="cl-auth-brand" onclick="document.getElementById('auth-back-store-btn')?.click();">
+                        <span class="hud-dot" aria-hidden="true"></span>
+                        <span>E-CART</span>
                     </button>
-                </div>
+                    <button type="button" id="auth-back-store-btn" class="cl-auth-back">
+                        <i class="fas fa-arrow-left text-[11px]"></i> Back to store
+                    </button>
+                </header>
 
-                <div class="auth-bezel">
-                    <div class="auth-core">
-                        <div class="text-center mb-5">
-                            <div class="auth-core-emblem" aria-hidden="true">
-                                <i class="fas fa-bag-shopping"></i>
+                <div class="cl-auth-center">
+                    <div class="cl-auth-card">
+                        <div class="cl-auth-head">
+                            <h1 id="auth-title">Sign in</h1>
+                            <p id="auth-subtitle-mini">Access your bag, wishlist, and orders.</p>
+                        </div>
+
+                        <div class="cl-auth-tabs" role="tablist" aria-label="Account mode">
+                            <button type="button" class="auth-tab-btn cl-tab is-active" data-auth-tab="login">Sign In</button>
+                            <button type="button" class="auth-tab-btn cl-tab" data-auth-tab="register">Register</button>
+                            <button type="button" class="auth-tab-btn cl-tab" data-auth-tab="forgot">Reset</button>
+                        </div>
+
+                        <form id="login-form" class="cl-form">
+                            <div class="cl-field">
+                                <label for="login-username">Username</label>
+                                <input type="text" id="login-username" placeholder="AlexRivera" autocomplete="username" required>
                             </div>
-                            <h1 id="auth-title" class="auth-core-title">Welcome back.</h1>
-                            <p id="auth-subtitle-mini" class="text-[13px] text-[#5c7065] mt-1">Sign in to access your bag, wishlist &amp; orders.</p>
-                        </div>
-
-                        <div class="auth-seg-tabs" role="tablist" aria-label="Account mode">
-                            <span class="auth-seg-thumb" id="auth-seg-thumb" aria-hidden="true"></span>
-                            <button type="button" class="auth-tab-btn is-active" data-auth-tab="login">Sign In</button>
-                            <button type="button" class="auth-tab-btn" data-auth-tab="register">Register</button>
-                            <button type="button" class="auth-tab-btn" data-auth-tab="forgot">Reset</button>
-                        </div>
-
-                        <form id="login-form" class="space-y-3.5">
-                            <div>
-                                <label for="login-username" class="ec-label">Username</label>
-                                <div class="ec-input-wrap">
-                                    <i class="fas fa-user ec-input-icon"></i>
-                                    <input type="text" id="login-username" placeholder="e.g. AlexRivera" autocomplete="username" required>
+                            <div class="cl-field">
+                                <label for="login-password">Password</label>
+                                <div class="cl-pw-wrap">
+                                    <input type="password" id="login-password" placeholder="Enter password" autocomplete="current-password" required>
+                                    <button type="button" class="ec-eye-btn cl-eye" data-target="login-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button>
                                 </div>
                             </div>
-                            <div>
-                                <label for="login-password" class="ec-label">Password</label>
-                                <div class="ec-input-wrap">
-                                    <i class="fas fa-lock ec-input-icon"></i>
-                                    <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required>
-                                    <button type="button" class="ec-eye-btn" data-target="login-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button>
+                            <button type="submit" class="cl-submit">
+                                <span id="login-button-text">Sign in</span>
+                                <div id="login-spinner" class="spinner hidden"></div>
+                            </button>
+                            <p id="login-status" class="cl-status"></p>
+                        </form>
+
+                        <form id="register-form" class="cl-form hidden">
+                            <div class="cl-field">
+                                <label for="register-username">Username</label>
+                                <input type="text" id="register-username" placeholder="Choose a username" autocomplete="username" required>
+                            </div>
+                            <div class="cl-field">
+                                <label for="register-email">Email</label>
+                                <input type="email" id="register-email" placeholder="you@example.com" autocomplete="email" required>
+                            </div>
+                            <div class="cl-field">
+                                <label for="register-password">Password</label>
+                                <div class="cl-pw-wrap">
+                                    <input type="password" id="register-password" placeholder="Min. 6 characters" autocomplete="new-password" required>
+                                    <button type="button" class="ec-eye-btn cl-eye" data-target="register-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button>
+                                </div>
+                                <div class="cl-pw-meter"><div id="pw-strength-fill" class="cl-pw-fill"></div></div>
+                                <p id="pw-strength-label" class="cl-pw-hint"></p>
+                            </div>
+                            <div class="cl-field">
+                                <label for="register-confirm-password">Confirm password</label>
+                                <div class="cl-pw-wrap">
+                                    <input type="password" id="register-confirm-password" placeholder="Confirm password" autocomplete="new-password" required>
+                                    <button type="button" class="ec-eye-btn cl-eye" data-target="register-confirm-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button>
                                 </div>
                             </div>
-                            <button type="submit" class="auth-submit-btn mt-1"><span id="login-button-text">Sign In</span><span class="btn-arrow"><i class="fas fa-arrow-right text-[11px]"></i></span><div id="login-spinner" class="spinner hidden"></div></button>
-                            <p id="login-status" class="text-center text-sm font-medium"></p>
+                            <button type="submit" class="cl-submit">
+                                <span id="register-button-text">Create account</span>
+                                <div id="register-spinner" class="spinner hidden"></div>
+                            </button>
+                            <p id="register-status" class="cl-status"></p>
                         </form>
 
-                        <form id="register-form" class="space-y-3 hidden">
-                            <div><label for="register-username" class="ec-label">Username</label><div class="ec-input-wrap"><i class="fas fa-user-plus ec-input-icon"></i><input type="text" id="register-username" placeholder="Choose a username" autocomplete="username" required></div></div>
-                            <div><label for="register-email" class="ec-label">Email</label><div class="ec-input-wrap"><i class="fas fa-envelope ec-input-icon"></i><input type="email" id="register-email" placeholder="you@example.com" autocomplete="email" required></div></div>
-                            <div><label for="register-password" class="ec-label">Password</label><div class="ec-input-wrap"><i class="fas fa-lock ec-input-icon"></i><input type="password" id="register-password" placeholder="Create a strong password" autocomplete="new-password" required><button type="button" class="ec-eye-btn" data-target="register-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div><div class="pw-strength-track"><div id="pw-strength-fill" class="pw-strength-fill"></div></div><p id="pw-strength-label" class="text-[11px] mt-1 font-medium text-[#5c7065]"></p></div>
-                            <div><label for="register-confirm-password" class="ec-label">Confirm Password</label><div class="ec-input-wrap"><i class="fas fa-shield-halved ec-input-icon"></i><input type="password" id="register-confirm-password" placeholder="Confirm password" autocomplete="new-password" required><button type="button" class="ec-eye-btn" data-target="register-confirm-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div></div>
-                            <button type="submit" class="auth-submit-btn"><span id="register-button-text">Create Account</span><span class="btn-arrow"><i class="fas fa-arrow-right text-[11px]"></i></span><div id="register-spinner" class="spinner hidden"></div></button>
-                            <p id="register-status" class="text-center text-sm font-medium"></p>
+                        <form id="forgot-password-form" class="cl-form hidden">
+                            <div class="cl-field">
+                                <label for="forgot-email">Registered email</label>
+                                <input type="email" id="forgot-email" placeholder="you@example.com" autocomplete="email" required>
+                            </div>
+                            <button type="submit" class="cl-submit">
+                                <span id="forgot-button-text">Send reset link</span>
+                                <div id="forgot-spinner" class="spinner hidden"></div>
+                            </button>
+                            <p id="forgot-status" class="cl-status"></p>
                         </form>
 
-                        <form id="forgot-password-form" class="space-y-3.5 hidden">
-                            <div><label for="forgot-email" class="ec-label">Registered Email</label><div class="ec-input-wrap"><i class="fas fa-paper-plane ec-input-icon"></i><input type="email" id="forgot-email" placeholder="you@example.com" autocomplete="email" required></div></div>
-                            <button type="submit" class="auth-submit-btn"><span id="forgot-button-text">Send Reset Link</span><span class="btn-arrow"><i class="fas fa-arrow-right text-[11px]"></i></span><div id="forgot-spinner" class="spinner hidden"></div></button>
-                            <p id="forgot-status" class="text-center text-sm font-medium"></p>
-                        </form>
+                        <div class="cl-or"><span>or</span></div>
+                        <button type="button" id="demo-login-btn" class="cl-demo-btn">
+                            <i class="fas fa-bolt text-xs text-[#38bdf8]"></i>
+                            <span>Continue with demo account</span>
+                        </button>
 
-                        <div class="auth-divider"><span>OR</span></div>
-                        <button type="button" id="demo-login-btn" class="auth-demo-pill"><i class="fas fa-bolt text-xs"></i><span>Continue as Demo (AlexRivera)</span></button>
-
-                        <div class="auth-trust-inline">
-                            <span><i class="fas fa-truck-fast"></i> Free Delivery</span>
-                            <span><i class="fas fa-rotate-left"></i> 30-Day Returns</span>
-                            <span><i class="fas fa-headset"></i> 24/7 Help</span>
+                        <div class="hidden">
+                            <button type="button" id="toggle-register">Register</button>
+                            <button type="button" id="toggle-forgot-password">Forgot</button>
+                            <button type="button" id="back-to-login">Back</button>
                         </div>
-                        <div class="hidden"><button type="button" id="toggle-register">Register</button><button type="button" id="toggle-forgot-password">Forgot</button><button type="button" id="back-to-login">Back</button></div>
                     </div>
                 </div>
 
-                <p class="auth-bottom-meta">&copy; 2026 E-Cart &bull; Instant local session &bull; Use code <strong>SAVE20</strong> inside checkout</p>
+                <footer class="cl-auth-foot">&copy; 2027 E-Cart &middot; Local salted SHA-256 session</footer>
             </div>
         </section>
         <section id="hero-section" class="c-hero">
@@ -339,28 +342,8 @@
                 <div class="flex items-center gap-2.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-[#2563eb] text-white text-[11px] font-bold tracking-wider uppercase">Limited Offer</span><span class="text-sm text-slate-800 font-medium">Get <strong>20% OFF</strong> sitewide with code <strong>SAVE20</strong></span></div>
                 <div class="flex items-center gap-2"><span id="deal-countdown" class="deal-clock" aria-label="Offer countdown">02:42:18</span><button type="button" data-copy-code="SAVE20" class="ec-btn-accent !py-1.5 !px-3.5 !text-xs"><i class="fas fa-copy"></i> Copy</button></div>
             </div>
-            <div id="spotlight-grid" class="spotlight-grid"></div>
-            <div class="mb-4"><span class="text-xs font-bold uppercase tracking-wider text-[#38bdf8]">Browse</span><h2 class="ec-section-title text-2xl sm:text-3xl">Shop by Category</h2></div>
-            <div class="ec3d-cat-grid">
-                <a href="#" class="category-link ec-cat-card" data-category="clothes">
-                    <div class="ec3d-cat-info"><span class="cat-icon"><i class="fas fa-shirt"></i></span><span class="cat-tag">Apparel &bull; 17 Pieces</span><h3>Clothes</h3><span class="cat-link-hint">Explore collection &rarr;</span></div>
-                    <div class="ec3d-cat-visual"><img src="Designer Kurta.jpg" loading="lazy" alt="Clothes"></div>
-                </a>
-                <a href="#" class="category-link ec-cat-card" data-category="shoes">
-                    <div class="ec3d-cat-info"><span class="cat-icon"><i class="fas fa-shoe-prints"></i></span><span class="cat-tag">Footwear &bull; 15 Pairs</span><h3>Shoes</h3><span class="cat-link-hint">Explore &rarr;</span></div>
-                    <div class="ec3d-cat-visual"><img src="bal .jpg" loading="lazy" alt="Shoes"></div>
-                </a>
-                <a href="#" class="category-link ec-cat-card" data-category="accessories">
-                    <div class="ec3d-cat-info"><span class="cat-icon"><i class="fas fa-gem"></i></span><span class="cat-tag">Essentials &bull; 18 Items</span><h3>Accessories</h3><span class="cat-link-hint">Explore &rarr;</span></div>
-                    <div class="ec3d-cat-visual"><img src="clutch .jpg" loading="lazy" alt="Accessories"></div>
-                </a>
-                <a href="#" class="category-link ec-cat-card" data-category="electronics">
-                    <div class="ec3d-cat-info"><span class="cat-icon"><i class="fas fa-laptop"></i></span><span class="cat-tag">Flagship Tech &bull; 18 Devices</span><h3>Electronics</h3><span class="cat-link-hint">Explore devices &rarr;</span></div>
-                    <div class="ec3d-cat-visual"><img src="nothing .jpg" loading="lazy" alt="Electronics"></div>
-                </a>
-            </div>
-        </section>
-        <section id="lookbook-runway" class="hidden">
+            </section>
+        <section id="lookbook-runway" class="hidden" data-ec-dup="1">
             <div class="runway-header">
                 <div><span class="runway-eyebrow">Curated Edit</span><h2 class="ec-section-title text-2xl sm:text-3xl">Trending Right Now</h2></div>
                 <div class="flex gap-2"><button type="button" class="runway-arrow-btn" data-dir="-1" aria-label="Scroll left"><i class="fas fa-arrow-left text-xs"></i></button><button type="button" class="runway-arrow-btn" data-dir="1" aria-label="Scroll right"><i class="fas fa-arrow-right text-xs"></i></button></div>
@@ -689,16 +672,16 @@
                 });
 
                 if (formToShow === 'login') {
-                    authTitle.textContent = 'Welcome back.';
+                    authTitle.textContent = 'Sign in';
                     loginForm.classList.remove('hidden');
                     toggleRegisterBtn.classList.remove('hidden');
                     toggleForgotPasswordBtn.classList.remove('hidden');
                 } else if (formToShow === 'register') {
-                    authTitle.textContent = 'Create account.';
+                    authTitle.textContent = 'Create account';
                     registerForm.classList.remove('hidden');
                     backToLoginBtn.classList.remove('hidden');
                 } else if (formToShow === 'forgot') {
-                    authTitle.textContent = 'Reset password.';
+                    authTitle.textContent = 'Reset password';
                     forgotPasswordForm.classList.remove('hidden');
                     backToLoginBtn.classList.remove('hidden');
                 }

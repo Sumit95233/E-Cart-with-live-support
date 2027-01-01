@@ -819,3 +819,128 @@ html body, body:not(.is-auth-mode), body.is-auth-mode {
 #product-detail-modal label,
 #product-detail-modal .text-slate-700,
 #product-detail-modal .text-slate-600 { color: #cbd5e1 !important; }
+
+
+/* =====================================================================
+   STITCH v50 — DEAD-CLEAN ZERO-DRAMA AUTH + DECLUTTERED STOREFRONT
+   ===================================================================== */
+.cl-auth-page {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1.5rem 1.25rem;
+  background: radial-gradient(640px circle at 50% 0%, rgba(59, 130, 246, 0.14), transparent 62%), #05070b;
+  position: relative;
+  z-index: 3;
+}
+.cl-auth-top {
+  max-width: 1320px; width: 100%; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cl-auth-brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  background: none; border: 0; color: #f8fafc; cursor: pointer;
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em;
+}
+.cl-auth-back {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.46rem 0.9rem; border-radius: 999px;
+  background: transparent; border: 1px solid #222c3c; color: #cbd5e1;
+  font-family: var(--font-body); font-size: 0.82rem; font-weight: 500; cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+.cl-auth-back:hover { border-color: #38bdf8; color: #fff; background: rgba(13, 18, 27, 0.8); }
+
+.cl-auth-center {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 2rem 0;
+}
+.cl-auth-card {
+  width: 100%; max-width: 400px; opacity: 1 !important; transform: none !important;
+  background: #0d121b; border: 1px solid #222c3c; border-radius: 20px;
+  padding: 2rem 1.85rem 1.75rem;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+}
+.cl-auth-head { margin-bottom: 1.35rem; }
+.cl-auth-head h1 {
+  margin: 0; font-family: var(--font-display); font-size: 1.75rem;
+  font-weight: 700; letter-spacing: -0.02em; color: #f8fafc; line-height: 1.15;
+}
+.cl-auth-head p {
+  margin: 0.35rem 0 0; font-size: 0.88rem; color: #94a3b8; line-height: 1.45;
+}
+.cl-auth-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  padding: 4px; border-radius: 10px; background: #05070b; border: 1px solid #1e293b;
+  margin-bottom: 1.35rem;
+}
+.cl-tab {
+  height: 34px; border: 0; border-radius: 7px; background: transparent;
+  color: #94a3b8; font-family: var(--font-body); font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: background 150ms ease, color 150ms ease;
+}
+.cl-tab:hover { color: #f8fafc; }
+.cl-tab.is-active { background: #1e293b; color: #f8fafc; }
+
+.cl-form { display: flex; flex-direction: column; gap: 0.95rem; }
+.cl-field { display: flex; flex-direction: column; gap: 0.38rem; }
+.cl-field label { font-size: 0.8rem; font-weight: 500; color: #cbd5e1; }
+.cl-field input {
+  width: 100%; height: 42px; padding: 0 0.85rem; border-radius: 10px;
+  background: #05070b; border: 1px solid #293548; color: #f8fafc;
+  font-family: var(--font-body); font-size: 0.9rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.cl-field input::placeholder { color: #475569; }
+.cl-field input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22); }
+.cl-pw-wrap { position: relative; display: flex; align-items: center; }
+.cl-pw-wrap input { padding-right: 2.5rem; }
+.cl-eye {
+  position: absolute; right: 0.65rem; background: none; border: 0;
+  color: #64748b; padding: 0.3rem; cursor: pointer; font-size: 0.85rem;
+}
+.cl-eye:hover { color: #cbd5e1; }
+.cl-pw-meter { height: 3px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-top: 2px; }
+.cl-pw-fill { height: 100%; width: 0; transition: width 180ms ease; }
+.cl-pw-hint { margin: 0; font-size: 0.72rem; color: #94a3b8; }
+
+.cl-submit {
+  width: 100%; height: 42px; margin-top: 0.2rem; border: 0; border-radius: 10px;
+  background: #3b82f6; color: #fff; font-family: var(--font-body);
+  font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  transition: background 150ms ease, transform 120ms ease;
+}
+.cl-submit:hover { background: #2563eb; }
+.cl-submit:active { transform: scale(0.99); }
+.cl-status { margin: 0; font-size: 0.82rem; font-weight: 500; text-align: center; min-height: 1.1rem; }
+
+.cl-or {
+  display: flex; align-items: center; gap: 0.75rem; margin: 1.1rem 0 0.85rem;
+  color: #64748b; font-size: 0.76rem;
+}
+.cl-or::before, .cl-or::after { content: ''; flex: 1; height: 1px; background: #1e293b; }
+
+.cl-demo-btn {
+  width: 100%; height: 40px; border-radius: 10px;
+  background: transparent; border: 1px solid #293548; color: #e2e8f0;
+  font-family: var(--font-body); font-size: 0.84rem; font-weight: 500;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  cursor: pointer; transition: border-color 150ms ease, background 150ms ease;
+}
+.cl-demo-btn:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.08); }
+
+.cl-auth-foot { text-align: center; font-size: 0.74rem; color: #64748b; }
+
+/* Hide duplicate lookbook carousel to keep flow clean & focused */
+#lookbook-runway[data-ec-dup="1"] { display: none !important; }
+
+/* Uniform Product Stage Alignment & Crisp Spacing */
+#categories-section { margin-bottom: 0 !important; padding-top: 0.5rem !important; }
+.product-card .product-stage { height: 196px !important; padding: 12px !important; }
+.product-card h3 { font-size: 0.96rem !important; line-height: 1.32 !important; min-height: 2.55em; display: flex; align-items: center; justify-content: center; }
+.product-card > p { font-size: 0.8rem !important; min-height: 2.8em; }
+.deal-ticker { margin-bottom: 0.5rem !important; }
+#ec3d-gallery-band .ec-toolbar { margin-top: 1.5rem !important; }

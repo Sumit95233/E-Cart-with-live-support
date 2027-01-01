@@ -63,9 +63,9 @@
     const title = document.getElementById('auth-title');
     const sub = document.getElementById('auth-subtitle-mini');
     const meta = {
-      login: ['Welcome back.', 'Sign in to view your bag, wishlist, and live order tracking.'],
-      register: ['Create account.', 'Join E-Cart for faster checkout and real-time order tracking.'],
-      forgot: ['Reset password.', 'Enter your registered email to receive a reset link.']
+      login: ['Sign in', 'Access your bag, wishlist, and orders.'],
+      register: ['Create account', 'Start shopping with instant checkout and tracking.'],
+      forgot: ['Reset password', 'Enter your email to receive a reset link.']
     };
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
