@@ -1053,3 +1053,11 @@ body.is-auth-mode #ec3d-lab-modal, body.is-auth-mode #ec-support-drawer { displa
 .tracking-step.completed > div:first-child { background: #102542 !important; border-color: #38bdf8 !important; color: #38bdf8 !important; box-shadow: 0 0 18px rgba(56, 189, 248, 0.35); }
 .timeline-track { z-index: 1 !important; }
 .product-stage { background: #e8edf4 !important; border: 1px solid rgba(148, 163, 184, 0.16) !important; }
+
+
+/* =====================================================================
+   STITCH v57 — GUARANTEE .hidden PRECEDENCE WITH LOCAL tailwind.min.css
+   ===================================================================== */
+.hidden:not(.sm\:inline):not(.sm\:flex):not(.sm\:block):not(.sm\:grid):not(.md\:inline):not(.md\:flex):not(.md\:block):not(.md\:grid):not(.lg\:flex):not(.lg\:block):not(.lg\:grid):not(#cart-dropdown) {
+  display: none !important;
+}
