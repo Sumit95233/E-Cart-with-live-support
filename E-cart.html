@@ -20,12 +20,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=40">
-    <link rel="stylesheet" href="store-3d.css?v=41">
+    <link rel="stylesheet" href="modern-store.css?v=42">
+    <link rel="preload" as="image" href="cobalt_phone_3d.jpg" fetchpriority="high">
+    <link rel="stylesheet" href="store-3d.css?v=43">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="modern-store.js?v=40" defer></script>
-    <script src="store-3d.js?v=40" defer></script>
-    <script src="live-support.js?v=40" defer></script>
+    <script src="modern-store.js?v=42" defer></script>
+    <script src="store-3d.js?v=42" defer></script>
+    <script src="live-support.js?v=42" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec3d-progress" aria-hidden="true"><div id="ec3d-progress-fill"></div></div>
@@ -335,7 +336,7 @@
                 <div class="ec-trust-bar-item"><i class="fas fa-headset"></i><div><strong>Live Support</strong><span>Instant order assistance</span></div></div>
             </div>
             <div class="deal-ticker">
-                <div class="flex items-center gap-2.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-[#b83d28] text-white text-[11px] font-bold tracking-wider uppercase">Limited Offer</span><span class="text-sm text-slate-800 font-medium">Get <strong>20% OFF</strong> sitewide with code <strong>SAVE20</strong></span></div>
+                <div class="flex items-center gap-2.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-[#2563eb] text-white text-[11px] font-bold tracking-wider uppercase">Limited Offer</span><span class="text-sm text-slate-800 font-medium">Get <strong>20% OFF</strong> sitewide with code <strong>SAVE20</strong></span></div>
                 <div class="flex items-center gap-2"><span id="deal-countdown" class="deal-clock" aria-label="Offer countdown">02:42:18</span><button type="button" data-copy-code="SAVE20" class="ec-btn-accent !py-1.5 !px-3.5 !text-xs"><i class="fas fa-copy"></i> Copy</button></div>
             </div>
             <div id="spotlight-grid" class="spotlight-grid"></div>
@@ -479,7 +480,7 @@
                         <h3 class="font-bold text-sm text-slate-900">Order Summary</h3>
                         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Deliver To</span><button type="button" id="checkout-manage-addr-btn" class="text-[11px] text-[#38bdf8] hover:underline font-semibold">Manage</button></div><select id="checkout-address-select" class="ec-input !text-xs !py-2"></select></div>
                         <div id="review-order-summary" class="max-h-36 overflow-y-auto pr-1 space-y-2 text-xs"></div>
-                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex gap-2"><input type="text" id="promo-code-input" class="ec-input !text-xs uppercase !py-2" placeholder="Promo code"><button type="button" id="apply-promo-btn" class="ec-btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap">Apply</button></div><div class="flex flex-wrap gap-1.5 mt-2"><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fceae5] border border-[#f2c1b4] text-[#b83d28]" data-code="SAVE20">SAVE20</button><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fceae5] border border-[#f2c1b4] text-[#b83d28]" data-code="WELCOME10">WELCOME10</button><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fceae5] border border-[#f2c1b4] text-[#b83d28]" data-code="FLAT500">FLAT500</button></div><p id="promo-status" class="text-xs mt-1.5 hidden"></p></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex gap-2"><input type="text" id="promo-code-input" class="ec-input !text-xs uppercase !py-2" placeholder="Promo code"><button type="button" id="apply-promo-btn" class="ec-btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap">Apply</button></div><div class="flex flex-wrap gap-1.5 mt-2"><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#131a26] border border-[#324056] text-[#7dd3fc]" data-code="SAVE20">SAVE20</button><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#131a26] border border-[#324056] text-[#7dd3fc]" data-code="WELCOME10">WELCOME10</button><button type="button" class="quick-promo-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#131a26] border border-[#324056] text-[#7dd3fc]" data-code="FLAT500">FLAT500</button></div><p id="promo-status" class="text-xs mt-1.5 hidden"></p></div>
                         <div class="border-t border-slate-200 pt-2.5 space-y-1 text-xs"><div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="checkout-subtotal">₹0</span></div><div class="flex justify-between text-emerald-700 font-semibold hidden" id="checkout-discount-row"><span>Promo Discount</span><span id="checkout-discount">-₹0</span></div><div class="flex justify-between text-slate-600"><span>Delivery</span><span class="text-emerald-700 font-semibold">FREE</span></div><div class="flex justify-between items-center pt-2 border-t border-slate-200"><span class="font-bold text-sm text-slate-900">Total</span><span id="final-total" class="font-extrabold text-lg text-slate-900">₹0</span></div></div>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
@@ -1965,7 +1966,7 @@
                 btn.addEventListener('click', () => { catalogFilter = btn.dataset.filter; syncCatalogChips(); applyCatalogView(); });
             });
             document.addEventListener('keydown', (e) => {
-                if (e.key === '/' && currentUser && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) && !productListingSection.classList.contains('hidden')) {
+                if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) && !productListingSection.classList.contains('hidden')) {
                     e.preventDefault(); catalogSearchInput?.focus();
                 }
             });
@@ -2573,15 +2574,7 @@
                 chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
             };
 
-            floatingChatButton.addEventListener('click', () => {
-                if (currentUser) {
-                    showCustomerSupportSection();
-                    document.getElementById('start-chat-btn').click(); // Automatically start chat
-                } else {
-                    showCustomMessage("Login Required", "Please login to start a chat session.");
-                    showAuthPage();
-                }
-            });
+            // Floating chat drawer handled cleanly by live-support.js for guests & members
 
             startChatBtn.addEventListener('click', async () => {
                 startChatBtn.disabled = true;

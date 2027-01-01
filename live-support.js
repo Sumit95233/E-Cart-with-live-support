@@ -85,21 +85,21 @@
           <button type="button" id="support-close-btn" class="w-8 h-8 rounded-full hover:bg-white/10 text-slate-200" aria-label="Close support"><i class="fas fa-xmark text-sm"></i></button>
         </div>
       </div>
-      <form id="support-ai-form" class="hidden px-3 py-2.5 bg-slate-100 border-b border-slate-200">
-        <label for="support-ai-key-input" class="block text-[11px] font-semibold text-slate-600 mb-1">Optional Gemini API key (stored locally)</label>
+      <form id="support-ai-form" class="hidden px-3 py-2.5 bg-[#131a26] border-b border-[#222c3c]">
+        <label for="support-ai-key-input" class="block text-[11px] font-semibold text-[#94a3b8] mb-1">Optional Gemini API key (stored locally)</label>
         <div class="flex gap-1.5">
           <input type="password" id="support-ai-key-input" class="ec-input !py-1.5 !text-xs flex-1" placeholder="AIza..." autocomplete="off">
           <button type="submit" class="ec-btn-primary !py-1.5 !px-3 !text-xs">Save</button>
         </div>
       </form>
       <div id="support-msgs" class="ec-support-msgs"></div>
-      <div class="flex flex-wrap gap-1.5 px-3 py-2 bg-white border-t border-slate-200">
+      <div class="flex flex-wrap gap-1.5 px-3 py-2 bg-[#0d121b] border-t border-[#222c3c]">
         <button type="button" class="support-chip" data-q="Track my order">Track order</button>
         <button type="button" class="support-chip" data-q="Active promo codes">Promo codes</button>
         <button type="button" class="support-chip" data-q="Return policy">Returns</button>
         <button type="button" class="support-chip" data-q="Delivery ETA">Delivery</button>
       </div>
-      <form id="support-input-form" class="flex gap-2 p-2.5 bg-white border-t border-slate-200">
+      <form id="support-input-form" class="flex gap-2 p-2.5 bg-[#0d121b] border-t border-[#222c3c]">
         <input id="support-input" type="text" class="ec-input !py-2 !text-xs flex-1" placeholder="Ask about orders, offers, returns..." autocomplete="off">
         <button type="submit" class="ec-btn-primary !py-2 !px-3.5 !text-xs"><i class="fas fa-paper-plane"></i></button>
       </form>`;

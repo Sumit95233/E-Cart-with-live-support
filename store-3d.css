@@ -634,3 +634,106 @@ html body, body:not(.is-auth-mode), body.is-auth-mode {
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 50%, rgba(0, 0, 0, 0.72) 68%, transparent 88%) !important;
   mask-image: radial-gradient(circle at 50% 50%, #000 50%, rgba(0, 0, 0, 0.72) 68%, transparent 88%) !important;
 }
+
+
+/* =====================================================================
+   STITCH v42 — BAG DRAWER, TOASTS, CHECKOUT, LIVE CHAT & INNER FLOWS
+   ===================================================================== */
+/* Stitch Slide-Over Bag Drawer */
+#cart-dropdown {
+  background: rgba(13, 18, 27, 0.96) !important;
+  backdrop-filter: blur(22px) !important; -webkit-backdrop-filter: blur(22px) !important;
+  border-left: 1px solid var(--line) !important;
+  box-shadow: -28px 0 64px rgba(0, 0, 0, 0.65) !important;
+}
+#cart-dropdown h3 {
+  font-family: var(--font-display) !important; text-transform: uppercase;
+  letter-spacing: 0.02em; color: var(--ink) !important; border-color: var(--line) !important;
+}
+#cart-dropdown h3 i { color: var(--cyan) !important; }
+.bag-close-btn {
+  background: var(--surface-alt) !important; color: var(--muted) !important;
+  border: 1px solid var(--line-strong) !important;
+}
+.bag-close-btn:hover { color: var(--cyan) !important; border-color: var(--cyan) !important; }
+.bag-count-chip {
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
+  padding: 0.14rem 0.5rem; border-radius: 999px;
+  background: var(--cobalt-soft); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--cyan);
+}
+.bag-unlock-meter {
+  background: var(--surface-alt) !important; border: 1px solid var(--line) !important;
+  border-radius: 12px !important; padding: 0.75rem 0.85rem !important; margin-bottom: 0.85rem !important;
+}
+#bag-unlock-label { color: var(--ink-2) !important; font-family: var(--font-mono) !important; font-size: 0.71rem !important; }
+#bag-unlock-label strong { color: var(--cyan) !important; }
+.bag-unlock-track { background: #1e293b !important; height: 5px !important; border-radius: 999px !important; }
+.bag-unlock-fill { background: linear-gradient(90deg, #2563eb, #38bdf8) !important; box-shadow: 0 0 12px rgba(56, 189, 248, 0.45); }
+
+#cart-items > div:not(p) {
+  background: var(--surface-alt) !important; border: 1px solid var(--line) !important;
+  border-radius: 14px !important; padding: 0.72rem !important;
+}
+#cart-items .cart-qty-btn {
+  background: var(--bg) !important; color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important; border-radius: 8px !important;
+  width: 26px !important; height: 26px !important;
+}
+#cart-items .cart-qty-btn:hover { border-color: var(--cyan) !important; color: var(--cyan) !important; }
+#cart-items .remove-from-cart-btn { background: rgba(248, 113, 113, 0.14) !important; color: #f87171 !important; border-radius: 999px !important; }
+#cart-dropdown .border-t { border-color: var(--line) !important; }
+#cart-dropdown p.text-emerald-700 { color: #4ade80 !important; font-family: var(--font-mono) !important; }
+.bag-promo-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.65rem 0 0.25rem; }
+.bag-promo-pill {
+  padding: 0.26rem 0.62rem; border-radius: 999px;
+  background: var(--surface-alt); border: 1px solid var(--line-strong);
+  color: var(--cyan); font-family: var(--font-mono); font-size: 0.68rem; cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.bag-promo-pill:hover { border-color: var(--cyan); background: var(--cobalt-soft); }
+.cross-sell-box { border-top: 1px solid var(--line) !important; padding-top: 0.85rem !important; }
+.cross-sell-row { background: var(--surface-alt) !important; border: 1px solid var(--line) !important; border-radius: 12px !important; }
+.cross-sell-row p.text-slate-900 { color: var(--ink) !important; }
+.cross-sell-row p.text-slate-600 { color: var(--cyan) !important; font-family: var(--font-mono) !important; }
+
+/* Sleek OLED Toast Cards */
+.ec-toast {
+  background: rgba(13, 18, 27, 0.96) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55) !important;
+  border-radius: 14px !important;
+}
+.ec-toast.success i { color: #38bdf8 !important; }
+.ec-toast.error { border-color: rgba(248, 113, 113, 0.45) !important; }
+.ec-toast.error i { color: #f87171 !important; }
+.ec-toast p.text-slate-300 { color: var(--muted) !important; }
+
+/* Live Support Chat Bubbles */
+.chat-bubble.agent { background: var(--surface-alt) !important; border: 1px solid var(--line) !important; color: var(--ink-2) !important; }
+.chat-bubble.user { background: var(--primary) !important; color: #fff !important; }
+
+/* Checkout Stepper & Disabled Button Polish */
+#next-step-button:disabled { background: var(--surface-high) !important; color: #64748b !important; border: 1px solid var(--line) !important; cursor: not-allowed !important; }
+.checkout-step-dot.active { background: var(--primary) !important; color: #fff !important; border-color: var(--cyan) !important; }
+.checkout-step-indicator.active { background: linear-gradient(90deg, var(--primary), var(--cyan)) !important; }
+
+/* Orders & FAQ Dark Readability */
+#customer-support-section h4, #orders-section h3, #orders-section h4 { color: var(--ink) !important; }
+#customer-support-section .border-b { border-color: var(--line) !important; }
+.faq-item h4:hover { color: var(--cyan) !important; }
+#mobile-quick-bag { background: rgba(13, 18, 27, 0.96) !important; border: 1px solid var(--line-strong) !important; }
+#compare-dock { background: rgba(13, 18, 27, 0.96) !important; border: 1px solid var(--line-strong) !important; }
+.kbd-key { background: var(--surface-alt) !important; border-color: var(--line-strong) !important; color: var(--cyan) !important; }
+.cmdk-item:hover { background: var(--surface-alt) !important; color: var(--ink) !important; }
+.ec-modal-content h3, .ec-modal-content h2 { color: var(--ink) !important; }
+.ec-modal-content .border-b, .ec-modal-content .border-t { border-color: var(--line) !important; }
+
+#cart-backdrop { background: rgba(5, 7, 11, 0.72) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#cart-dropdown:not(.hidden) { transform: translateX(0) !important; visibility: visible !important; pointer-events: auto !important; }
+#cart-dropdown.hidden { transform: translateX(104%) !important; visibility: hidden !important; pointer-events: none !important; }
+#cart-dropdown .bag-count-chip { margin-left: 0.45rem; }
+#cart-dropdown .bag-close-btn { margin-left: auto; }
+
+#cart-items span { color: var(--ink) !important; }

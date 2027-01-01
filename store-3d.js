@@ -274,7 +274,11 @@
           <button type="button" class="add-to-cart-btn ec-btn-primary !py-1.5 !px-3.5 !text-xs" data-id="${esc(d.id)}" data-name="${esc(d.label)}" data-price="${d.price.toFixed(2)}" data-image="${esc(d.image)}">+ Add to Bag</button>
         </div>
       </article>`).join('');
-    grid.querySelectorAll('[data-clab]').forEach((b) => b.addEventListener('click', () => window.ECart3DLab?.open(Number(b.dataset.clab))));
+    grid.querySelectorAll('[data-clab]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); window.ECart3DLab?.open(Number(b.dataset.clab)); }));
+    grid.querySelectorAll('.c-drop-card').forEach((card, i) => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => { if (!e.target.closest('button')) window.ECart3DLab?.open(i); });
+    });
   }
 
   /* ---------- Interactive 3D Product Lab Modal ---------- */
@@ -360,7 +364,12 @@
     const close = () => { modal.classList.add('hidden'); document.body.classList.remove('no-scroll'); };
     modal.querySelector('#c-lab-close').addEventListener('click', close);
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') show(idx + 1);
+      else if (e.key === 'ArrowLeft') show(idx - 1);
+    });
     window.ECart3DLab = { open: (i = 0) => { show(i); modal.classList.remove('hidden'); document.body.classList.add('no-scroll'); modal.querySelector('#c-lab-close')?.focus(); }, close };
   }
 
@@ -412,7 +421,33 @@
     document.querySelectorAll('[data-world-cat]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); document.querySelector(`.ec-nav .category-link[data-category="${el.dataset.worldCat}"]`)?.click(); }));
   }
 
-  const boot = () => { initNav(); initWebGL(); initHero(); initCinema(); initDrops(); initLab(); initTiltAndSync(); };
+  function initBagEnhancements() {
+    const drawer = document.getElementById('cart-dropdown');
+    if (!drawer) return;
+    const h3 = drawer.querySelector('h3');
+    if (h3 && !drawer.querySelector('#bag-count-chip')) {
+      const chip = document.createElement('span');
+      chip.id = 'bag-count-chip'; chip.className = 'bag-count-chip'; chip.textContent = '00';
+      const closeBtn = h3.querySelector('#bag-close-btn');
+      if (closeBtn) h3.insertBefore(chip, closeBtn); else h3.appendChild(chip);
+    }
+    const checkoutBtn = document.getElementById('checkout-button');
+    if (checkoutBtn?.parentElement && !drawer.querySelector('.bag-promo-strip')) {
+      const strip = document.createElement('div');
+      strip.className = 'bag-promo-strip';
+      strip.innerHTML = '<button type="button" class="bag-promo-pill" data-copy-code="SAVE20">SAVE20 · 20%</button><button type="button" class="bag-promo-pill" data-copy-code="WELCOME10">WELCOME10 · 10%</button><button type="button" class="bag-promo-pill" data-copy-code="FLAT500">FLAT500 · ₹500</button>';
+      checkoutBtn.parentElement.insertAdjacentElement('beforebegin', strip);
+    }
+    const syncCount = () => {
+      const chip = document.getElementById('bag-count-chip');
+      const cnt = document.getElementById('cart-count')?.textContent || '0';
+      if (chip) chip.textContent = String(cnt).padStart(2, '0');
+    };
+    const cc = document.getElementById('cart-count');
+    if (cc) new MutationObserver(syncCount).observe(cc, { childList: true, characterData: true, subtree: true });
+    syncCount();
+  }
+  const boot = () => { initNav(); initWebGL(); initHero(); initCinema(); initDrops(); initLab(); initTiltAndSync(); setTimeout(initBagEnhancements, 120); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
