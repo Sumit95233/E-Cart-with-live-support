@@ -26,13 +26,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=52">
+    <link rel="stylesheet" href="modern-store.css?v=53">
     <link rel="preload" as="image" href="cobalt_phone_3d.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="store-3d.css?v=52">
+    <link rel="stylesheet" href="store-3d.css?v=53">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="modern-store.js?v=52" defer></script>
-    <script src="store-3d.js?v=52" defer></script>
-    <script src="live-support.js?v=52" defer></script>
+    <script src="modern-store.js?v=53" defer></script>
+    <script src="store-3d.js?v=53" defer></script>
+    <script src="live-support.js?v=53" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec3d-progress" aria-hidden="true"><div id="ec3d-progress-fill"></div></div>
@@ -60,7 +60,7 @@
                         <h3 class="text-base font-bold text-slate-900 pb-3 mb-3 border-b border-slate-200 flex items-center gap-2"><i class="fas fa-bag-shopping text-slate-700"></i> Your Bag</h3>
                         <div id="cart-items" class="space-y-3"><p class="text-slate-500 text-sm" id="empty-cart-message">Your bag is empty.</p></div>
                         <div class="border-t border-slate-200 pt-3 mt-4 flex justify-between items-center"><span class="font-semibold text-sm text-slate-600">Subtotal</span><span id="cart-total" class="font-bold text-lg text-slate-900">₹0.00</span></div>
-                        <p class="text-[11px] text-emerald-700 font-medium mt-1.5 flex items-center gap-1.5"><i class="fas fa-truck-fast"></i> Free shipping unlocked &bull; Try SAVE20</p>
+                        <p class="text-[11px] text-emerald-700 font-medium mt-1.5 flex items-center gap-1.5"><i class="fas fa-truck-fast"></i> Free express shipping on all orders &bull; Try SAVE20</p>
                         <div class="flex gap-2 mt-3"><button type="button" id="clear-cart-button" class="ec-btn-secondary !px-3 !py-2.5 text-slate-500" title="Clear bag"><i class="fas fa-trash-can text-xs"></i></button><button id="checkout-button" class="ec-btn-primary flex-1 !py-2.5">Checkout</button></div>
                     </div>
                 </div>
@@ -1300,7 +1300,8 @@
                 let total = 0;
 
                 if (cart.length === 0) {
-                    emptyCartMessage.classList.remove('hidden');
+                    cartItemsContainer.innerHTML = '<div class="empty-bag-card"><div class="empty-bag-icon"><i class="fas fa-bag-shopping"></i></div><p class="font-semibold text-[#f8fafc] text-sm">Your bag is empty</p><p class="text-xs text-[#94a3b8] leading-relaxed">Add flagship drops or catalog picks to unlock promo savings and express checkout.</p><button type="button" id="empty-bag-browse-btn" class="ec-btn-secondary !py-1.5 !px-4 !text-xs mt-1">Explore drops &rarr;</button></div>';
+                    document.getElementById('empty-bag-browse-btn')?.addEventListener('click', () => { cartDropdown.classList.add('hidden'); document.getElementById('nav-home-link')?.click(); });
                     checkoutButton.disabled = true; // Disable checkout if cart is empty
                     checkoutButton.classList.add('opacity-50', 'cursor-not-allowed');
                 } else {
@@ -2267,6 +2268,7 @@
 
             // Function to show the Orders section
             function showOrdersSection() {
+                window.scrollTo({ top: 0, behavior: 'instant' });
                 // Guest browsing enabled; Sign In stays available in navbar
                 header.classList.remove('hidden'); document.body.classList.remove('is-auth-mode');
                 authSection.classList.add('hidden'); // Hide auth section
@@ -2283,6 +2285,7 @@
 
             // Function to show the Customer Support section
             function showCustomerSupportSection() {
+                window.scrollTo({ top: 0, behavior: 'instant' });
                 // Guest browsing enabled; Sign In stays available in navbar
                 header.classList.remove('hidden'); document.body.classList.remove('is-auth-mode');
                 authSection.classList.add('hidden'); // Hide auth section
@@ -2424,10 +2427,11 @@
                 productModalPrice.textContent = formatINR(product.price);
 
                 if (product.originalPrice && product.originalPrice > product.price) {
+                    const pctTxt = (product.discountHtml || '').match(/(\d+%\s*OFF)/i)?.[1] || (product.discountHtml || '').match(/\((.*?)\)/)?.[1] || '';
                     productModalOriginalPrice.textContent = formatINR(product.originalPrice);
-                    productModalDiscount.textContent = product.discountHtml.match(/\((.*?)\)/)?.[1] || ''; // Extract percentage
                     productModalOriginalPrice.classList.remove('hidden');
-                    productModalDiscount.classList.remove('hidden');
+                    productModalDiscount.textContent = pctTxt;
+                    productModalDiscount.classList.toggle('hidden', !pctTxt);
                 } else {
                     productModalOriginalPrice.classList.add('hidden');
                     productModalDiscount.classList.add('hidden');

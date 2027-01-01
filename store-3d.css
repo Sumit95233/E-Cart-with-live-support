@@ -1031,3 +1031,25 @@ body.is-auth-mode #ec3d-lab-modal, body.is-auth-mode #ec-support-drawer { displa
 .c-cinema-grid > div:first-child, .c-cinema-grid > div:last-child, .c-cinema-hud, .c-cinema-timeline { position: relative; z-index: 4; }
 .c-cinema-obj { border-radius: 50% !important; overflow: hidden !important; background: transparent !important; mix-blend-mode: lighten !important; }
 .c-lab-model { border-radius: 50% !important; overflow: visible !important; }
+
+
+/* =====================================================================
+   STITCH v53 — EMPTY BAG STATE, TIMELINE LAYER & SOFTER PRODUCT STAGE
+   ===================================================================== */
+.empty-bag-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 0.45rem; padding: 2rem 1.25rem;
+  border-radius: 16px; background: #090d14; border: 1px dashed #293548; margin: 0.5rem 0;
+}
+.empty-bag-icon {
+  width: 44px; height: 44px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #38bdf8; font-size: 1rem; margin-bottom: 0.25rem;
+}
+.tracking-step { position: relative; z-index: 2; }
+.tracking-step > div:first-child { position: relative; z-index: 3; background: #131a26 !important; border: 2px solid #293548 !important; color: #94a3b8 !important; }
+.tracking-step.active > div:first-child,
+.tracking-step.completed > div:first-child { background: #102542 !important; border-color: #38bdf8 !important; color: #38bdf8 !important; box-shadow: 0 0 18px rgba(56, 189, 248, 0.35); }
+.timeline-track { z-index: 1 !important; }
+.product-stage { background: #e8edf4 !important; border: 1px solid rgba(148, 163, 184, 0.16) !important; }
