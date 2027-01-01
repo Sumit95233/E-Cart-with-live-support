@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { getSql, ensureSchema } from '../lib/db.js';
-import { getSessionUser, getOrCreateGuestKey, readBody, sendJson, cleanStr } from '../lib/auth.js';
+import { getSessionUser, getOrCreateGuestKey, readBody, sendJson, cleanStr, assertSameOrigin, checkRateLimit, getClientIp } from '../lib/auth.js';
 
 function mapTicket(r) {
   return {
@@ -28,6 +28,8 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'POST') {
+      if (!assertSameOrigin(req, res)) return;
+      if (!(await checkRateLimit(sql, res, `ticket:${getClientIp(req)}`, 5, 900))) return;
       const body = await readBody(req);
       const name = cleanStr(body.name, 80);
       const email = cleanStr(body.email, 120).toLowerCase();

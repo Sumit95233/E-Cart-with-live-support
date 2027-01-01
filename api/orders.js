@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { getSql, ensureSchema } from '../lib/db.js';
-import { getSessionUser, getOrCreateGuestKey, readBody, sendJson, cleanStr } from '../lib/auth.js';
+import { getSessionUser, getOrCreateGuestKey, readBody, sendJson, cleanStr, assertSameOrigin, checkRateLimit, getClientIp } from '../lib/auth.js';
 
 const COUPONS = {
   SAVE20: (sub) => Math.round(sub * 0.2),
@@ -43,6 +43,8 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'POST') {
+      if (!assertSameOrigin(req, res)) return;
+      if (!(await checkRateLimit(sql, res, `order:${getClientIp(req)}`, 15, 600))) return;
       const body = await readBody(req);
       const rawItems = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
       if (!rawItems.length) return sendJson(res, 400, { error: 'Cart is empty.' });
@@ -92,6 +94,7 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'PATCH') {
+      if (!assertSameOrigin(req, res)) return;
       const body = await readBody(req);
       const orderId = cleanStr(body.id, 40);
       if (!orderId) return sendJson(res, 400, { error: 'Order ID required.' });

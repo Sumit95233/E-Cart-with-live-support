@@ -1,8 +1,9 @@
 import { getSql, ensureSchema } from '../../lib/db.js';
-import { verifyPassword, createSession, readBody, sendJson, cleanStr } from '../../lib/auth.js';
+import { verifyPassword, createSession, readBody, sendJson, cleanStr, assertSameOrigin, checkRateLimit, getClientIp } from '../../lib/auth.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed' });
+  if (!assertSameOrigin(req, res)) return;
   try {
     const body = await readBody(req);
     const ident = cleanStr(body.username || body.email, 120).toLowerCase();
@@ -11,6 +12,7 @@ export default async function handler(req, res) {
 
     const sql = getSql();
     await ensureSchema(sql);
+    if (!(await checkRateLimit(sql, res, `login:${getClientIp(req)}:${ident}`, 10, 600))) return;
     const rows = await sql`
       SELECT id, username, email, password_hash, password_salt
       FROM users WHERE username_lower = ${ident} OR email = ${ident} LIMIT 1`;

@@ -1,9 +1,10 @@
 import crypto from 'node:crypto';
 import { getSql, ensureSchema } from '../../lib/db.js';
-import { hashPassword, createSession, readBody, sendJson, cleanStr } from '../../lib/auth.js';
+import { hashPassword, createSession, readBody, sendJson, cleanStr, assertSameOrigin, checkRateLimit, getClientIp } from '../../lib/auth.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed' });
+  if (!assertSameOrigin(req, res)) return;
   try {
     const body = await readBody(req);
     const username = cleanStr(body.username, 40);
@@ -22,6 +23,7 @@ export default async function handler(req, res) {
 
     const sql = getSql();
     await ensureSchema(sql);
+    if (!(await checkRateLimit(sql, res, `register:${getClientIp(req)}`, 5, 900))) return;
     const existing = await sql`
       SELECT id FROM users WHERE username_lower = ${username.toLowerCase()} OR email = ${email} LIMIT 1`;
     if (existing.length) {
