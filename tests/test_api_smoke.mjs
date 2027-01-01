@@ -34,7 +34,10 @@ async function run() {
   const m = await fetch(`${BASE}/api/auth/login`, { method: 'GET' });
   assert(m.status === 405, `GET /api/auth/login expected 405, got ${m.status}`);
 
-  console.log(`API SMOKE PASSED against ${BASE}: health=${h.latencyMs}ms, products=${products.length}, CSRF=403, fakeProd=400, method=405`);
+  const adm = await fetch(`${BASE}/api/admin/overview`);
+  assert(adm.status === 401, `unauth /api/admin/overview expected 401, got ${adm.status}`);
+
+  console.log(`API SMOKE PASSED against ${BASE}: health=${h.latencyMs}ms, products=${products.length}, CSRF=403, fakeProd=400, method=405, adminRBAC=401`);
 }
 
 run().catch((err) => { console.error(err.message); process.exit(1); });

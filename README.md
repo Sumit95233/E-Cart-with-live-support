@@ -31,6 +31,17 @@ A fast, OLED-obsidian, spatial 3D scrollable e-commerce storefront powered by **
 | `/api/tickets` | `GET`, `POST` | Support tickets persisted in Postgres |
 | `/api/reviews` | `GET`, `POST` | Shared multi-user product reviews |
 | `/api/addresses` | `GET`, `POST`, `PATCH`, `DELETE` | Synced address book (user or guest cookie) |
+| `/api/wishlist` | `GET`, `POST`, `DELETE` | Cloud-synced wishlist (user or guest cookie) |
+| `/api/admin/overview` | `GET` | Role-gated (`401`/`403`) KPIs, orders, tickets & catalog |
+| `/api/admin/orders` | `PATCH` | Admin order status updates |
+| `/api/admin/tickets` | `PATCH` | Admin ticket status updates |
+| `/api/admin/products` | `PATCH` | Admin price & visibility updates |
+
+### Admin Console
+Visit `/admin.html` (`noindex, nofollow`). Demo accounts stay strictly `customer` role. Promote your own registered user via:
+```bash
+node scripts/promote-admin.mjs your@email.com
+```
 
 ## Local Development & Verification
 

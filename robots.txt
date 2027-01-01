@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 Sitemap: https://e-cart-with-live-support.vercel.app/sitemap.xml

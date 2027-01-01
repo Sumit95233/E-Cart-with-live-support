@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#05070B">
+  <title>E-Cart Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05070b; --surface: #0d121b; --surface-alt: #131a26;
+      --line: #222c3c; --line-strong: #2d3a4f; --ink: #f8fafc; --muted: #94a3b8;
+      --primary: #3b82f6; --cyan: #38bdf8; --emerald: #4ade80; --amber: #fbbf24; --red: #f87171;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0; min-height: 100dvh; background: radial-gradient(700px circle at 50% 0%, rgba(59,130,246,.12), transparent 62%), var(--bg);
+      color: var(--ink); font-family: var(--font-body); line-height: 1.45;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    .hidden { display: none !important; }
+    .top {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(5,7,11,.82); border-bottom: 1px solid var(--line);
+    }
+    .top-in {
+      max-width: 1280px; margin: 0 auto; padding: .9rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    .tag { font-family: var(--font-mono); font-size: .68rem; color: var(--cyan); background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.32); padding: .16rem .5rem; border-radius: 999px; }
+    .actions { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+    .btn {
+      height: 36px; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--surface-alt); color: var(--ink); font-size: .82rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: .4rem;
+    }
+    .btn:hover { border-color: var(--cyan); color: #fff; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #2563eb; border-color: #2563eb; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
+    .gate-wrap { min-height: calc(100dvh - 68px); display: grid; place-items: center; padding: 1.5rem; }
+    .gate-card {
+      width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; padding: 2rem; box-shadow: 0 28px 64px rgba(0,0,0,.55);
+    }
+    .gate-card h1 { margin: 0; font-family: var(--font-display); font-size: 1.55rem; }
+    .gate-card p { margin: .45rem 0 1.25rem; color: var(--muted); font-size: .9rem; }
+    .field { display: flex; flex-direction: column; gap: .35rem; margin-bottom: .9rem; }
+    .field label { font-size: .78rem; color: #cbd5e1; font-weight: 500; }
+    .field input {
+      height: 40px; padding: 0 .8rem; border-radius: 10px; background: var(--bg);
+      border: 1px solid var(--line-strong); color: var(--ink); font-size: .9rem;
+    }
+    .field input:focus { outline: none; border-color: var(--primary); }
+    .code-box {
+      margin-top: 1rem; padding: .7rem .85rem; border-radius: 10px; background: var(--bg);
+      border: 1px solid var(--line); font-family: var(--font-mono); font-size: .72rem; color: var(--cyan); overflow-x: auto;
+    }
+    .msg { font-size: .82rem; margin: .6rem 0 0; min-height: 1.1rem; color: var(--red); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: .85rem; margin-bottom: 1.5rem; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.05rem 1.15rem;
+    }
+    .kpi span { display: block; font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .kpi strong { display: block; margin-top: .35rem; font-family: var(--font-mono); font-size: 1.45rem; font-weight: 600; color: var(--ink); }
+    .kpi.accent strong { color: var(--cyan); }
+    .kpi.ok strong { color: var(--emerald); }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+    .tab {
+      height: 32px; padding: 0 .9rem; border: 0; border-radius: 7px; background: transparent;
+      color: var(--muted); font-size: .82rem; font-weight: 600; cursor: pointer;
+    }
+    .tab.is-active { background: #1e293b; color: var(--ink); box-shadow: inset 0 0 0 1px #334155; }
+    .search {
+      height: 38px; min-width: 240px; padding: 0 .85rem; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-size: .85rem;
+    }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 680px; }
+    th {
+      text-align: left; padding: .8rem 1rem; font-family: var(--font-mono); font-size: .68rem;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+      background: var(--surface-alt); border-bottom: 1px solid var(--line);
+    }
+    td { padding: .8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; color: #e2e8f0; }
+    tr:last-child td { border-bottom: 0; }
+    .mono { font-family: var(--font-mono); font-size: .78rem; }
+    .sel, .price-in {
+      height: 32px; padding: 0 .55rem; border-radius: 8px; background: var(--bg);
+      border: 1px solid var(--line-strong); color: var(--ink); font-size: .78rem;
+    }
+    .price-in { width: 96px; font-family: var(--font-mono); }
+    .badge { display: inline-flex; padding: .16rem .5rem; border-radius: 999px; font-family: var(--font-mono); font-size: .68rem; font-weight: 600; }
+    .b-ok { color: var(--emerald); background: rgba(74,222,128,.12); border: 1px solid rgba(74,222,128,.3); }
+    .b-off { color: var(--red); background: rgba(248,113,113,.12); border: 1px solid rgba(248,113,113,.3); }
+    .empty { padding: 2.2rem 1rem; text-align: center; color: var(--muted); font-size: .9rem; }
+    #toast {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60;
+      padding: .7rem 1rem; border-radius: 12px; background: rgba(13,18,27,.96);
+      border: 1px solid rgba(56,189,248,.4); color: var(--ink); font-size: .84rem;
+      box-shadow: 0 20px 44px rgba(0,0,0,.55);
+    }
+    #toast.err { border-color: rgba(248,113,113,.5); color: #fecaca; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <div class="brand"><span class="dot"></span><span>E-CART</span><span class="tag">ADMIN</span></div>
+      <div class="actions">
+        <span id="admin-user-lbl" class="mono" style="color:var(--muted)"></span>
+        <button type="button" id="refresh-btn" class="btn hidden">Refresh</button>
+        <a href="E-cart.html" class="btn">&larr; Storefront</a>
+        <button type="button" id="logout-btn" class="btn hidden">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="gate" class="gate-wrap">
+    <div class="gate-card">
+      <h1>Admin Console</h1>
+      <p id="gate-sub">Sign in with an administrator account to manage orders, tickets, and catalog pricing.</p>
+      <form id="admin-login-form">
+        <div class="field"><label for="a-user">Username or email</label><input id="a-user" type="text" required autocomplete="username" placeholder="you@example.com"></div>
+        <div class="field"><label for="a-pass">Password</label><input id="a-pass" type="password" required autocomplete="current-password" placeholder="Enter password"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;height:40px;border-radius:10px;">Sign in</button>
+        <p id="gate-msg" class="msg"></p>
+      </form>
+      <div class="code-box">node scripts/promote-admin.mjs your@email.com</div>
+    </div>
+  </section>
+
+  <main id="dash" class="wrap hidden">
+    <div class="kpis" id="kpi-grid"></div>
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab is-active" data-tab="orders">Orders</button>
+        <button type="button" class="tab" data-tab="tickets">Tickets</button>
+        <button type="button" class="tab" data-tab="products">Catalog</button>
+      </div>
+      <input type="search" id="search-in" class="search" placeholder="Filter rows...">
+    </div>
+    <div class="panel">
+      <div class="table-wrap" id="tab-content"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="hidden" role="status"></div>
+  <script src="admin.js?v=65" defer></script>
+</body>
+</html>

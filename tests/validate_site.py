@@ -7,7 +7,7 @@ errors = []
 
 required = [
     "E-cart.html", "index.html", "tailwind.min.css", "modern-store.css", "modern-store.js",
-    "live-support.js", "store-3d.css", "store-3d.js", "sw.js", "package.json", "vercel.json",
+    "live-support.js", "store-3d.css", "store-3d.js", "sw.js", "admin.js", "package.json", "vercel.json",
     "manifest.webmanifest", "README.md", "404.html", "robots.txt", "sitemap.xml"
 ]
 for f in required:
