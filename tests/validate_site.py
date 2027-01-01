@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 errors = []
 
 required = [
-    "E-cart.html", "index.html", "modern-store.css", "modern-store.js",
+    "E-cart.html", "index.html", "tailwind.min.css", "modern-store.css", "modern-store.js",
     "live-support.js", "store-3d.css", "store-3d.js", "sw.js", "package.json", "vercel.json",
     "manifest.webmanifest", "README.md", "404.html", "robots.txt", "sitemap.xml"
 ]
@@ -84,6 +84,8 @@ _idx = (ROOT / "index.html").read_text(encoding="utf-8").lower()
 for _bad in ("#07140f", "#e8644c", "#b80f24"):
     if _bad in _idx:
         errors.append(f"Legacy color {_bad} found in index.html")
+if "cdn.tailwindcss.com" in html:
+    errors.append("Runtime Tailwind Play CDN should not be used in production!")
 if "#b80f24" in html.lower():
     errors.append("Legacy red placeholder found in E-cart.html")
 if "escapeHtml(item.name)" not in html or "escapeHtml(order.id)" not in html:
