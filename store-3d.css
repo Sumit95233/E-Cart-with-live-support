@@ -763,7 +763,9 @@ html body, body:not(.is-auth-mode), body.is-auth-mode {
 .c-drop-card { position: relative; overflow: hidden; }
 .c-drop-card > * { position: relative; z-index: 2; }
 .c-world-card > div, .c-world-card > .c-world-link { position: relative; z-index: 2; }
-#c-hero-vitrine > :not(.cobalt-bloom):not(.c-hero-ring) { position: relative; z-index: 3; }
+#c-hero-vitrine > .c-hero-model { position: relative; z-index: 3; }
+#c-hero-vitrine > .c-hero-switcher { position: absolute !important; top: 1rem !important; left: 1rem !important; z-index: 6 !important; }
+#c-hero-vitrine > .c-hero-chip { position: absolute !important; bottom: 1.15rem !important; right: 1.15rem !important; z-index: 6 !important; }
 
 
 /* =====================================================================
