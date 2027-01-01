@@ -809,3 +809,11 @@ html body, body:not(.is-auth-mode), body.is-auth-mode {
 #product-detail-modal .trust-item { color: var(--muted) !important; background: var(--surface-alt) !important; border-color: var(--line) !important; }
 #product-detail-modal .reviews-panel { border-color: var(--line) !important; }
 #product-detail-modal .bg-emerald-50 { background: rgba(34, 197, 94, 0.14) !important; border-color: rgba(34, 197, 94, 0.35) !important; color: #4ade80 !important; }
+
+
+/* v47: Final Cobalt cohesion — timeline-fill, product modal labels, favicon match */
+.timeline-fill { background: linear-gradient(90deg, #2563eb, #38bdf8) !important; }
+.timeline-track { background: #1e293b !important; }
+#product-detail-modal label,
+#product-detail-modal .text-slate-700,
+#product-detail-modal .text-slate-600 { color: #cbd5e1 !important; }
