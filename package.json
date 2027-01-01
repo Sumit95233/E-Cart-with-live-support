@@ -5,7 +5,8 @@
   "description": "Interactive 3D scrollable E-Cart storefront with persistent cart, promo codes, order tracking and live support chat.",
   "scripts": {
     "dev": "python -m http.server 5500 --bind 127.0.0.1",
-    "start": "npx --yes serve -l 5500 ."
+    "start": "npx --yes serve -l 5500 .",
+    "test:api": "node tests/test_api_smoke.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2"
