@@ -1,13 +1,13 @@
 // E-Cart — Offline-Ready Service Worker (network-first for code, cache-first for images)
-const CACHE = 'ecart-v45';
+const CACHE = 'ecart-v46';
 const SHELL = [
   './',
   './E-cart.html',
-  './modern-store.css?v=45',
-  './store-3d.css?v=45',
-  './modern-store.js?v=45',
-  './store-3d.js?v=45',
-  './live-support.js?v=45',
+  './modern-store.css?v=46',
+  './store-3d.css?v=46',
+  './modern-store.js?v=46',
+  './store-3d.js?v=46',
+  './live-support.js?v=46',
   './manifest.webmanifest'
 ];
 
