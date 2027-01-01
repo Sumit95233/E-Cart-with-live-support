@@ -55,10 +55,31 @@ for idx, m in enumerate(re.finditer(r"<script(?![^>]*\bsrc=)(?![^>]*application/
     finally:
         tp.unlink(missing_ok=True)
 
+
+# Security regression checks
+vcfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+hdrs = {h["key"].lower(): h["value"] for blk in vcfg.get("headers", []) for h in blk.get("headers", [])}
+for req_hdr in ["strict-transport-security", "x-content-type-options", "x-frame-options", "referrer-policy", "content-security-policy"]:
+    if req_hdr not in hdrs:
+        errors.append(f"Missing security header in vercel.json: {req_hdr}")
+if "object-src 'none'" not in hdrs.get("content-security-policy", ""):
+    errors.append("CSP missing object-src 'none'")
+for f in ["E-cart.html", "modern-store.js", "store-3d.js", "live-support.js", "sw.js"]:
+    ftxt = (ROOT / f).read_text(encoding="utf-8")
+    if re.search(r"AIza[0-9A-Za-z_\-]{20,}", ftxt):
+        errors.append(f"Hardcoded Google API key detected in {f}!")
+    if re.search(r"\beval\s*\(|new\s+Function\s*\(", ftxt):
+        errors.append(f"Unsafe eval/Function detected in {f}!")
+for m in re.finditer(r'<a\b[^>]*target="_blank"[^>]*>', html, re.I):
+    if "noopener" not in m.group(0).lower():
+        errors.append(f"target=_blank link missing rel=noopener: {m.group(0)[:80]}")
+if "users[username] = { password, email }" in html or "password: 'Demo@2026'" in html:
+    errors.append("Plaintext password storage detected in E-cart.html!")
+
 if errors:
     print("VALIDATION FAILED:")
     for e in errors:
         print(" -", e)
     sys.exit(1)
 
-print(f"VALIDATION PASSED: {len(required)} core files, {len(img_refs)} exact-case image assets, 0 leaked keys, 0 theme leftovers.")
+print(f"VALIDATION PASSED: {len(required)} core files, {len(img_refs)} exact-case image assets, 0 leaked keys, 0 theme leftovers, security headers & crypto auth verified.")

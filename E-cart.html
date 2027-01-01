@@ -20,13 +20,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="modern-store.css?v=44">
+    <link rel="stylesheet" href="modern-store.css?v=45">
     <link rel="preload" as="image" href="cobalt_phone_3d.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="store-3d.css?v=44">
+    <link rel="stylesheet" href="store-3d.css?v=45">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="modern-store.js?v=44" defer></script>
-    <script src="store-3d.js?v=44" defer></script>
-    <script src="live-support.js?v=44" defer></script>
+    <script src="modern-store.js?v=45" defer></script>
+    <script src="store-3d.js?v=45" defer></script>
+    <script src="live-support.js?v=45" defer></script>
 </head>
 <body class="flex flex-col min-h-screen">
     <div id="ec3d-progress" aria-hidden="true"><div id="ec3d-progress-fill"></div></div>
@@ -488,7 +488,7 @@
                         <div id="payment-forms-container" class="space-y-2">
                             <div id="cod-form" class="payment-form hidden"><p class="text-slate-600 text-sm mb-4 text-center">Pay <span class="font-bold text-slate-900" id="cod-total-display">₹0.00</span> upon delivery.</p><button class="confirm-payment-btn ec-btn-primary w-full !py-2.5" data-method="cod"><span id="cod-button-text">Confirm COD Order</span><div id="cod-spinner" class="spinner hidden"></div></button></div>
                             <div id="upi-form" class="payment-form hidden"><div class="mb-3"><label for="upi-id" class="ec-label">UPI ID</label><input type="text" id="upi-id" class="ec-input !text-sm" placeholder="name@bank" required></div><div class="mb-3 text-center"><p class="text-slate-600 text-xs mb-2">Or scan QR code:</p><img src="qrcode.jpeg" alt="UPI QR Code" class="mx-auto rounded-lg bg-white border border-slate-200 p-1.5 w-32 h-32"></div><button class="confirm-payment-btn ec-btn-primary w-full !py-2.5" data-method="upi"><span id="upi-button-text">Pay <span id="upi-total-display">₹0.00</span></span><div id="upi-spinner" class="spinner hidden"></div></button></div>
-                            <div id="card-form" class="payment-form hidden"><div class="mb-2.5"><label for="card-number" class="ec-label">Card Number</label><input type="text" id="card-number" class="ec-input !text-sm" placeholder="XXXX XXXX XXXX XXXX" inputmode="numeric" maxlength="19" required></div><div class="mb-2.5"><label for="card-holder-name" class="ec-label">Card Holder</label><input type="text" id="card-holder-name" class="ec-input !text-sm" placeholder="FULL NAME" required></div><div class="grid grid-cols-2 gap-2 mb-2.5"><div><label for="expiry-month" class="ec-label">Month</label><select id="expiry-month" class="ec-input !text-sm" required><option value="">MM</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div><div><label for="expiry-year" class="ec-label">Year</label><select id="expiry-year" class="ec-input !text-sm" required><option value="">YYYY</option></select></div></div><div class="mb-3"><label for="cvv" class="ec-label">CVV</label><input type="text" id="cvv" class="ec-input !text-sm" placeholder="XXX" inputmode="numeric" maxlength="4" required></div><button class="confirm-payment-btn ec-btn-primary w-full !py-2.5" data-method="card"><span id="card-button-text">Pay <span id="card-total-display">₹0.00</span></span><div id="card-spinner" class="spinner hidden"></div></button></div>
+                            <div id="card-form" class="payment-form hidden"><div class="mb-2.5"><label for="card-number" class="ec-label">Card Number</label><input type="text" id="card-number" class="ec-input !text-sm" placeholder="XXXX XXXX XXXX XXXX" inputmode="numeric" maxlength="19" autocomplete="cc-number" required></div><div class="mb-2.5"><label for="card-holder-name" class="ec-label">Card Holder</label><input type="text" id="card-holder-name" class="ec-input !text-sm" placeholder="FULL NAME" autocomplete="cc-name" required></div><div class="grid grid-cols-2 gap-2 mb-2.5"><div><label for="expiry-month" class="ec-label">Month</label><select id="expiry-month" class="ec-input !text-sm" required><option value="">MM</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div><div><label for="expiry-year" class="ec-label">Year</label><select id="expiry-year" class="ec-input !text-sm" required><option value="">YYYY</option></select></div></div><div class="mb-3"><label for="cvv" class="ec-label">CVV</label><input type="text" id="cvv" class="ec-input !text-sm" placeholder="XXX" inputmode="numeric" maxlength="4" autocomplete="off" required></div><button class="confirm-payment-btn ec-btn-primary w-full !py-2.5" data-method="card"><span id="card-button-text">Pay <span id="card-total-display">₹0.00</span></span><div id="card-spinner" class="spinner hidden"></div></button></div>
                         </div>
                     </div>
                 </div>
@@ -529,9 +529,56 @@
         // Ensure all DOM-related operations run after the document is fully loaded
         document.addEventListener('DOMContentLoaded', () => {
 
-            // --- User Authentication (Simulated) ---
-            let currentUser = JSON.parse(localStorage.getItem('ecartCurrentUser')); // Load logged-in user
-            const users = JSON.parse(localStorage.getItem('ecartUsers')) || {}; // Store registered users
+            // --- Safe Storage & Salted SHA-256 Auth Helpers ---
+            function safeReadJSON(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch { return fallback; }
+            }
+            function makeSaltHex() {
+                const bytes = new Uint8Array(16);
+                if (window.crypto?.getRandomValues) window.crypto.getRandomValues(bytes);
+                else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+                return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+            }
+            async function hashPassword(password, salt) {
+                if (window.crypto?.subtle) {
+                    const enc = new TextEncoder().encode(`${salt}:${password}`);
+                    const buf = await crypto.subtle.digest('SHA-256', enc);
+                    return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+                }
+                // Deterministic fallback only if Web Crypto unavailable (e.g. insecure origin)
+                let h = 2166136261;
+                const s = `${salt}:${password}`;
+                for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+                return 'fb_' + (h >>> 0).toString(16);
+            }
+            function safeEq(a, b) {
+                if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+                let diff = 0;
+                for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+                return diff === 0;
+            }
+            async function verifyUserPassword(record, plain) {
+                if (!record) return false;
+                if (record.passwordHash && record.salt) {
+                    const calc = await hashPassword(plain, record.salt);
+                    return safeEq(calc, record.passwordHash);
+                }
+                if (record.password && safeEq(String(record.password), String(plain))) {
+                    // Auto-migrate legacy plaintext record to salted SHA-256
+                    record.salt = makeSaltHex();
+                    record.passwordHash = await hashPassword(plain, record.salt);
+                    delete record.password;
+                    return true;
+                }
+                return false;
+            }
+
+            // --- User Authentication (Client-side with salted SHA-256 hashes) ---
+            let currentUser = safeReadJSON('ecartCurrentUser', null);
+            const users = safeReadJSON('ecartUsers', {});
 
             // Auth Page Elements
             const authSection = document.getElementById('auth-section');
@@ -665,8 +712,16 @@
             if (demoLoginBtn) {
                 demoLoginBtn.addEventListener('click', () => {
                     if (!users['AlexRivera']) {
-                        users['AlexRivera'] = { password: 'Demo@2026', email: 'alex@ecart.store' };
-                        localStorage.setItem('ecartUsers', JSON.stringify(users));
+                        const salt = makeSaltHex();
+                        hashPassword('Demo@2026', salt).then((passwordHash) => {
+                            users['AlexRivera'] = { salt, passwordHash, email: 'alex@ecart.store' };
+                            localStorage.setItem('ecartUsers', JSON.stringify(users));
+                            showAuthForm('login');
+                            loginUsernameInput.value = 'AlexRivera';
+                            loginPasswordInput.value = 'Demo@2026';
+                            loginForm.requestSubmit();
+                        });
+                        return;
                     }
                     showAuthForm('login');
                     loginUsernameInput.value = 'AlexRivera';
@@ -765,8 +820,10 @@
                 loginPasswordInput.classList.remove('border-red-500', 'focus:border-red-500');
 
 
-                setTimeout(() => {
-                    if (users[username] && users[username].password === password) {
+                setTimeout(async () => {
+                    const ok = await verifyUserPassword(users[username], password);
+                    if (ok) {
+                        localStorage.setItem('ecartUsers', JSON.stringify(users));
                         currentUser = { username: username, email: users[username].email };
                         localStorage.setItem('ecartCurrentUser', JSON.stringify(currentUser));
                         loginStatus.textContent = 'Login successful!';
@@ -805,7 +862,15 @@
                     input.classList.remove('border-red-500', 'focus:border-red-500');
                 });
 
-                setTimeout(() => {
+                setTimeout(async () => {
+                    if (password.length < 6) {
+                        registerStatus.textContent = 'Password must be at least 6 characters.';
+                        registerStatus.className = 'text-center mt-3 text-sm text-red-400';
+                        registerPasswordInput.classList.add('border-red-500', 'focus:border-red-500');
+                        registerSpinner.classList.add('hidden');
+                        registerButtonText.classList.remove('hidden');
+                        return;
+                    }
                     if (password !== confirmPassword) {
                         registerStatus.textContent = 'Passwords do not match.';
                         registerStatus.className = 'text-center mt-3 text-sm text-red-600';
@@ -832,7 +897,9 @@
                         return;
                     }
 
-                    users[username] = { password, email };
+                    const salt = makeSaltHex();
+                    const passwordHash = await hashPassword(password, salt);
+                    users[username] = { salt, passwordHash, email };
                     localStorage.setItem('ecartUsers', JSON.stringify(users));
                     registerStatus.textContent = 'Registration successful! Please login.';
                         registerStatus.className = 'text-center mt-3 text-sm text-green-600';
@@ -894,10 +961,10 @@
 
 
             // Cart functionality using JavaScript
-            let cart = JSON.parse(localStorage.getItem('ecartCart') || '[]');
+            let cart = safeReadJSON('ecartCart', []);
             function saveCart() { localStorage.setItem('ecartCart', JSON.stringify(cart)); }
             // Retrieve all user orders from localStorage, if any
-            let userOrders = JSON.parse(localStorage.getItem('ecartUserOrders')) || [];
+            let userOrders = safeReadJSON('ecartUserOrders', []);
 
             // Get DOM elements
             const cartButton = document.getElementById('cart-button');
@@ -952,7 +1019,7 @@
 
             // Saved Address Book
             const ADDR_KEY = 'ecartAddresses';
-            let addresses = JSON.parse(localStorage.getItem(ADDR_KEY) || '[]');
+            let addresses = safeReadJSON(ADDR_KEY, []);
             const addressModal = document.getElementById('address-modal');
             function saveAddresses() {
                 localStorage.setItem(ADDR_KEY, JSON.stringify(addresses));
@@ -1759,10 +1826,17 @@
                             simulateButton.addEventListener('click', () => simulateStatusUpdate(order.id));
                         }
                         orderCard.querySelector('.download-invoice-btn')?.addEventListener('click', () => {
-                            const w = window.open('', '_blank', 'width=680,height=760');
+                            const w = window.open('', '_blank', 'width=680,height=760,noopener,noreferrer');
                             if (!w) { showToast('Popup blocked', 'Allow popups to open your invoice.', 'error'); return; }
-                            const rows = order.items.map(i => `<tr><td style="padding:10px;border-bottom:1px solid #e2e8f0;">${escapeHtml(i.name)}</td><td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:center;">${i.quantity}</td><td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:right;">₹${(i.price * i.quantity).toFixed(2)}</td></tr>`).join('');
-                            w.document.write(`<!DOCTYPE html><html><head><title>Invoice #${order.id}</title><style>body{font-family:system-ui,sans-serif;padding:36px;color:#12261e;max-width:620px;margin:0 auto;}h1{color:#143628;margin:0;}table{width:100%;border-collapse:collapse;margin:24px 0;}th{background:#143628;color:#fffaf0;padding:10px;text-align:left;}.btn{background:#e8644c;color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:700;}@media print{.btn{display:none;}}</style></head><body><h1>E-CART INVOICE</h1><p style="color:#475569;">Order <strong>#${order.id}</strong> &bull; Tracking: ${order.trackingNumber} &bull; Payment: ${String(order.paymentMethod || '').toUpperCase()}</p><p>Status: <strong>${order.status}</strong> &bull; Est. Delivery: ${order.estimatedDelivery}</p><table><thead><tr><th>Item</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Amount</th></tr></thead><tbody>${rows}</tbody></table>${order.discount ? `<p style="text-align:right;color:#1b7a50;">Discount (${order.coupon || ''}): -₹${Number(order.discount).toFixed(2)}</p>` : ''}<h2 style="text-align:right;">Total Paid: ₹${Number(order.total).toFixed(2)}</h2><button class="btn" onclick="window.print()">Print / Save PDF</button></body></html>`);
+                            try { w.opener = null; } catch {}
+                            const safeId = escapeHtml(order.id);
+                            const safeTrk = escapeHtml(order.trackingNumber);
+                            const safePay = escapeHtml(String(order.paymentMethod || '').toUpperCase());
+                            const safeSt = escapeHtml(order.status);
+                            const safeEta = escapeHtml(order.estimatedDelivery);
+                            const safeCpn = escapeHtml(order.coupon || '');
+                            const rows = (Array.isArray(order.items) ? order.items : []).map(i => `<tr><td style="padding:10px;border-bottom:1px solid #cbd5e1;">${escapeHtml(i.name)}</td><td style="padding:10px;border-bottom:1px solid #cbd5e1;text-align:center;">${Number(i.quantity) || 1}</td><td style="padding:10px;border-bottom:1px solid #cbd5e1;text-align:right;">₹${((Number(i.price) || 0) * (Number(i.quantity) || 1)).toFixed(2)}</td></tr>`).join('');
+                            w.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Invoice #${safeId}</title><style>body{font-family:system-ui,sans-serif;padding:36px;color:#0f172a;max-width:620px;margin:0 auto;}h1{color:#05070b;margin:0;letter-spacing:-0.02em;}table{width:100%;border-collapse:collapse;margin:24px 0;}th{background:#0d121b;color:#f8fafc;padding:10px;text-align:left;}.btn{background:#3b82f6;color:#fff;border:none;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700;}@media print{.btn{display:none;}}</style></head><body><h1>E-CART INVOICE</h1><p style="color:#475569;">Order <strong>#${safeId}</strong> &bull; Tracking: ${safeTrk} &bull; Payment: ${safePay}</p><p>Status: <strong>${safeSt}</strong> &bull; Est. Delivery: ${safeEta}</p><table><thead><tr><th>Item</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Amount</th></tr></thead><tbody>${rows}</tbody></table>${order.discount ? `<p style="text-align:right;color:#15803d;">Discount (${safeCpn}): -₹${(Number(order.discount) || 0).toFixed(2)}</p>` : ''}<h2 style="text-align:right;">Total Paid: ₹${(Number(order.total) || 0).toFixed(2)}</h2><button class="btn" onclick="window.print()">Print / Save PDF</button></body></html>`);
                             w.document.close();
                         });
                     });
@@ -1900,7 +1974,7 @@
             shuffleArray(homeProductsList);
             // Ensure featuredProductsForHome always has exactly 18 items
             const featuredProductsForHome = homeProductsList;
-            let wishlist = JSON.parse(localStorage.getItem('ecartWishlist') || '[]');
+            let wishlist = safeReadJSON('ecartWishlist', []);
             let catalogSearch = '';
             let catalogFilter = 'all';
             let catalogSort = 'featured';
@@ -2254,7 +2328,7 @@
             const RECENT_KEY = 'ecartRecentlyViewed';
             function recordRecentlyViewed(product) {
                 try {
-                    let list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+                    let list = safeReadJSON(RECENT_KEY, []);
                     list = list.filter(p => p.id !== product.id);
                     list.unshift(product);
                     localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
@@ -2272,7 +2346,7 @@
                 list.forEach(p => {
                     const card = document.createElement('div');
                     card.className = 'recent-mini-card';
-                    card.innerHTML = `<img src="${p.image}" alt="${escapeHtml(p.name)}"><div class="min-w-0"><p class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(p.name)}</p><p class="text-xs text-slate-900 font-bold">₹${Number(p.price).toFixed(0)}</p></div>`;
+                    card.innerHTML = `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}"><div class="min-w-0"><p class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(p.name)}</p><p class="text-xs text-slate-900 font-bold">₹${Number(p.price).toFixed(0)}</p></div>`;
                     card.addEventListener('click', () => openProductDetailModal(p));
                     strip.appendChild(card);
                 });
@@ -2289,7 +2363,7 @@
             let activeReviewProductId = null;
             let selectedReviewStar = 5;
             function loadProductReviews(pid) {
-                try { const all = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '{}'); return all[pid] || []; } catch { return []; }
+                try { const all = safeReadJSON(REVIEWS_KEY, {}); return all[pid] || []; } catch { return []; }
             }
             function renderProductReviews(pid) {
                 const listEl = document.getElementById('product-reviews-list');
@@ -2313,7 +2387,7 @@
                 const input = document.getElementById('review-comment-input');
                 const txt = (input?.value || '').trim();
                 if (!txt) return;
-                const all = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '{}');
+                const all = safeReadJSON(REVIEWS_KEY, {});
                 all[activeReviewProductId] = all[activeReviewProductId] || [];
                 all[activeReviewProductId].unshift({
                     user: currentUser?.username || 'Guest',
@@ -2539,7 +2613,7 @@
                     messageDiv.innerHTML = `<p class="bg-slate-900 text-white px-3 py-2 rounded-2xl rounded-br-sm max-w-[82%] text-sm shadow-md">${escapeHtml(message)}</p>`;
                 } else {
                     messageDiv.classList.add('justify-start');
-                    messageDiv.innerHTML = `<p class="bg-white border border-slate-200/90 border border-red-500/40 text-slate-800 px-3 py-2 rounded-2xl rounded-bl-sm max-w-[82%] text-sm shadow-md"><span class="text-red-600 font-bold">Agent:</span> ${escapeHtml(message)}</p>`;
+                    messageDiv.innerHTML = `<p class="bg-[#131a26] border border-[#222c3c] text-[#e2e8f0] px-3 py-2 rounded-2xl rounded-bl-sm max-w-[82%] text-sm shadow-md"><span class="text-[#38bdf8] font-bold">Agent:</span> ${escapeHtml(message)}</p>`;
                 }
                 chatMessagesContainer.appendChild(messageDiv);
                 chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight; // Scroll to bottom
