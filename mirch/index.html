@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirch — The Chilli Crisp That Stares Back</title>
+  <meta name="description" content="An interactive 3D scroll story for Mirch, small-batch Indian chilli crisp by E-Cart Studio. Slice chillies, temper golden garlic, pick your Scoville heat, and cool off with chaas.">
+  <meta name="theme-color" content="#82ccd9">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23a80f1a'/%3E%3Ccircle cx='16' cy='16' r='12' fill='%23fffcf5'/%3E%3Ccircle cx='18' cy='17.5' r='6.8' fill='%23c4151c'/%3E%3Ccircle cx='18.4' cy='18' r='3.9' fill='%231a0808'/%3E%3Ccircle cx='16.9' cy='16.2' r='1.2' fill='%23fff'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/lenis.css">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./js/vendor/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body class="theme-lagoon">
+  <a href="#main-story" class="skip-link">Skip to story</a>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Fixed Full-Viewport 3D Stage -->
+  <div class="stage-wrap" aria-hidden="true">
+    <canvas id="mirch-canvas"></canvas>
+    <div class="grain-layer"></div>
+    <div class="vignette-layer"></div>
+  </div>
+
+  <!-- Fallback visual if WebGL is unavailable -->
+  <div id="webgl-fallback" class="webgl-fallback" hidden>
+    <div class="fallback-card">
+      <div class="fallback-jar" aria-hidden="true">
+        <div class="fallback-lid"></div>
+        <div class="fallback-body">
+          <div class="fallback-label">
+            <span class="fallback-eye"><span></span></span>
+            <span class="fallback-eye"><span></span></span>
+            <strong>MIRCH</strong>
+          </div>
+        </div>
+      </div>
+      <p>3D stage unavailable on this device — you can still explore the story and order below.</p>
+    </div>
+  </div>
+
+  <!-- Top Floating Navigation Chrome -->
+  <header class="topbar" id="topbar">
+    <a href="#s1" class="brand" data-jump="#s1" aria-label="Mirch home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+          <circle cx="16" cy="16" r="15" fill="currentColor"/>
+          <circle cx="16" cy="16" r="11.5" fill="#fffcf5"/>
+          <circle cx="17.8" cy="17.2" r="5.6" fill="#c4151c"/>
+          <circle cx="18.2" cy="17.5" r="3" fill="#1b0708"/>
+          <circle cx="16.8" cy="15.8" r="1.1" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="brand-name">Mirch</span>
+    </a>
+
+    <nav class="nav-pill" aria-label="Chapters">
+      <a href="#s2" data-jump="#s2" data-chapter="s2">Slice</a>
+      <a href="#s3" data-jump="#s3" data-chapter="s3">Temper</a>
+      <a href="#s4" data-jump="#s4" data-chapter="s4">Jars</a>
+      <a href="#s5" data-jump="#s5" data-chapter="s5">Chaas</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <a href="../E-cart.html" class="store-link" title="Back to E-Cart Store">
+        <span>E-Cart</span>
+        <span class="arrow-glyph" aria-hidden="true">&#8599;</span>
+      </a>
+      <button type="button" class="bag-trigger" id="bag-open-btn" aria-controls="bag-drawer" aria-expanded="false">
+        <span>Bag</span>
+        <span class="bag-count" id="bag-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Chapter Index Indicator (Desktop side rail) -->
+  <aside class="chapter-dots" aria-label="Chapter progress">
+    <button type="button" data-jump="#s1" data-dot="s1" aria-label="Chapter 1: Intro" class="is-active"></button>
+    <button type="button" data-jump="#s2" data-dot="s2" aria-label="Chapter 2: Slice"></button>
+    <button type="button" data-jump="#s3" data-dot="s3" aria-label="Chapter 3: Temper"></button>
+    <button type="button" data-jump="#s4" data-dot="s4" aria-label="Chapter 4: Choose Heat"></button>
+    <button type="button" data-jump="#s5" data-dot="s5" aria-label="Chapter 5: Chaas Relief"></button>
+    <button type="button" data-jump="#s6" data-dot="s6" aria-label="Chapter 6: Finale"></button>
+  </aside>
+
+  <!-- Main Scroll Narrative -->
+  <main id="main-story">
+    <!-- CHAPTER 1: OPENING / THE TRAY -->
+    <section class="chapter chapter-hero" id="s1" data-scene="0" data-theme="lagoon">
+      <div class="chapter-inner hero-layout">
+        <div class="hero-copy">
+          <span class="eyebrow">Small-batch chilli crisp &middot; Guntur &amp; Malabar</span>
+          <h1 class="display-title hero-word">Mirch</h1>
+          <p class="hero-sub">So far, so polite.</p>
+          <p class="body-copy">
+            Slow-infused crunchy chilli oil. Two hundred grams of roasted garlic, toasted sesame, and very poor judgment.
+            Right now, it is just chillies sitting calmly on a tray.
+          </p>
+          <div class="action-row">
+            <button type="button" class="pill-btn pill-primary" id="tap-tray-btn">
+              <span class="btn-label">Tap the tray</span>
+              <span class="btn-orb" aria-hidden="true">&#8595;</span>
+            </button>
+            <button type="button" class="pill-btn pill-ghost" data-jump="#s4">
+              <span class="btn-label">Skip to jars</span>
+            </button>
+          </div>
+        </div>
+        <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+          <span>Scroll to cook</span>
+          <span class="cue-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: SLICE -->
+    <section class="chapter chapter-slice" id="s2" data-scene="1" data-theme="lagoon">
+      <div class="chapter-inner slice-layout">
+        <div class="copy-corner">
+          <span class="eyebrow">01 / Prep</span>
+          <h2 class="section-title">Slice.</h2>
+          <p class="body-copy">
+            Drag your cursor across the board (or tap on mobile) to slice the whole Guntur chillies into crisp little rings.
+          </p>
+          <div class="stat-bar">
+            <div class="stat-pill">
+              <span class="mono-num" id="cut-count">0</span>
+              <span class="stat-label">cuts</span>
+            </div>
+            <span class="quip-pill" id="cut-quip">Still intact.</span>
+          </div>
+          <div class="micro-actions">
+            <button type="button" class="text-btn" id="slice-all-btn">Slice next</button>
+            <button type="button" class="text-btn" id="reset-board-btn">Fresh board</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: TEMPER / WAIT -->
+    <section class="chapter chapter-temper" id="s3" data-scene="2" data-theme="saffron">
+      <div class="chapter-inner temper-layout">
+        <div class="copy-corner">
+          <span class="eyebrow">02 / Tadka</span>
+          <h2 class="section-title">Wait.</h2>
+          <p class="body-copy">
+            Hold the flame until the garlic turns crisp gold. Blink for two seconds and you just made bitter confetti.
+          </p>
+          <div class="heat-panel-shell">
+            <div class="heat-panel-core">
+              <div class="heat-meta">
+                <span class="heat-stage" id="heat-stage">Pale</span>
+                <span class="mono-num" id="heat-temp">72&deg;C</span>
+              </div>
+              <div class="heat-track" role="progressbar" aria-label="Garlic browning progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="heat-progressbar">
+                <div class="heat-zone-gold" aria-hidden="true"></div>
+                <div class="heat-fill" id="heat-fill"></div>
+              </div>
+              <div class="heat-controls">
+                <button type="button" class="pill-btn pill-primary hold-btn" id="hold-heat-btn" aria-pressed="false">
+                  <span class="btn-label" id="hold-heat-label">Hold the flame</span>
+                  <span class="btn-orb" aria-hidden="true">&#9679;</span>
+                </button>
+                <button type="button" class="text-btn" id="reset-pan-btn">New batch</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: CHOOSE YOUR TROUBLE -->
+    <section class="chapter chapter-jars" id="s4" data-scene="3" data-theme="crimson">
+      <div class="chapter-inner jars-layout">
+        <div class="jars-header">
+          <span class="eyebrow">03 / The Lineup</span>
+          <h2 class="section-title">Pick your trouble.</h2>
+        </div>
+
+        <div class="commerce-shell">
+          <div class="commerce-core">
+            <div class="variant-grid" role="radiogroup" aria-label="Select Mirch spice tier">
+              <button type="button" class="variant-tab" role="radio" aria-checked="false" data-tier="mitha">
+                <span class="tier-swatch swatch-mitha" aria-hidden="true"></span>
+                <span class="tier-info">
+                  <strong>Mitha</strong>
+                  <span class="mono-sub">2,500 SHU</span>
+                </span>
+                <span class="tier-price mono-num">&#8377;299</span>
+              </button>
+
+              <button type="button" class="variant-tab is-selected" role="radio" aria-checked="true" data-tier="mirch">
+                <span class="tier-swatch swatch-mirch" aria-hidden="true"></span>
+                <span class="tier-info">
+                  <strong>Mirch</strong>
+                  <span class="mono-sub">22,000 SHU</span>
+                </span>
+                <span class="tier-price mono-num">&#8377;349</span>
+              </button>
+
+              <button type="button" class="variant-tab" role="radio" aria-checked="false" data-tier="tabahi">
+                <span class="tier-swatch swatch-tabahi" aria-hidden="true"></span>
+                <span class="tier-info">
+                  <strong>Tabahi</strong>
+                  <span class="mono-sub">120,000 SHU</span>
+                </span>
+                <span class="tier-price mono-num">&#8377;399</span>
+              </button>
+            </div>
+
+            <div class="commerce-footer">
+              <div class="tier-note-wrap">
+                <p class="tier-note" id="tier-note">Crisp garlic crunch. Polite for three seconds, then it wakes up.</p>
+                <span class="tier-spec" id="tier-spec">200 g glass jar &middot; Cold-pressed groundnut oil &middot; Zero preservatives</span>
+              </div>
+
+              <div class="buy-controls">
+                <div class="qty-stepper" aria-label="Quantity">
+                  <button type="button" id="qty-minus" aria-label="Decrease quantity">&minus;</button>
+                  <span id="qty-value" class="mono-num" aria-live="polite">1</span>
+                  <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="pill-btn pill-ivory" id="add-to-bag-btn">
+                  <span class="btn-label" id="add-to-bag-label">Add to bag &middot; &#8377;349</span>
+                  <span class="btn-orb" aria-hidden="true">+</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: CHAAS RELIEF -->
+    <section class="chapter chapter-relief" id="s5" data-scene="4" data-theme="mint">
+      <div class="chapter-inner relief-layout">
+        <div class="copy-corner">
+          <span class="eyebrow">04 / First Aid</span>
+          <h2 class="section-title">Chaas. Not&nbsp;water.</h2>
+          <p class="body-copy">
+            Water just spreads the burn around your tongue. The casein protein in chilled milk or salted chaas binds to capsaicin and carries it away.
+          </p>
+        </div>
+
+        <div class="pairing-dock">
+          <span class="pairing-label">Then spoon some more onto</span>
+          <div class="pairing-chips" role="tablist" aria-label="Food pairings">
+            <button type="button" class="pair-chip is-active" role="tab" aria-selected="true" data-pair="egg">Fried egg</button>
+            <button type="button" class="pair-chip" role="tab" aria-selected="false" data-pair="noodles">Maggi</button>
+            <button type="button" class="pair-chip" role="tab" aria-selected="false" data-pair="dosa">Dosa</button>
+            <button type="button" class="pair-chip" role="tab" aria-selected="false" data-pair="momos">Momos</button>
+            <button type="button" class="pair-chip" role="tab" aria-selected="false" data-pair="rice">Plain rice</button>
+          </div>
+          <p class="pair-caption" id="pair-caption">Crispy lace edges, runny yolk, one reckless red spoonful.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: FINALE -->
+    <section class="chapter chapter-finale" id="s6" data-scene="5" data-theme="lagoon">
+      <div class="chapter-inner finale-layout">
+        <div class="finale-copy">
+          <span class="eyebrow">05 / Recovery</span>
+          <h2 class="section-title">Better now?</h2>
+          <div class="action-row finale-actions">
+            <button type="button" class="pill-btn pill-primary" id="finale-again-btn">
+              <span class="btn-label">Yes, back for more</span>
+              <span class="btn-orb" aria-hidden="true">&#8593;</span>
+            </button>
+            <button type="button" class="pill-btn pill-ghost" id="finale-chaas-btn">
+              <span class="btn-label">No, more chaas</span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <p>Conceptual brand created by E-Cart Studio as an interactive 3D scroll showcase. No tongues were harmed.</p>
+          <a href="../E-cart.html" class="footer-link">Explore full E-Cart Store &#8599;</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Slide-in Bag Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title" hidden>
+    <div class="drawer-header">
+      <h2 id="bag-title">Your Bag</h2>
+      <button type="button" class="drawer-close" id="bag-close-btn" aria-label="Close bag">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="bag-items"></div>
+
+    <div class="drawer-footer">
+      <form class="promo-form" id="promo-form">
+        <label for="promo-input" class="sr-only">Promo code</label>
+        <input id="promo-input" type="text" placeholder="Promo code (try SAVE20)" autocomplete="off">
+        <button type="submit" class="promo-btn">Apply</button>
+      </form>
+      <p class="promo-status" id="promo-status"></p>
+
+      <div class="totals-list">
+        <div><span>Subtotal</span><span class="mono-num" id="bag-subtotal">&#8377;0</span></div>
+        <div id="bag-discount-row" hidden><span>Discount (SAVE20)</span><span class="mono-num" id="bag-discount">&minus;&#8377;0</span></div>
+        <div class="total-row"><span>Total</span><span class="mono-num" id="bag-total">&#8377;0</span></div>
+      </div>
+
+      <button type="button" class="pill-btn pill-primary drawer-checkout" id="checkout-btn">
+        <span class="btn-label">Place demo order</span>
+        <span class="btn-orb" aria-hidden="true">&#8594;</span>
+      </button>
+      <p class="drawer-note">Demo checkout — no real payment is processed.</p>
+    </div>
+  </aside>
+
+  <!-- Bundled Animation Libraries -->
+  <script src="./js/vendor/gsap.min.js" defer></script>
+  <script src="./js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="./js/vendor/lenis.min.js" defer></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
