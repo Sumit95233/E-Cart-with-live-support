@@ -102,6 +102,34 @@ _api_fns = list((ROOT / "api").rglob("*.js"))
 if len(_api_fns) > 12:
     errors.append(f"Too many Vercel Hobby serverless functions ({len(_api_fns)} > 12): consolidate routes!")
 
+# Mirch 3D scroll showcase checks (if present)
+_mirch_dir = ROOT / "mirch"
+if _mirch_dir.is_dir():
+    for _mf in [
+        "mirch/index.html",
+        "mirch/css/style.css",
+        "mirch/css/lenis.css",
+        "mirch/js/main.js",
+        "mirch/js/scene.js",
+        "mirch/js/vendor/three.module.js",
+        "mirch/js/vendor/three.core.js",
+        "mirch/js/vendor/RoomEnvironment.js",
+        "mirch/js/vendor/gsap.min.js",
+        "mirch/js/vendor/ScrollTrigger.min.js",
+        "mirch/js/vendor/lenis.min.js",
+    ]:
+        if not (ROOT / _mf).is_file():
+            errors.append(f"Missing Mirch asset: {_mf}")
+    for _mjs in ["mirch/js/main.js", "mirch/js/scene.js"]:
+        _mp = ROOT / _mjs
+        if _mp.is_file():
+            _r = subprocess.run(["node", "--check", str(_mp)], capture_output=True, text=True)
+            if _r.returncode != 0:
+                errors.append(f"JS syntax error in {_mjs}: {_r.stderr.strip()}")
+            _txt = _mp.read_text(encoding="utf-8")
+            if re.search(r"\beval\s*\(|new\s+Function\s*\(", _txt):
+                errors.append(f"Unsafe eval/Function detected in {_mjs}!")
+
 if errors:
     print("VALIDATION FAILED:")
     for e in errors:
